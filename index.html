@@ -2,110 +2,147 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Mobile setup: fill the screen, no pinch-zoom, draw under the notch -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#05030f" />
+  <!-- Lets the game install to the home screen like an app -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Star Catcher" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="icon" href="icons/icon.svg" />
   <title>Star Catcher</title>
   <style>
-    body {
+    html, body {
       margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      height: 100%;
+      overflow: hidden;
       background: #05030f;
-      color: #e2e8f0;
-      font-family: system-ui, sans-serif;
+      overscroll-behavior: none;     /* no pull-to-refresh while playing */
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
-    h1 { margin: 0 0 8px; }
-    p  { margin: 4px 0 12px; color: #94a3b8; }
     canvas {
-      border-radius: 12px;
-      max-width: 100%;
-      touch-action: none;
-      cursor: none;              /* hide the mouse: the spaceship is your cursor */
-      box-shadow: 0 0 40px #4c1d9580;
+      display: block;
+      width: 100vw;
+      height: 100dvh;
+      touch-action: none;            /* we handle all touches ourselves */
     }
   </style>
 </head>
 <body>
-  <h1>🚀 Star Catcher</h1>
-  <p>Steer the spaceship with your mouse (or finger, or arrow keys). Catch stars, dodge asteroids. Click or press Space to start.</p>
-  <canvas id="game" width="480" height="600"></canvas>
+  <canvas id="game"></canvas>
 
   <script>
     // ---------- Setup ----------
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
-    const W = canvas.width, H = canvas.height;
+    let W, H;                        // screen size, set in resize()
 
     // Things you can try changing to learn how the game works:
-    const SHIP_SPEED = 7;        // arrow-key speed of the spaceship
-    const START_FALL_SPEED = 2;  // how fast stars come at you at the start
-    const SPAWN_EVERY = 40;      // frames between new items (lower = more items)
-    const DANGER_CHANCE = 0.2;   // 20% of items are asteroids
-    const WARP_STARS = 220;      // number of background stars
+    const SHIP_SPEED = 8;            // arrow-key speed of the spaceship
+    const START_FALL_SPEED = 2.5;    // how fast stars come at you at the start
+    const SPAWN_EVERY = 40;          // frames between new items (lower = more items)
+    const DANGER_CHANCE = 0.2;       // 20% of items are asteroids
+    const WARP_STARS = 220;          // number of background stars
+    const LEVEL_SECONDS = 15;        // a new level (and galaxy colour) every 15 seconds
 
     // Stars you can catch: colour, size, points
     const STARS = [
-      { color: "#fde68a", r: 12, points: 1 },  // yellow
-      { color: "#93c5fd", r: 14, points: 2 },  // blue
-      { color: "#f9a8d4", r: 16, points: 3 },  // pink
-      { color: "#ffffff", r: 20, points: 10 }, // rare white supernova
+      { color: "#fde68a", r: 13, points: 1 },  // yellow
+      { color: "#93c5fd", r: 15, points: 2 },  // blue
+      { color: "#f9a8d4", r: 17, points: 3 },  // pink
+      { color: "#ffffff", r: 21, points: 10 }, // rare white supernova
     ];
 
+    // One galaxy colour scheme per level. After the last one it loops back.
+    const GALAXIES = [
+      { name: "Violet Nebula",  base: "#05030f", clouds: ["#7c3aed", "#db2777", "#0ea5e9", "#4f46e5"] },
+      { name: "Emerald Drift",  base: "#020c08", clouds: ["#10b981", "#14b8a6", "#84cc16", "#0891b2"] },
+      { name: "Crimson Core",   base: "#100305", clouds: ["#ef4444", "#f97316", "#be123c", "#facc15"] },
+      { name: "Deep Ocean",     base: "#020617", clouds: ["#2563eb", "#06b6d4", "#6366f1", "#0ea5e9"] },
+      { name: "Golden Halo",    base: "#0c0802", clouds: ["#f59e0b", "#eab308", "#fb923c", "#a855f7"] },
+      { name: "Pink Pulsar",    base: "#0f0310", clouds: ["#ec4899", "#d946ef", "#f472b6", "#8b5cf6"] },
+    ];
+
+    // ---------- Screen size ----------
+    // Draw at the phone's real pixel density so everything is sharp
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      nebulas = GALAXIES.map(makeNebula);
+      if (ship) {
+        ship.y = H - 110;
+        ship.x = Math.min(ship.x, W - ship.r);
+      }
+    }
+    window.addEventListener("resize", resize);
+
     // ---------- Background: a galaxy we fly through ----------
+    // Pre-render each galaxy's colourful clouds once, for speed
+    let nebulas = [];
+    function makeNebula(galaxy) {
+      const c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      const n = c.getContext("2d");
+      n.fillStyle = galaxy.base;
+      n.fillRect(0, 0, W, H);
+      const spots = [[0.25, 0.3], [0.8, 0.6], [0.5, 0.92], [0.65, 0.12]];
+      const size = Math.max(W, H) * 0.45;
+      spots.forEach(([fx, fy], i) => {
+        const x = fx * W, y = fy * H;
+        const g = n.createRadialGradient(x, y, 0, x, y, size);
+        g.addColorStop(0, galaxy.clouds[i] + "55");   // "55" = see-through
+        g.addColorStop(1, "transparent");
+        n.fillStyle = g;
+        n.fillRect(0, 0, W, H);
+      });
+      return c;
+    }
+
     // Each background star has a 3D position. Every frame it moves closer
     // (z gets smaller), and we draw it further from the centre, which
     // makes it look like the ship is travelling forward.
     const warp = [];
-    function newWarpStar(star = {}) {
-      star.x = (Math.random() - 0.5) * W * 2;
-      star.y = (Math.random() - 0.5) * H * 2;
-      star.z = Math.random() * W;
-      star.pz = star.z;
-      return star;
+    function newWarpStar(s = {}) {
+      s.x = (Math.random() - 0.5) * 2000;
+      s.y = (Math.random() - 0.5) * 2000;
+      s.z = s.pz = Math.random() * 1000;
+      return s;
     }
     for (let i = 0; i < WARP_STARS; i++) warp.push(newWarpStar());
 
-    // Pre-render the colourful galaxy clouds (nebula) once, for speed
-    const nebula = document.createElement("canvas");
-    nebula.width = W; nebula.height = H;
-    (() => {
-      const n = nebula.getContext("2d");
-      n.fillStyle = "#05030f";
-      n.fillRect(0, 0, W, H);
-      const clouds = [
-        [W * 0.25, H * 0.3, 260, "#7c3aed55"],
-        [W * 0.8,  H * 0.6, 240, "#db277744"],
-        [W * 0.5,  H * 0.9, 220, "#0ea5e933"],
-        [W * 0.6,  H * 0.15, 180, "#4f46e544"],
-      ];
-      for (const [x, y, r, c] of clouds) {
-        const g = n.createRadialGradient(x, y, 0, x, y, r);
-        g.addColorStop(0, c);
-        g.addColorStop(1, "transparent");
-        n.fillStyle = g;
-        n.fillRect(0, 0, W, H);
-      }
-    })();
+    // galaxyFade goes 0 -> 1 when the level changes, to blend old -> new colours
+    let galaxyIndex = 0, prevGalaxyIndex = 0, galaxyFade = 1;
 
     function drawBackground(speed) {
-      ctx.drawImage(nebula, 0, 0);
-      const cx = W / 2, cy = H / 2;
+      if (galaxyFade < 1) {
+        ctx.drawImage(nebulas[prevGalaxyIndex], 0, 0, W, H);
+        ctx.globalAlpha = galaxyFade;
+      }
+      ctx.drawImage(nebulas[galaxyIndex], 0, 0, W, H);
+      ctx.globalAlpha = 1;
+
+      const cx = W / 2, cy = H / 2, zoom = Math.max(W, H) * 0.4;
       for (const s of warp) {
         s.pz = s.z;
         s.z -= speed;
-        if (s.z < 1) { newWarpStar(s); s.z = s.pz = W; continue; }
-
-        // Project 3D -> 2D: closer stars (small z) are further from the centre
-        const sx = cx + (s.x / s.z) * 200, sy = cy + (s.y / s.z) * 200;
-        const px = cx + (s.x / s.pz) * 200, py = cy + (s.y / s.pz) * 200;
-        if (sx < 0 || sx > W || sy < 0 || sy > H) { newWarpStar(s); s.z = s.pz = W; continue; }
-
-        const bright = 1 - s.z / W;            // closer = brighter
+        const sx = cx + (s.x / s.z) * zoom, sy = cy + (s.y / s.z) * zoom;
+        const px = cx + (s.x / s.pz) * zoom, py = cy + (s.y / s.pz) * zoom;
+        if (s.z < 1 || sx < 0 || sx > W || sy < 0 || sy > H) {
+          newWarpStar(s); s.z = s.pz = 1000; continue;
+        }
+        const bright = 1 - s.z / 1000;          // closer = brighter
         ctx.strokeStyle = `rgba(255,255,255,${bright})`;
         ctx.lineWidth = bright * 2.5;
-        ctx.beginPath();                       // draw a streak from old to new spot
+        ctx.beginPath();                        // a streak from old to new spot
         ctx.moveTo(px, py);
         ctx.lineTo(sx, sy);
         ctx.stroke();
@@ -113,23 +150,41 @@
     }
 
     // ---------- Game state ----------
-    let ship, items, score, lives, frame, fallSpeed, state, flash;
+    let ship, items, score, lives, spawnTimer, fallSpeed, state, flash;
+    let level, levelTime, banner;
     const keys = {};
     let best = Number(localStorage.getItem("starCatcherBest") || 0);
 
     function resetGame() {
-      ship = { x: W / 2, y: H - 90, r: 22 };
+      ship = { x: W / 2, y: H - 110, r: 24 };
       items = [];
       score = 0;
       lives = 3;
-      frame = 0;
+      spawnTimer = 0;
       flash = 0;
       fallSpeed = START_FALL_SPEED;
+      level = 1;
+      levelTime = 0;
+      setGalaxy(0);
+      banner = 120;                  // show "Level 1" for ~2 seconds
       state = "playing";
     }
 
+    function setGalaxy(i) {
+      prevGalaxyIndex = galaxyIndex;
+      galaxyIndex = i % GALAXIES.length;
+      galaxyFade = 0;
+    }
+
+    function nextLevel() {
+      level++;
+      levelTime = 0;
+      setGalaxy(level - 1);
+      banner = 120;
+    }
+
     function spawnItem() {
-      const danger = Math.random() < DANGER_CHANCE;
+      const danger = Math.random() < DANGER_CHANCE + level * 0.02;  // more asteroids each level
       // The supernova (last star) is rare: pick it only 5% of the time
       const star = Math.random() < 0.05
         ? STARS[STARS.length - 1]
@@ -137,7 +192,7 @@
       items.push({
         x: 25 + Math.random() * (W - 50),
         y: -25,
-        r: danger ? 18 + Math.random() * 10 : star.r,
+        r: danger ? 18 + Math.random() * 12 : star.r,
         spin: Math.random() * Math.PI,
         danger,
         star,
@@ -145,6 +200,7 @@
     }
 
     // ---------- Input ----------
+    // Keyboard (for computers)
     window.addEventListener("keydown", (e) => {
       keys[e.key] = true;
       if (e.code === "Space" && state !== "playing") resetGame();
@@ -152,46 +208,68 @@
     });
     window.addEventListener("keyup", (e) => (keys[e.key] = false));
 
-    // The spaceship follows your mouse / finger anywhere on the screen
+    // Touch / mouse: slide your finger LEFT or RIGHT anywhere on the screen.
+    // The ship moves by the same amount as your finger, so your finger
+    // never has to cover the ship. Only x changes: the ship stays at the bottom.
+    let lastPointerX = null;
+    canvas.addEventListener("pointerdown", (e) => {
+      if (state !== "playing") { resetGame(); return; }
+      lastPointerX = e.clientX;
+    });
     canvas.addEventListener("pointermove", (e) => {
       if (state !== "playing") return;
-      const rect = canvas.getBoundingClientRect();
-      ship.x = (e.clientX - rect.left) * (W / rect.width);
-      ship.y = (e.clientY - rect.top) * (H / rect.height);
+      if (e.pointerType === "mouse") {
+        ship.x = e.clientX;          // with a mouse, just follow it
+      } else if (lastPointerX !== null) {
+        ship.x += e.clientX - lastPointerX;
+        lastPointerX = e.clientX;
+      }
     });
-    canvas.addEventListener("pointerdown", () => {
-      if (state !== "playing") resetGame();
-    });
+    const stopDrag = () => (lastPointerX = null);
+    canvas.addEventListener("pointerup", stopDrag);
+    canvas.addEventListener("pointercancel", stopDrag);
 
-    // ---------- Update (game logic, runs every frame) ----------
-    function update() {
+    // ---------- Update (game logic) ----------
+    // dt = how many "60fps frames" passed. Phones with 120Hz screens call
+    // this twice as often, so we scale everything by dt to keep the same speed.
+    function update(dt) {
+      if (galaxyFade < 1) galaxyFade = Math.min(1, galaxyFade + 0.01 * dt);
       if (state !== "playing") return;
-      frame++;
-      if (flash > 0) flash--;
 
-      if (keys["ArrowLeft"])  ship.x -= SHIP_SPEED;
-      if (keys["ArrowRight"]) ship.x += SHIP_SPEED;
-      if (keys["ArrowUp"])    ship.y -= SHIP_SPEED;
-      if (keys["ArrowDown"])  ship.y += SHIP_SPEED;
+      if (flash > 0) flash -= dt;
+      if (banner > 0) banner -= dt;
+
+      // Level timer: every LEVEL_SECONDS, a new level and a new galaxy
+      levelTime += dt / 60;
+      if (levelTime >= LEVEL_SECONDS) nextLevel();
+
+      if (keys["ArrowLeft"])  ship.x -= SHIP_SPEED * dt;
+      if (keys["ArrowRight"]) ship.x += SHIP_SPEED * dt;
       ship.x = Math.max(ship.r, Math.min(W - ship.r, ship.x));
-      ship.y = Math.max(ship.r, Math.min(H - ship.r, ship.y));
 
-      // Spawn faster and fly faster as the game goes on
-      if (frame % Math.max(12, SPAWN_EVERY - Math.floor(score / 10)) === 0) spawnItem();
-      fallSpeed = START_FALL_SPEED + score / 40;
+      // Spawn faster and fly faster as levels go up
+      spawnTimer += dt;
+      const spawnEvery = Math.max(12, SPAWN_EVERY - level * 3);
+      if (spawnTimer >= spawnEvery) { spawnTimer = 0; spawnItem(); }
+      fallSpeed = START_FALL_SPEED + (level - 1) * 0.6;
 
       for (const item of items) {
-        item.y += fallSpeed;
-        item.spin += 0.03;
+        item.y += fallSpeed * dt;
+        item.spin += 0.03 * dt;
 
         // Did the ship touch it? (distance between two circles)
         const dist = Math.hypot(item.x - ship.x, item.y - ship.y);
         if (dist < item.r + ship.r * 0.8) {
           item.done = true;
-          if (item.danger) { lives--; flash = 15; }
-          else score += item.star.points;
+          if (item.danger) {
+            lives--;
+            flash = 15;
+            if (navigator.vibrate) navigator.vibrate(150);  // buzz the phone
+          } else {
+            score += item.star.points;
+          }
         } else if (item.y - item.r > H) {
-          item.done = true; // flew past us
+          item.done = true;          // flew past us
         }
       }
       items = items.filter((i) => !i.done);
@@ -286,21 +364,28 @@
       ctx.restore();
     }
 
+    function centerText(text, y, size, weight = "") {
+      ctx.font = `${weight} ${size}px system-ui, sans-serif`;
+      ctx.fillText(text, W / 2, y);
+    }
+
     // ---------- Draw (runs every frame) ----------
-    function draw() {
-      // Fly faster through the galaxy as the game speeds up
-      drawBackground(state === "playing" ? 4 + fallSpeed * 2 : 2);
+    function draw(dt) {
+      // Fly faster through the galaxy as levels go up
+      drawBackground((state === "playing" ? 6 + fallSpeed * 2 : 3) * dt);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
 
       if (state === "start" || state === "over") {
-        ctx.fillStyle = "#f8fafc";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "alphabetic";
-        ctx.font = "bold 34px system-ui";
-        ctx.fillText(state === "start" ? "Star Catcher" : "Game Over!", W / 2, 250);
-        ctx.font = "18px system-ui";
-        if (state === "over") ctx.fillText(`Score: ${score}`, W / 2, 290);
-        ctx.fillText(`Best: ${best}`, W / 2, 320);
-        ctx.fillText("Click, tap or press Space to play", W / 2, 370);
+        const mid = H / 2;
+        centerText(state === "start" ? "🚀 Star Catcher" : "Game Over!", mid - 60, 36, "bold");
+        if (state === "over") centerText(`Score: ${score}   ·   Level ${level}`, mid - 15, 20);
+        centerText(`Best: ${best}`, mid + 20, 20);
+        centerText("Slide left and right to catch stars ⭐", mid + 75, 17);
+        centerText("Dodge the asteroids ☄️", mid + 102, 17);
+        centerText("Tap to play", mid + 160, 22, "bold");
         return;
       }
 
@@ -317,26 +402,47 @@
         ctx.fillRect(0, 0, W, H);
       }
 
-      // Score and lives
-      ctx.textBaseline = "alphabetic";
+      // "Level 2 - Emerald Drift" banner when a level starts
+      if (banner > 0) {
+        ctx.globalAlpha = Math.min(1, banner / 30);
+        ctx.fillStyle = "#f8fafc";
+        ctx.textAlign = "center";
+        centerText(`Level ${level}`, H * 0.38, 40, "bold");
+        centerText(GALAXIES[galaxyIndex].name, H * 0.38 + 36, 20);
+        ctx.globalAlpha = 1;
+      }
+
+      // Score, level and lives (kept below the phone's notch)
+      const top = 44;
       ctx.fillStyle = "#f8fafc";
-      ctx.font = "bold 20px system-ui";
+      ctx.font = "bold 20px system-ui, sans-serif";
       ctx.textAlign = "left";
-      ctx.fillText(`⭐ ${score}`, 12, 30);
+      ctx.fillText(`⭐ ${score}`, 16, top);
+      ctx.textAlign = "center";
+      ctx.fillText(`Lv ${level}`, W / 2, top);
       ctx.textAlign = "right";
-      ctx.fillText("❤️".repeat(lives), W - 12, 30);
+      ctx.fillText("❤️".repeat(lives), W - 16, top);
     }
 
     // ---------- Game loop ----------
-    function loop() {
-      update();
-      draw();
+    let lastTime = performance.now();
+    function loop(now) {
+      const dt = Math.min(3, (now - lastTime) / (1000 / 60));
+      lastTime = now;
+      update(dt);
+      draw(dt);
       requestAnimationFrame(loop);
     }
 
+    resize();
     resetGame();
     state = "start";
-    loop();
+    requestAnimationFrame(loop);
+
+    // Register the service worker so the app works offline once installed
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("sw.js");
+    }
   </script>
 </body>
 </html>
