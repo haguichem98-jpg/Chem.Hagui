@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atom Catcher</title>
+  <title>Star Catcher</title>
   <style>
     body {
       margin: 0;
@@ -12,71 +12,135 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: #0f172a;
+      background: #05030f;
       color: #e2e8f0;
       font-family: system-ui, sans-serif;
     }
     h1 { margin: 0 0 8px; }
     p  { margin: 4px 0 12px; color: #94a3b8; }
     canvas {
-      background: #1e293b;
       border-radius: 12px;
       max-width: 100%;
       touch-action: none;
+      cursor: none;              /* hide the mouse: the spaceship is your cursor */
+      box-shadow: 0 0 40px #4c1d9580;
     }
   </style>
 </head>
 <body>
-  <h1>⚗️ Atom Catcher</h1>
-  <p>Move with ← → (or your mouse/finger). Catch atoms, avoid ☠️. Press Space to start.</p>
+  <h1>🚀 Star Catcher</h1>
+  <p>Steer the spaceship with your mouse (or finger, or arrow keys). Catch stars, dodge asteroids. Click or press Space to start.</p>
   <canvas id="game" width="480" height="600"></canvas>
 
   <script>
     // ---------- Setup ----------
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
+    const W = canvas.width, H = canvas.height;
 
     // Things you can try changing to learn how the game works:
-    const PLAYER_SPEED = 7;      // how fast the beaker moves
-    const START_FALL_SPEED = 2;  // how fast items fall at the start
-    const SPAWN_EVERY = 45;      // frames between new items (lower = more items)
-    const DANGER_CHANCE = 0.2;   // 20% of items are skulls
+    const SHIP_SPEED = 7;        // arrow-key speed of the spaceship
+    const START_FALL_SPEED = 2;  // how fast stars come at you at the start
+    const SPAWN_EVERY = 40;      // frames between new items (lower = more items)
+    const DANGER_CHANCE = 0.2;   // 20% of items are asteroids
+    const WARP_STARS = 220;      // number of background stars
 
-    // Atoms you can catch: symbol, colour, points
-    const ATOMS = [
-      { symbol: "H",  color: "#f8fafc", points: 1 },
-      { symbol: "O",  color: "#ef4444", points: 2 },
-      { symbol: "C",  color: "#64748b", points: 3 },
-      { symbol: "Au", color: "#facc15", points: 10 },
+    // Stars you can catch: colour, size, points
+    const STARS = [
+      { color: "#fde68a", r: 12, points: 1 },  // yellow
+      { color: "#93c5fd", r: 14, points: 2 },  // blue
+      { color: "#f9a8d4", r: 16, points: 3 },  // pink
+      { color: "#ffffff", r: 20, points: 10 }, // rare white supernova
     ];
 
+    // ---------- Background: a galaxy we fly through ----------
+    // Each background star has a 3D position. Every frame it moves closer
+    // (z gets smaller), and we draw it further from the centre, which
+    // makes it look like the ship is travelling forward.
+    const warp = [];
+    function newWarpStar(star = {}) {
+      star.x = (Math.random() - 0.5) * W * 2;
+      star.y = (Math.random() - 0.5) * H * 2;
+      star.z = Math.random() * W;
+      star.pz = star.z;
+      return star;
+    }
+    for (let i = 0; i < WARP_STARS; i++) warp.push(newWarpStar());
+
+    // Pre-render the colourful galaxy clouds (nebula) once, for speed
+    const nebula = document.createElement("canvas");
+    nebula.width = W; nebula.height = H;
+    (() => {
+      const n = nebula.getContext("2d");
+      n.fillStyle = "#05030f";
+      n.fillRect(0, 0, W, H);
+      const clouds = [
+        [W * 0.25, H * 0.3, 260, "#7c3aed55"],
+        [W * 0.8,  H * 0.6, 240, "#db277744"],
+        [W * 0.5,  H * 0.9, 220, "#0ea5e933"],
+        [W * 0.6,  H * 0.15, 180, "#4f46e544"],
+      ];
+      for (const [x, y, r, c] of clouds) {
+        const g = n.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, c);
+        g.addColorStop(1, "transparent");
+        n.fillStyle = g;
+        n.fillRect(0, 0, W, H);
+      }
+    })();
+
+    function drawBackground(speed) {
+      ctx.drawImage(nebula, 0, 0);
+      const cx = W / 2, cy = H / 2;
+      for (const s of warp) {
+        s.pz = s.z;
+        s.z -= speed;
+        if (s.z < 1) { newWarpStar(s); s.z = s.pz = W; continue; }
+
+        // Project 3D -> 2D: closer stars (small z) are further from the centre
+        const sx = cx + (s.x / s.z) * 200, sy = cy + (s.y / s.z) * 200;
+        const px = cx + (s.x / s.pz) * 200, py = cy + (s.y / s.pz) * 200;
+        if (sx < 0 || sx > W || sy < 0 || sy > H) { newWarpStar(s); s.z = s.pz = W; continue; }
+
+        const bright = 1 - s.z / W;            // closer = brighter
+        ctx.strokeStyle = `rgba(255,255,255,${bright})`;
+        ctx.lineWidth = bright * 2.5;
+        ctx.beginPath();                       // draw a streak from old to new spot
+        ctx.moveTo(px, py);
+        ctx.lineTo(sx, sy);
+        ctx.stroke();
+      }
+    }
+
     // ---------- Game state ----------
-    let player, items, score, lives, frame, fallSpeed, state;
+    let ship, items, score, lives, frame, fallSpeed, state, flash;
     const keys = {};
-    let best = Number(localStorage.getItem("atomCatcherBest") || 0);
+    let best = Number(localStorage.getItem("starCatcherBest") || 0);
 
     function resetGame() {
-      player = { x: canvas.width / 2 - 35, y: canvas.height - 60, w: 70, h: 40 };
+      ship = { x: W / 2, y: H - 90, r: 22 };
       items = [];
       score = 0;
       lives = 3;
       frame = 0;
+      flash = 0;
       fallSpeed = START_FALL_SPEED;
       state = "playing";
     }
 
     function spawnItem() {
-      const isDanger = Math.random() < DANGER_CHANCE;
-      // Gold (the last atom) is rare: pick it only 5% of the time
-      const atom = Math.random() < 0.05
-        ? ATOMS[ATOMS.length - 1]
-        : ATOMS[Math.floor(Math.random() * (ATOMS.length - 1))];
+      const danger = Math.random() < DANGER_CHANCE;
+      // The supernova (last star) is rare: pick it only 5% of the time
+      const star = Math.random() < 0.05
+        ? STARS[STARS.length - 1]
+        : STARS[Math.floor(Math.random() * (STARS.length - 1))];
       items.push({
-        x: 20 + Math.random() * (canvas.width - 40),
-        y: -20,
-        r: 18,
-        danger: isDanger,
-        atom,
+        x: 25 + Math.random() * (W - 50),
+        y: -25,
+        r: danger ? 18 + Math.random() * 10 : star.r,
+        spin: Math.random() * Math.PI,
+        danger,
+        star,
       });
     }
 
@@ -84,16 +148,16 @@
     window.addEventListener("keydown", (e) => {
       keys[e.key] = true;
       if (e.code === "Space" && state !== "playing") resetGame();
-      if (["ArrowLeft", "ArrowRight", " "].includes(e.key)) e.preventDefault();
+      if (e.key.startsWith("Arrow") || e.key === " ") e.preventDefault();
     });
     window.addEventListener("keyup", (e) => (keys[e.key] = false));
 
-    // Mouse / touch: the beaker follows your pointer; click/tap to start
+    // The spaceship follows your mouse / finger anywhere on the screen
     canvas.addEventListener("pointermove", (e) => {
       if (state !== "playing") return;
       const rect = canvas.getBoundingClientRect();
-      const x = (e.clientX - rect.left) * (canvas.width / rect.width);
-      player.x = x - player.w / 2;
+      ship.x = (e.clientX - rect.left) * (W / rect.width);
+      ship.y = (e.clientY - rect.top) * (H / rect.height);
     });
     canvas.addEventListener("pointerdown", () => {
       if (state !== "playing") resetGame();
@@ -103,31 +167,31 @@
     function update() {
       if (state !== "playing") return;
       frame++;
+      if (flash > 0) flash--;
 
-      if (keys["ArrowLeft"])  player.x -= PLAYER_SPEED;
-      if (keys["ArrowRight"]) player.x += PLAYER_SPEED;
-      player.x = Math.max(0, Math.min(canvas.width - player.w, player.x));
+      if (keys["ArrowLeft"])  ship.x -= SHIP_SPEED;
+      if (keys["ArrowRight"]) ship.x += SHIP_SPEED;
+      if (keys["ArrowUp"])    ship.y -= SHIP_SPEED;
+      if (keys["ArrowDown"])  ship.y += SHIP_SPEED;
+      ship.x = Math.max(ship.r, Math.min(W - ship.r, ship.x));
+      ship.y = Math.max(ship.r, Math.min(H - ship.r, ship.y));
 
-      // Spawn faster and fall faster as the game goes on
-      if (frame % Math.max(15, SPAWN_EVERY - Math.floor(score / 10)) === 0) spawnItem();
+      // Spawn faster and fly faster as the game goes on
+      if (frame % Math.max(12, SPAWN_EVERY - Math.floor(score / 10)) === 0) spawnItem();
       fallSpeed = START_FALL_SPEED + score / 40;
 
       for (const item of items) {
         item.y += fallSpeed;
+        item.spin += 0.03;
 
-        // Did the item land in the beaker?
-        const caught =
-          item.y + item.r >= player.y &&
-          item.y - item.r <= player.y + player.h &&
-          item.x >= player.x &&
-          item.x <= player.x + player.w;
-
-        if (caught) {
+        // Did the ship touch it? (distance between two circles)
+        const dist = Math.hypot(item.x - ship.x, item.y - ship.y);
+        if (dist < item.r + ship.r * 0.8) {
           item.done = true;
-          if (item.danger) lives--;
-          else score += item.atom.points;
-        } else if (item.y - item.r > canvas.height) {
-          item.done = true; // fell off the bottom
+          if (item.danger) { lives--; flash = 15; }
+          else score += item.star.points;
+        } else if (item.y - item.r > H) {
+          item.done = true; // flew past us
         }
       }
       items = items.filter((i) => !i.done);
@@ -136,54 +200,131 @@
         state = "over";
         if (score > best) {
           best = score;
-          localStorage.setItem("atomCatcherBest", best);
+          localStorage.setItem("starCatcherBest", best);
         }
       }
     }
 
+    // ---------- Drawing helpers ----------
+    function drawStar(x, y, r, color, spin) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(spin);
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 20;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {           // 5 points = 10 corners
+        const rad = i % 2 === 0 ? r : r * 0.45;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawAsteroid(x, y, r, spin) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(spin);
+      ctx.fillStyle = "#78716c";
+      ctx.strokeStyle = "#44403c";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      const bumps = [1, 0.8, 1, 0.9, 0.75, 1, 0.85, 0.95];
+      bumps.forEach((b, i) => {
+        const a = (i / bumps.length) * Math.PI * 2;
+        ctx.lineTo(Math.cos(a) * r * b, Math.sin(a) * r * b);
+      });
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#57534e";                // a couple of craters
+      ctx.beginPath(); ctx.arc(r * 0.3, -r * 0.2, r * 0.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(-r * 0.3, r * 0.3, r * 0.15, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function drawShip(x, y) {
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Engine flame (flickers)
+      const flame = 18 + Math.random() * 10;
+      ctx.fillStyle = "#fb923c";
+      ctx.beginPath();
+      ctx.moveTo(-8, 18); ctx.lineTo(0, 18 + flame); ctx.lineTo(8, 18);
+      ctx.fill();
+      ctx.fillStyle = "#fde047";
+      ctx.beginPath();
+      ctx.moveTo(-4, 18); ctx.lineTo(0, 18 + flame * 0.6); ctx.lineTo(4, 18);
+      ctx.fill();
+
+      // Wings
+      ctx.fillStyle = "#e11d48";
+      ctx.beginPath();
+      ctx.moveTo(-10, 0); ctx.lineTo(-24, 20); ctx.lineTo(-10, 18);
+      ctx.moveTo(10, 0);  ctx.lineTo(24, 20);  ctx.lineTo(10, 18);
+      ctx.fill();
+
+      // Body
+      ctx.fillStyle = "#e2e8f0";
+      ctx.beginPath();
+      ctx.moveTo(0, -26);
+      ctx.quadraticCurveTo(14, -6, 10, 20);
+      ctx.lineTo(-10, 20);
+      ctx.quadraticCurveTo(-14, -6, 0, -26);
+      ctx.fill();
+
+      // Window
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath();
+      ctx.arc(0, -4, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
     // ---------- Draw (runs every frame) ----------
     function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Fly faster through the galaxy as the game speeds up
+      drawBackground(state === "playing" ? 4 + fallSpeed * 2 : 2);
 
       if (state === "start" || state === "over") {
-        ctx.fillStyle = "#e2e8f0";
+        ctx.fillStyle = "#f8fafc";
         ctx.textAlign = "center";
-        ctx.font = "bold 32px system-ui";
-        ctx.fillText(state === "start" ? "Atom Catcher" : "Game Over!", canvas.width / 2, 250);
+        ctx.textBaseline = "alphabetic";
+        ctx.font = "bold 34px system-ui";
+        ctx.fillText(state === "start" ? "Star Catcher" : "Game Over!", W / 2, 250);
         ctx.font = "18px system-ui";
-        if (state === "over") ctx.fillText(`Score: ${score}`, canvas.width / 2, 290);
-        ctx.fillText(`Best: ${best}`, canvas.width / 2, 320);
-        ctx.fillText("Press Space or tap to play", canvas.width / 2, 370);
+        if (state === "over") ctx.fillText(`Score: ${score}`, W / 2, 290);
+        ctx.fillText(`Best: ${best}`, W / 2, 320);
+        ctx.fillText("Click, tap or press Space to play", W / 2, 370);
         return;
       }
 
-      // Falling items
       for (const item of items) {
-        ctx.beginPath();
-        ctx.arc(item.x, item.y, item.r, 0, Math.PI * 2);
-        ctx.fillStyle = item.danger ? "#7f1d1d" : item.atom.color;
-        ctx.fill();
-        ctx.fillStyle = item.danger ? "#fff" : "#0f172a";
-        ctx.font = "bold 16px system-ui";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(item.danger ? "☠" : item.atom.symbol, item.x, item.y + 1);
+        if (item.danger) drawAsteroid(item.x, item.y, item.r, item.spin);
+        else drawStar(item.x, item.y, item.r, item.star.color, item.spin);
       }
 
-      // Beaker (player)
-      ctx.fillStyle = "#38bdf8";
-      ctx.fillRect(player.x, player.y, player.w, player.h);
-      ctx.fillStyle = "#0ea5e9";
-      ctx.fillRect(player.x, player.y + player.h * 0.5, player.w, player.h * 0.5);
+      drawShip(ship.x, ship.y);
+
+      // Red flash when you hit an asteroid
+      if (flash > 0) {
+        ctx.fillStyle = `rgba(239,68,68,${flash / 40})`;
+        ctx.fillRect(0, 0, W, H);
+      }
 
       // Score and lives
       ctx.textBaseline = "alphabetic";
-      ctx.fillStyle = "#e2e8f0";
+      ctx.fillStyle = "#f8fafc";
       ctx.font = "bold 20px system-ui";
       ctx.textAlign = "left";
-      ctx.fillText(`Score: ${score}`, 12, 30);
+      ctx.fillText(`⭐ ${score}`, 12, 30);
       ctx.textAlign = "right";
-      ctx.fillText("❤️".repeat(lives), canvas.width - 12, 30);
+      ctx.fillText("❤️".repeat(lives), W - 12, 30);
     }
 
     // ---------- Game loop ----------
