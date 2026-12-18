@@ -32,7 +32,6 @@ COMMON = [
     ('<span>Resume</span>', '<span>CV</span>'),
     ('>Resume</a>', '>CV</a>'),
     ('<h4>Pages</h4>', '<h4>Pages</h4>'),
-    ('<li><a class="f-link" href="tel:+32493377423">Phone</a></li>', '<li><a class="f-link" href="tel:+32493377423">Téléphone</a></li>'),
     ('<li><a class="f-link" href="mailto:haguichem98@gmail.com">Email</a></li>', '<li><a class="f-link" href="mailto:haguichem98@gmail.com">E-mail</a></li>'),
     ('<span class="clock" data-clock>--:--</span> local time', '<span class="clock" data-clock>--:--</span> heure locale'),
     ('Download CV ↓', 'Télécharger le CV ↓'),
@@ -40,6 +39,8 @@ COMMON = [
      '<p style="margin-top: 16px; opacity: 0.7; max-width: 340px">Spécialiste marketing — marketing de la performance, génération de leads et médias payants sur les marchés européens.</p>'),
     ('Chem Hagui. All rights reserved.', 'Chem Hagui. Tous droits réservés.'),
     ('class="to-top">Back to top', 'class="to-top">Retour en haut'),
+    ('<a href="star-catcher/" class="footer__side" data-transition="Star Catcher">Side project: Star Catcher <span>(built with Claude Code)</span></a>',
+     '<a href="../star-catcher/" class="footer__side" data-transition="Star Catcher">Projet perso : Star Catcher <span>(créé avec Claude Code)</span></a>'),
     ('alt="Headshot of Chem Hagui"', 'alt="Photo de Chem Hagui"'),
 ]
 
@@ -232,7 +233,6 @@ INDEX = [
     ('>View my resume\n', '>Voir mon CV\n'),
     ('>Get in touch\n', '>Me contacter\n'),
     ('<div><small>Address</small><span>Amsterdam, the Netherlands</span></div>', '<div><small>Adresse</small><span>Amsterdam, Pays-Bas</span></div>'),
-    ('<small>Phone</small>', '<small>Téléphone</small>'),
     ('<small>Email</small>', '<small>E-mail</small>'),
     ('Open to work • Marketing Specialist • ', 'Ouverte aux offres • Spécialiste Marketing • '),
     ("data-transition=\"Contact\">Let's work <em>together</em>", 'data-transition="Contact">Travaillons <em>ensemble</em>'),
@@ -352,7 +352,6 @@ RESUME = [
     ('aria-label="Copy email address"', 'aria-label="Copier l\'adresse e-mail"'),
     ('data-tip="Copied!"', 'data-tip="Copié !"'),
     ('<small>Email</small>', '<small>E-mail</small>'),
-    ('<small>Phone</small>', '<small>Téléphone</small>'),
     ('<small>Based in</small><span>Amsterdam, the Netherlands</span>', '<small>Basée à</small><span>Amsterdam, Pays-Bas</span>'),
     ('<span class="status-dot"></span> Currently open to new opportunities', '<span class="status-dot"></span> Actuellement ouverte à de nouvelles opportunités'),
     ('<h3 class="form__title">Send a message</h3>', '<h3 class="form__title">Envoyer un message</h3>'),
