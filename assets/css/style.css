@@ -974,11 +974,16 @@ main {
 }
 
 /* scroll-driven word highlight */
+/* Unlit words keep at least 3:1 contrast with the background (large text) */
 .highlight .hw {
-  opacity: 0.18;
+  opacity: 0.5;
   transition: opacity 0.35s linear;
 }
-.highlight .hw.on {
+[data-theme="dark"] .highlight .hw {
+  opacity: 0.4;
+}
+.highlight .hw.on,
+[data-theme="dark"] .highlight .hw.on {
   opacity: 1;
 }
 
@@ -1117,11 +1122,19 @@ main {
   color: var(--muted);
   margin-bottom: 28px;
 }
+.hero__label {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
 .hero__title {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(58px, 10.5vw, 168px);
-  line-height: 0.9;
+  font-size: clamp(54px, 8.4vw, 132px);
+  line-height: 0.92;
   letter-spacing: -0.03em;
 }
 .hero__title em {
@@ -1134,10 +1147,10 @@ main {
 }
 .scribble {
   position: absolute;
-  left: -14%;
-  top: -22%;
-  width: 128%;
-  height: 150%;
+  left: -12%;
+  top: -18%;
+  width: 124%;
+  height: 146%;
   pointer-events: none;
   overflow: visible;
 }
@@ -1185,25 +1198,24 @@ main {
 }
 .hero__portrait {
   position: relative;
-  width: min(100%, 470px);
+  width: min(100%, 400px);
+  margin-bottom: clamp(40px, 7vh, 80px);
   z-index: 1;
 }
-.hero__portrait img {
-  width: 100%;
-  filter: drop-shadow(0 30px 50px rgba(27, 36, 51, 0.18));
+.hero__frame {
+  aspect-ratio: 4 / 5;
+  padding: 10px;
+  border: 1px solid var(--wine);
+  border-radius: 999px 999px 32px 32px;
 }
-.hero__arch {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 86%;
-  height: 82%;
-  transform: translateX(-50%);
-  border-radius: 999px 999px 0 0;
-  background: linear-gradient(180deg, rgba(51, 85, 122, 0.14), rgba(51, 85, 122, 0.02));
-  border: 1px solid rgba(51, 85, 122, 0.18);
-  border-bottom: 0;
-  z-index: -1;
+.hero__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+  border-radius: 999px 999px 24px 24px;
+  background: linear-gradient(180deg, rgba(51, 85, 122, 0.16), rgba(51, 85, 122, 0.05));
+  box-shadow: 0 30px 60px -30px rgba(27, 36, 51, 0.35);
 }
 .hero__float {
   position: absolute;
@@ -1333,11 +1345,8 @@ main {
   }
 }
 @media (max-width: 520px) {
-  .hero__title {
-    font-size: 17vw;
-  }
   .hero__float {
-    font-size: 11px;
+    font-size: 12px;
     padding: 8px 12px 8px 8px;
   }
   .hero__float b {
@@ -1374,24 +1383,18 @@ main {
     height: auto;
     margin: 0 0 22px;
   }
-  .hero__arch {
-    display: none;
-  }
   .hero__portrait {
     grid-column: 1;
     grid-row: 1 / span 2;
     width: 100%;
-    aspect-ratio: 5 / 6;
-    overflow: hidden;
-    border-radius: 999px 999px 22px 22px;
-    border: 1px solid rgba(51, 85, 122, 0.18);
-    background: linear-gradient(180deg, rgba(51, 85, 122, 0.16), rgba(51, 85, 122, 0.04));
+    margin-bottom: 0;
   }
-  .hero__portrait img {
-    width: 118%;
-    max-width: none;
-    margin: 6% 0 0 -12%;
-    filter: none;
+  .hero__frame {
+    padding: 6px;
+    border-radius: 999px 999px 24px 24px;
+  }
+  .hero__frame img {
+    border-radius: 999px 999px 18px 18px;
   }
   .hero__float,
   .hero__float--1,
@@ -1766,7 +1769,7 @@ main {
   transition: background 0.5s;
 }
 .case__meta dt {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1862,12 +1865,57 @@ main {
   transform: scale(1.035);
 }
 .zoomable {
+  position: relative;
   cursor: zoom-in;
+}
+.zoomable:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 4px;
+}
+/* "Click to enlarge" pill: shown on hover and on keyboard focus */
+.zoom-hint {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 9px;
+  border-radius: 999px;
+  background: rgba(17, 21, 27, 0.82);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s, transform 0.25s var(--ease-out);
+}
+.zoom-hint svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.zoomable:hover .zoom-hint,
+.zoomable:focus-visible .zoom-hint {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .zoomable:hover .zoom-hint {
+    opacity: 0;
+  }
 }
 .caption {
   margin-top: 16px;
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.65;
   color: var(--muted);
   max-width: 520px;
 }
@@ -1907,7 +1955,7 @@ main {
   height: 22px;
   border-radius: 6px;
   background: var(--line);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 22px;
   padding: 0 10px;
   color: var(--muted);
@@ -2095,8 +2143,16 @@ main {
   font-size: 16px;
 }
 .step span {
-  font-size: 14px;
+  font-size: 16px;
+  line-height: 1.65;
   color: var(--muted);
+}
+/* Case-study reading text: at least 16px on desktop, 15px on phones */
+@media (max-width: 700px) {
+  .caption,
+  .step span {
+    font-size: 15px;
+  }
 }
 .c2-chart {
   margin-top: clamp(50px, 7vw, 90px);
@@ -2535,9 +2591,6 @@ main {
   position: fixed;
   inset: 0;
   z-index: 9600;
-  display: grid;
-  place-items: center;
-  padding: 5vh 5vw;
   background: rgba(17, 21, 27, 0.88);
   backdrop-filter: blur(8px);
   opacity: 0;
@@ -2547,21 +2600,49 @@ main {
 .lightbox.is-open {
   opacity: 1;
   visibility: visible;
+  /* visible at once, so focus can move into the dialog as it opens */
+  transition: opacity 0.45s var(--ease-out), visibility 0s;
 }
+.lightbox__stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 88px 5vw 72px;
+  outline: none;
+}
+.lightbox__stage:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+.lightbox__stage.is-pannable {
+  cursor: grab;
+}
+.lightbox__stage.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+/* margin: auto centres the image while still letting a large one scroll */
 .lightbox img {
-  max-width: 100%;
-  max-height: 84vh;
+  flex: none;
+  margin: auto;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
   border-radius: 14px;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-  transform: scale(0.92);
-  transition: transform 0.6s var(--ease-out);
+  transform: scale(0.96);
+  transition: transform 0.4s var(--ease-out);
   background: #fff;
+  -webkit-user-drag: none;
 }
 .lightbox.is-open img {
   transform: none;
 }
 .lightbox__close {
   position: absolute;
+  z-index: 2;
   top: 22px;
   right: 22px;
   width: 52px;
@@ -2582,6 +2663,8 @@ main {
 }
 .lightbox__cap {
   position: absolute;
+  z-index: 2;
+  pointer-events: none;
   bottom: 22px;
   left: 50%;
   transform: translateX(-50%);
@@ -3159,7 +3242,7 @@ a.contact-item:hover,
 }
 .contact-item small {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;

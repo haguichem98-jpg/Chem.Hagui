@@ -61,7 +61,7 @@ INDEX = [
     ('<a class="big" href="#work"><span><em>Work</em></span></a>', '<a class="big" href="#work"><span><em>Projets</em></span></a>'),
     ('<section class="hero" aria-label="Introduction">', '<section class="hero" aria-label="Présentation">'),
     ('<span class="status-dot"></span> Open to new opportunities · Amsterdam', '<span class="status-dot"></span> Ouverte à de nouvelles opportunités · Amsterdam'),
-    ('<em>Hello,</em> I am', '<em>Bonjour,</em> je suis'),
+    ('<h1 class="hero__title" data-split>Marketing that <em>moves <span class="hero__name">numbers.', '<h1 class="hero__title" data-split>Un marketing qui <em>fait bouger les <span class="hero__name">chiffres.'),
     ('<strong>Curious by nature, driven by results.</strong><br />', '<strong>Curieuse de nature, guidée par les résultats.</strong><br />'),
     ('Marketing Specialist building performance marketing, lead generation and paid media that move numbers across European markets. Always learning, always testing, always looking for the next way to do it better.',
      'Spécialiste marketing, je conçois des campagnes de performance, de génération de leads et de médias payants qui font bouger les chiffres sur les marchés européens. Toujours en apprentissage, toujours en test, toujours à la recherche d\'une meilleure façon de faire.'),

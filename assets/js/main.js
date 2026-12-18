@@ -33,6 +33,9 @@
         subject: (r, n) => `Contact portfolio — ${r} — ${n}`,
         mailSubject: (r, n) => `[${r}] Message de ${n}`,
         general: "Général",
+        enlarge: "Cliquer pour agrandir",
+        preview: "Aperçu de l'image",
+        closePreview: "Fermer l'aperçu",
         locale: "fr-FR",
       }
     : {
@@ -46,6 +49,9 @@
         subject: (r, n) => `Portfolio contact — ${r} — ${n}`,
         mailSubject: (r, n) => `[${r}] Message from ${n}`,
         general: "General",
+        enlarge: "Click to enlarge",
+        preview: "Image preview",
+        closePreview: "Close preview",
         locale: "en-GB",
       };
 
@@ -491,36 +497,63 @@
      --------------------------------------------------------------------- */
   const zoomables = $$(".zoomable");
   if (zoomables.length) {
+    // The image is shown at its natural size, centred; when it is larger than
+    // the screen the stage scrolls (wheel, touch, arrow keys) or pans by drag.
     const lb = document.createElement("div");
     lb.className = "lightbox";
     lb.setAttribute("role", "dialog");
     lb.setAttribute("aria-modal", "true");
-    lb.setAttribute("aria-label", "Image preview");
+    lb.setAttribute("aria-label", T.preview);
     lb.innerHTML =
-      '<button class="lightbox__close" aria-label="Close preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img alt=""><p class="lightbox__cap"></p>';
+      `<button class="lightbox__close" type="button" aria-label="${T.closePreview}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>` +
+      '<div class="lightbox__stage" tabindex="0" data-lenis-prevent><img alt=""></div><p class="lightbox__cap"></p>';
     document.body.appendChild(lb);
-    const img = $("img", lb);
+    const stage = $(".lightbox__stage", lb);
+    const img = $("img", stage);
     const cap = $(".lightbox__cap", lb);
+    const closeBtn = $(".lightbox__close", lb);
+    let lastFocus = null;
+
+    const fitState = () => {
+      const big = stage.scrollWidth > stage.clientWidth + 1 || stage.scrollHeight > stage.clientHeight + 1;
+      stage.classList.toggle("is-pannable", big);
+      if (big) {
+        // start centred on the image
+        stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
+        stage.scrollTop = (stage.scrollHeight - stage.clientHeight) / 2;
+      }
+    };
     const close = () => {
+      if (!lb.classList.contains("is-open")) return;
       lb.classList.remove("is-open");
       document.body.style.overflow = "";
       lenis && lenis.start();
+      lastFocus && lastFocus.focus();
     };
-    let lastFocus = null;
     zoomables.forEach((el) => {
       el.setAttribute("tabindex", "0");
       el.setAttribute("role", "button");
+      el.setAttribute("aria-haspopup", "dialog");
+      const hint = document.createElement("span");
+      hint.className = "zoom-hint";
+      hint.setAttribute("aria-hidden", "true");
+      hint.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M11 8v6M8 11h6"/></svg>${T.enlarge}`;
+      el.appendChild(hint);
       const open = () => {
-        const src = el.dataset.full || $("img", el)?.src || el.src;
+        const src = el.dataset.full || $("img", el)?.currentSrc || $("img", el)?.src || el.src;
         const alt = $("img", el)?.alt || el.alt || "";
-        img.src = src;
         img.alt = alt;
         cap.textContent = alt;
         lastFocus = el;
+        stage.classList.remove("is-pannable");
+        img.onload = fitState;
+        img.src = src;
+        if (img.complete && img.naturalWidth) requestAnimationFrame(fitState);
         lb.classList.add("is-open");
         document.body.style.overflow = "hidden";
         lenis && lenis.stop();
-        $(".lightbox__close", lb).focus();
+        void lb.offsetWidth; // apply the open state before moving focus
+        closeBtn.focus();
       };
       el.addEventListener("click", open);
       el.addEventListener("keydown", (e) => {
@@ -530,13 +563,41 @@
         }
       });
     });
-    lb.addEventListener("click", (e) => {
-      if (e.target !== img) {
-        close();
-        lastFocus && lastFocus.focus();
+    closeBtn.addEventListener("click", close);
+
+    // Drag to pan with a mouse; a click on the dark backdrop closes.
+    let drag = null;
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      drag = { x: e.clientX, y: e.clientY, sl: stage.scrollLeft, st: stage.scrollTop, moved: false };
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+      if (drag.moved && stage.classList.contains("is-pannable")) {
+        stage.classList.add("is-dragging");
+        stage.scrollLeft = drag.sl - dx;
+        stage.scrollTop = drag.st - dy;
       }
     });
-    document.addEventListener("keydown", (e) => e.key === "Escape" && lb.classList.contains("is-open") && close());
+    window.addEventListener("pointerup", () => setTimeout(() => { drag = null; stage.classList.remove("is-dragging"); }, 0));
+    stage.addEventListener("click", (e) => {
+      if (drag && drag.moved) return;
+      if (e.target !== img) close();
+    });
+    window.addEventListener("resize", () => lb.classList.contains("is-open") && fitState());
+
+    // Keyboard: Esc closes, Tab stays inside the dialog, arrows scroll the stage.
+    lb.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") {
+        const items = [closeBtn, stage];
+        const i = items.indexOf(document.activeElement);
+        e.preventDefault();
+        items[(i + (e.shiftKey ? items.length - 1 : 1)) % items.length].focus();
+      }
+    });
+    document.addEventListener("keydown", (e) => e.key === "Escape" && close());
   }
 
   /* ---------------------------------------------------------------------
