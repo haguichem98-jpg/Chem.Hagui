@@ -663,10 +663,20 @@ em.serif {
 .mobile-menu__foot {
   margin-top: 40px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px 24px;
-  font-size: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 15px;
+}
+.mobile-menu__foot .lang {
+  margin-bottom: 4px;
+}
+.mobile-menu__foot > a {
   opacity: 0.85;
+  transition: opacity 0.3s;
+}
+.mobile-menu__foot > a:hover {
+  opacity: 1;
 }
 @media (max-width: 880px) {
   .nav__links,
@@ -675,6 +685,36 @@ em.serif {
   }
   .burger {
     display: grid;
+  }
+  /* Same visual inset on both sides: the 36px logo and the 44px buttons sit
+     the same distance from the bar's edge as from its top and bottom. */
+  .nav__inner {
+    gap: 8px;
+    padding: 0 10px 0 14px;
+  }
+  .nav__inner > * {
+    min-width: 0;
+  }
+  .nav__actions {
+    flex: none;
+    gap: 6px;
+  }
+}
+@media (max-width: 520px) {
+  .nav__inner {
+    padding: 0 11px 0 13px;
+  }
+  .nav__actions .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .nav__actions .lang {
+    height: 40px;
+    padding: 3px;
+  }
+  .nav__actions .lang a {
+    width: 32px;
+    height: 32px;
   }
 }
 
@@ -3407,7 +3447,7 @@ html.lenis {
   background: #fff;
   color: var(--wine);
 }
-@media (max-width: 380px) {
+@media (max-width: 374px) {
   .nav__inner .brand span:last-child {
     display: none;
   }
