@@ -157,10 +157,11 @@
   function reveal() {
     html.classList.add("is-loaded");
     html.classList.remove("is-leaving");
-    setTimeout(() => {
+    // Start the reveals on the next frame, while the curtain lifts away.
+    requestAnimationFrame(() => {
       html.classList.add("is-ready");
       startObservers();
-    }, reduceMotion ? 0 : 450);
+    });
   }
 
   let started = false;
@@ -168,9 +169,8 @@
     if (started) return;
     started = true;
     const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    Promise.race([fontsReady, new Promise((r) => setTimeout(r, 1200))]).then(() =>
-      setTimeout(reveal, reduceMotion ? 0 : 250)
-    );
+    // Show the page as soon as the fonts are in (or after 800 ms at most).
+    Promise.race([fontsReady, new Promise((r) => setTimeout(r, 800))]).then(reveal);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
@@ -206,7 +206,7 @@
     void curtain.offsetWidth; // reflow
     html.classList.add("is-leaving");
     curtain.classList.remove("curtain--prep");
-    setTimeout(() => (location.href = url.href), 850);
+    setTimeout(() => (location.href = url.href), 300);
   });
 
   /* ---------------------------------------------------------------------
@@ -425,44 +425,9 @@
   }
 
   /* ---------------------------------------------------------------------
-     Custom cursor, magnetic buttons, tilt cards
+     Magnetic buttons, tilt cards, work preview (mouse only)
      --------------------------------------------------------------------- */
   if (finePointer && !reduceMotion) {
-    const cursor = document.createElement("div");
-    cursor.className = "cursor";
-    cursor.innerHTML = '<div class="cursor__ring"><span></span></div><div class="cursor__dot"></div>';
-    document.body.appendChild(cursor);
-    html.classList.add("has-cursor");
-    const ring = $(".cursor__ring", cursor);
-    const dot = $(".cursor__dot", cursor);
-    const label = $("span", ring);
-    let mx = -100, my = -100, rx = -100, ry = -100;
-    window.addEventListener("mousemove", (e) => {
-      mx = e.clientX;
-      my = e.clientY;
-      dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
-    });
-    document.addEventListener("mouseleave", () => cursor.classList.add("is-hidden"));
-    document.addEventListener("mouseenter", () => cursor.classList.remove("is-hidden"));
-    (function loop() {
-      rx = lerp(rx, mx, 0.18);
-      ry = lerp(ry, my, 0.18);
-      ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
-      requestAnimationFrame(loop);
-    })();
-    document.addEventListener("mouseover", (e) => {
-      const lab = e.target.closest("[data-cursor]");
-      const hov = e.target.closest("a, button, label, .zoomable, input, textarea");
-      if (lab) {
-        label.textContent = lab.dataset.cursor;
-        cursor.classList.add("is-label");
-        cursor.classList.remove("is-hover");
-      } else {
-        cursor.classList.remove("is-label");
-        cursor.classList.toggle("is-hover", !!hov);
-      }
-    });
-
     $$("[data-magnetic]").forEach((el) => {
       const strength = parseFloat(el.dataset.magnetic) || 0.3;
       el.addEventListener("mousemove", (e) => {

@@ -98,8 +98,6 @@ INDEX = [
     ('Case studies that <em class="accent">moved the numbers</em>', 'Des études de cas qui <em class="accent">ont fait bouger les chiffres</em>'),
     ('Three campaigns, three industries — industrial B2B, SaaS and FMCG. Each one owned end-to-end, from strategy to reporting.',
      'Trois campagnes, trois secteurs — B2B industriel, SaaS et grande consommation. Chacune portée de bout en bout, de la stratégie au reporting.'),
-    ('data-cursor="View"', 'data-cursor="Voir"'),
-    ('data-cursor="Zoom"', 'data-cursor="Agrandir"'),
     ('<span class="work-row__title">B2B Lead Generation Campaign</span>', '<span class="work-row__title">Campagne de génération de leads B2B</span>'),
     ('<span class="work-row__title">Multi-Channel Paid Campaign with ROI Impact</span>', '<span class="work-row__title">Campagne payante multicanale à fort ROI</span>'),
     ('<span class="work-row__title">Online Brand Activation</span>', '<span class="work-row__title">Activation de marque en ligne</span>'),

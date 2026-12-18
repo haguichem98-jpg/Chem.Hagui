@@ -576,33 +576,31 @@ em.serif {
 .is-loaded .curtain__panel {
   transform: translateY(-101%);
   border-radius: 0 0 50% 50% / 0 0 12vh 12vh;
-  transition: transform 1s var(--ease-in-out), border-radius 1s var(--ease-in-out);
-}
-.is-loaded .curtain__panel--2 {
-  transition-delay: 0.08s;
+  transition: transform 0.55s var(--ease-out), border-radius 0.55s var(--ease-out);
 }
 .is-loaded .curtain__panel--1 {
-  transition-delay: 0.18s;
+  transition-delay: 0.05s;
 }
 .is-loaded .curtain__label span {
   transform: translateY(-110%);
-  transition: transform 0.6s var(--ease-in-out);
+  transition: transform 0.35s var(--ease-out);
 }
 /* exit: panels come in from bottom */
 .is-leaving .curtain {
   pointer-events: all;
 }
+/* The page navigates after 300 ms, so both panels must be in place by then. */
 .is-leaving .curtain__panel {
   transform: translateY(0);
   border-radius: 0;
-  transition: transform 0.75s var(--ease-in-out), border-radius 0.75s var(--ease-in-out);
+  transition: transform 0.26s var(--ease-out), border-radius 0.26s var(--ease-out);
 }
 .is-leaving .curtain__panel--1 {
-  transition-delay: 0.06s;
+  transition-delay: 0.03s;
 }
 .is-leaving .curtain__label span {
   transform: translateY(0);
-  transition: transform 0.5s var(--ease-out) 0.35s;
+  transition: transform 0.22s var(--ease-out) 0.06s;
 }
 .curtain--prep .curtain__panel {
   transform: translateY(101%) !important;
@@ -881,84 +879,6 @@ em.serif {
   }
 }
 
-/* ---------- Custom cursor ----------
-   White + "difference" blending inverts whatever is underneath, so the cursor
-   stays clearly visible on light, dark and image backgrounds alike. */
-.cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 9500;
-  pointer-events: none;
-  display: none;
-}
-.has-cursor .cursor {
-  display: block;
-}
-.cursor__dot,
-.cursor__ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  border-radius: 50%;
-  mix-blend-mode: difference;
-}
-.cursor__dot {
-  width: 8px;
-  height: 8px;
-  background: #fff;
-  transition: opacity 0.3s, width 0.3s, height 0.3s;
-}
-.cursor__ring {
-  width: 40px;
-  height: 40px;
-  border: 1.5px solid #fff;
-  display: grid;
-  place-items: center;
-  transition: width 0.45s var(--ease-out), height 0.45s var(--ease-out), background 0.35s, border-color 0.35s, opacity 0.3s;
-}
-.cursor__ring span {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #000;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.cursor.is-hover .cursor__ring {
-  width: 64px;
-  height: 64px;
-  background: #fff;
-}
-.cursor.is-hover .cursor__dot {
-  opacity: 0;
-}
-.cursor.is-label .cursor__ring {
-  width: 90px;
-  height: 90px;
-  background: #fff;
-}
-.cursor.is-label .cursor__ring span {
-  opacity: 1;
-}
-.cursor.is-label .cursor__dot {
-  opacity: 0;
-}
-.cursor.is-hidden {
-  opacity: 0;
-}
-.has-cursor,
-.has-cursor a,
-.has-cursor button {
-  cursor: none;
-}
-.has-cursor input,
-.has-cursor textarea,
-.has-cursor select {
-  cursor: text;
-}
-
 /* ---------- Reveal animations ---------- */
 [data-reveal] {
   opacity: 0;
@@ -1019,6 +939,17 @@ main {
   opacity: 1;
   transform: none;
   filter: none;
+}
+/* The first screen settles a little faster than content further down. */
+.hero [data-reveal],
+.r-hero [data-reveal],
+.hero .split .w > span,
+.r-hero .split .w > span {
+  transition-duration: 0.9s;
+}
+.hero .split .w > span,
+.r-hero .split .w > span {
+  transition-delay: calc(var(--i) * 0.035s + var(--d, 0s));
 }
 
 
