@@ -384,6 +384,13 @@
     pill.style.opacity = "1";
   }
   if (links && pill) {
+    // A link marked active in the markup (e.g. "Work" on a case page) starts highlighted.
+    const preset = $(".nav__link.is-active", links);
+    if (preset) {
+      const place = () => movePill(preset);
+      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(place);
+      window.addEventListener("resize", place);
+    }
     $$(".nav__link", links).forEach((l) => l.addEventListener("mouseenter", () => movePill(l)));
     links.addEventListener("mouseleave", () => {
       const active = $(".nav__link.is-active", links);

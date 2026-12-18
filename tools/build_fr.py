@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build the French version of the site.
 
-Reads the English pages (index.html, resume.html) and writes fr/index.html and
-fr/resume.html, translating every visible string and fixing asset paths.
+Reads the English pages (index.html, resume.html and the case studies in
+work/) and writes their copies under fr/, translating every visible string and
+fixing asset paths. Each page has its own list of string pairs (see PAGES).
 
 Run it from the repository root after editing an English page:
 
@@ -39,8 +40,8 @@ COMMON = [
      '<p style="margin-top: 16px; opacity: 0.7; max-width: 340px">Spécialiste marketing — marketing de la performance, génération de leads et médias payants sur les marchés européens.</p>'),
     ('Chem Hagui. All rights reserved.', 'Chem Hagui. Tous droits réservés.'),
     ('class="to-top">Back to top', 'class="to-top">Retour en haut'),
-    ('<a href="star-catcher/" class="footer__side" data-transition="Star Catcher">Side project: Star Catcher <span>(built with Claude Code)</span></a>',
-     '<a href="../star-catcher/" class="footer__side" data-transition="Star Catcher">Projet perso : Star Catcher <span>(créé avec Claude Code)</span></a>'),
+    ('class="footer__side" data-transition="Star Catcher">Side project: Star Catcher <span>(built with Claude Code)</span>',
+     'class="footer__side" data-transition="Star Catcher">Projet perso : Star Catcher <span>(créé avec Claude Code)</span>'),
     ('alt="Headshot of Chem Hagui"', 'alt="Photo de Chem Hagui"'),
 ]
 
@@ -101,15 +102,70 @@ INDEX = [
     ('<span class="work-row__title">Multi-Channel Paid Campaign with ROI Impact</span>', '<span class="work-row__title">Campagne payante multicanale à fort ROI</span>'),
     ('<span class="work-row__title">Online Brand Activation</span>', '<span class="work-row__title">Activation de marque en ligne</span>'),
     ('<span>Social</span><span>Search</span>', '<span>Social</span><span>Search</span>'),
-    # case 01
-    ('<span class="eyebrow" data-reveal>Case study 01</span>', '<span class="eyebrow" data-reveal>Étude de cas 01</span>'),
-    ('B2B Lead Generation <em>Campaign</em>', 'Campagne de génération <em>de leads B2B</em>'),
+    # case-study teasers
+    ('aria-label="Case studies"', 'aria-label="Études de cas"'),
+    ('<span class="eyebrow">Case study 01</span>', '<span class="eyebrow">Étude de cas 01</span>'),
+    ('<span class="eyebrow">Case study 02</span>', '<span class="eyebrow">Étude de cas 02</span>'),
+    ('<span class="eyebrow">Case study 03</span>', '<span class="eyebrow">Étude de cas 03</span>'),
     ('<dt>Client</dt>', '<dt>Client</dt>'),
+    ('>Read the case study\n', '>Lire l\'étude de cas\n'),
+    ('alt="IMI Food and Beverage landing page built from scratch"', 'alt="Landing page Food and Beverage d\'IMI créée de zéro"'),
+    ('alt="Paid Ads Strategy framework: campaign elements, channel selection, frequency and scheduling, content revamping"', 'alt="Cadre de la stratégie publicitaire : éléments de campagne, choix des canaux, fréquence et calendrier, refonte des contenus"'),
+    ('alt="Persil Deep Clean eCoupon visual: 2 euro discount, mother and child"', 'alt="Visuel e-coupon Persil Deep Clean : 2 euros de réduction, une mère et son enfant"'),
+]
+
+# Case-study titles: each appears on the homepage teasers, on its own page
+# and as the "Next case study" link of the page before it.
+TITLE_IMI = ('B2B Lead Generation <em>Campaign</em>', 'Campagne de génération <em>de leads B2B</em>')
+TITLE_MASS = ('Multi-Channel Paid Campaign <em>with ROI Impact</em>', 'Campagne payante multicanale <em>à fort ROI</em>')
+TITLE_HENKEL = ('Online Brand <em>Activation</em>', 'Activation de marque <em>en ligne</em>')
+
+# ---------------------------------------------------------------------------
+# Contact call-to-action and footer line shared by the homepage and case pages
+# ---------------------------------------------------------------------------
+CTA = [
+    ("<span class=\"eyebrow\">Let's work together</span>", '<span class="eyebrow">Travaillons ensemble</span>'),
+    ('Open to new <em>opportunities</em>', 'Ouverte à de nouvelles <em>opportunités</em>'),
+    ("Looking for someone who can own a campaign from brief to board-ready results? I'd love to hear about it.",
+     "Vous cherchez quelqu'un capable de porter une campagne du brief jusqu'aux résultats présentés en comité de direction ? J'aimerais beaucoup en discuter."),
+    ('>View my resume\n', '>Voir mon CV\n'),
+    ('>Get in touch\n', '>Me contacter\n'),
+    ('<div><small>Address</small><span>Amsterdam, the Netherlands</span></div>', '<div><small>Adresse</small><span>Amsterdam, Pays-Bas</span></div>'),
+    ('<small>Email</small>', '<small>E-mail</small>'),
+    ('Open to work • Marketing Specialist • ', 'Ouverte aux offres • Spécialiste Marketing • '),
+    ("data-transition=\"Contact\">Let's work <em>together</em>", 'data-transition="Contact">Travaillons <em>ensemble</em>'),
+]
+
+# ---------------------------------------------------------------------------
+# Strings shared by every case-study page (work/*.html)
+# ---------------------------------------------------------------------------
+CASE = [
+    ('aria-label="Chem Hagui — home"', 'aria-label="Chem Hagui — accueil"'),
+    ('<a class="nav__link" href="../index.html#about">About</a>', '<a class="nav__link" href="../index.html#about">À propos</a>'),
+    ('<a class="nav__link is-active" href="../index.html#work" aria-current="true">Work</a>', '<a class="nav__link is-active" href="../index.html#work" aria-current="true">Projets</a>'),
+    ('<a class="big" href="../index.html#about"><span>About</span></a>', '<a class="big" href="../index.html#about"><span>À propos</span></a>'),
+    ('<a class="big" href="../index.html#work"><span><em>Work</em></span></a>', '<a class="big" href="../index.html#work"><span><em>Projets</em></span></a>'),
+    ('</svg>Back to all work</a>', '</svg>Retour à tous les projets</a>'),
+    ('aria-label="Next case study"', 'aria-label="Étude de cas suivante"'),
+    ('<span class="eyebrow">Next case study</span>', '<span class="eyebrow">Étude de cas suivante</span>'),
+    ('<dt>Client</dt>', '<dt>Client</dt>'),
+    ('<h3><span>?</span>The challenge</h3>', '<h3><span>?</span>Le défi</h3>'),
+    ('<h3><span>✓</span>What I did</h3>', '<h3><span>✓</span>Mon intervention</h3>'),
+    ('<span class="tools__title">Tool stack</span>', '<span class="tools__title">Outils</span>'),
+    ('<span>Results</span>', '<span>Résultats</span>'),
+]
+
+# ---------------------------------------------------------------------------
+# Case study page: work/imi-lead-generation.html
+# ---------------------------------------------------------------------------
+WORK_IMI = [
+    ('B2B Lead Generation Campaign for IMI — Case study · Chem Hagui', 'Campagne de génération de leads B2B pour IMI — Étude de cas · Chem Hagui'),
+    ('content="Case study: B2B lead generation campaign for IMI in Food &amp; Beverage (FBNL) — strategy, creative, execution and CRM handoff with LinkedIn Ads, a landing page and Salesforce."',
+     'content="Étude de cas : campagne de génération de leads B2B pour IMI dans l\'agroalimentaire &amp; les boissons (FBNL) — stratégie, création, exécution et transfert CRM avec LinkedIn Ads, une landing page et Salesforce."'),
+    ('<span class="eyebrow" data-reveal>Case study 01</span>', '<span class="eyebrow" data-reveal>Étude de cas 01</span>'),
     ('<div><dt>Market</dt><dd>Food &amp; Beverage · FBNL</dd></div>', '<div><dt>Marché</dt><dd>Agroalimentaire &amp; boissons · FBNL</dd></div>'),
     ('<div><dt>Scope</dt><dd>Strategy, creative, execution &amp; CRM handoff</dd></div>', '<div><dt>Périmètre</dt><dd>Stratégie, création, exécution &amp; transfert CRM</dd></div>'),
     ('<div><dt>Channels</dt><dd>LinkedIn Ads · Landing page · Salesforce</dd></div>', '<div><dt>Canaux</dt><dd>LinkedIn Ads · Landing page · Salesforce</dd></div>'),
-    ('<h3><span>?</span>The challenge</h3>', '<h3><span>?</span>Le défi</h3>'),
-    ('<h3><span>✓</span>What I did</h3>', '<h3><span>✓</span>Mon intervention</h3>'),
     ("<p>IMI's Food &amp; Beverage vertical had deep product expertise but no structured digital acquisition strategy for the FBNL market. Awareness was limited, inbound demand was inconsistent, and the sales team had no reliable pipeline of marketing-qualified leads.</p>",
      "<p>La division Food &amp; Beverage d'IMI disposait d'une solide expertise produit, mais d'aucune stratégie d'acquisition digitale structurée pour le marché FBNL. La notoriété était limitée, la demande entrante irrégulière et l'équipe commerciale n'avait pas de flux fiable de leads qualifiés par le marketing.</p>"),
     ('<p>The brief was clear: build a campaign that generates qualified demand and delivers it directly into CRM with zero room for a broken handoff.</p>',
@@ -123,7 +179,6 @@ INDEX = [
     ('Zero friction, <em class="italic accent">zero manual entry.</em>', 'Zéro friction, <em class="italic accent">zéro saisie manuelle.</em>'),
     ("<p class=\"muted\">Leads were captured directly through LinkedIn's native lead gen forms: pre-filled with prospect data and synced into Salesforce for immediate sales follow-up.</p>",
      '<p class="muted">Les leads étaient captés directement via les formulaires natifs de LinkedIn : pré-remplis avec les données du prospect et synchronisés dans Salesforce pour un suivi commercial immédiat.</p>'),
-    ('<span class="tools__title">Tool stack</span>', '<span class="tools__title">Outils</span>'),
     ("alt=\"LinkedIn document ad distributing IMI's TruControl MS whitepaper\"", 'alt="Publicité document LinkedIn diffusant le livre blanc TruControl MS d\'IMI"'),
     ('<span class="c1-ads__label">Document ad</span>', '<span class="c1-ads__label">Publicité document</span>'),
     ('alt="LinkedIn single image ad for IMI TruControl MS valve"', 'alt="Publicité image LinkedIn pour la vanne IMI TruControl MS"'),
@@ -138,7 +193,6 @@ INDEX = [
     ('<span class="eyebrow">Conversion hub</span>', '<span class="eyebrow">Hub de conversion</span>'),
     ("The landing page was built from scratch to serve as the campaign's conversion hub: housing the whitepaper download, product information, and a secondary lead capture form for prospects arriving outside of LinkedIn.",
      "La landing page a été créée de zéro pour servir de hub de conversion à la campagne : téléchargement du livre blanc, informations produit et second formulaire de captation pour les prospects arrivant hors de LinkedIn."),
-    ('<span>Results</span>', '<span>Résultats</span>'),
     ('<p class="result__label">Qualified leads generated</p>', '<p class="result__label">Leads qualifiés générés</p>'),
     ('<p class="result__label">Landing page conversion rate</p>', '<p class="result__label">Taux de conversion de la landing page</p>'),
     ('<p class="result__label">Average CTR</p>', '<p class="result__label">CTR moyen</p>'),
@@ -148,9 +202,16 @@ INDEX = [
     ('data-count="0.5" data-decimals="1" data-suffix="%">0.5%', 'data-count="0.5" data-decimals="1" data-suffix=" %">0,5 %'),
     ('data-count="85" data-suffix="k+">85k+', 'data-count="85" data-suffix="k+">85k+'),
     ('data-count="20" data-prefix="€" data-suffix="k">€20k', 'data-count="20" data-suffix=" k€">20 k€'),
-    # case 02
+]
+
+# ---------------------------------------------------------------------------
+# Case study page: work/mass-analytics-paid-media.html
+# ---------------------------------------------------------------------------
+WORK_MASS = [
+    ('Multi-Channel Paid Campaign with ROI Impact for MASS Analytics — Case study · Chem Hagui', 'Campagne payante multicanale à fort ROI pour MASS Analytics — Étude de cas · Chem Hagui'),
+    ('content="Case study: MASS Analytics\' first paid media strategy across Google, LinkedIn and YouTube, measured with a Marketing Mix Model (CRISP-DM). B2B SaaS, marketing analytics."',
+     'content="Étude de cas : la première stratégie média payante de MASS Analytics sur Google, LinkedIn et YouTube, mesurée avec un Marketing Mix Model (CRISP-DM). SaaS B2B, marketing analytics."'),
     ('<span class="eyebrow" data-reveal>Case study 02</span>', '<span class="eyebrow" data-reveal>Étude de cas 02</span>'),
-    ('Multi-Channel Paid Campaign <em>with ROI Impact</em>', 'Campagne payante multicanale <em>à fort ROI</em>'),
     ('<div><dt>Industry</dt><dd>B2B SaaS · Marketing analytics</dd></div>', '<div><dt>Secteur</dt><dd>SaaS B2B · Marketing analytics</dd></div>'),
     ('<div><dt>Channels</dt><dd>Google · LinkedIn · YouTube</dd></div>', '<div><dt>Canaux</dt><dd>Google · LinkedIn · YouTube</dd></div>'),
     ('<div><dt>Method</dt><dd>Marketing Mix Modelling (CRISP-DM)</dd></div>', '<div><dt>Méthode</dt><dd>Marketing Mix Modelling (CRISP-DM)</dd></div>'),
@@ -186,9 +247,17 @@ INDEX = [
     ('data-prefix="+" data-suffix="%">+164%', 'data-prefix="+" data-suffix=" %">+164 %'),
     ('data-count="31" data-suffix="%">31%', 'data-count="31" data-suffix=" %">31 %'),
     ('data-count="22" data-suffix="%">22%', 'data-count="22" data-suffix=" %">22 %'),
-    # case 03
+]
+
+# ---------------------------------------------------------------------------
+# Case study page: work/henkel-persil-brand-activation.html
+# ---------------------------------------------------------------------------
+WORK_HENKEL = [
+    ('Online Brand Activation for Henkel · Persil — Case study · Chem Hagui', 'Activation de marque en ligne pour Henkel · Persil — Étude de cas · Chem Hagui'),
+    ('content="Case study: online brand activation for Persil (Henkel, FMCG, Benelux) across social, search, eCoupons and influencers, for Dutch- and French-speaking audiences."',
+     'content="Étude de cas : activation de marque en ligne pour Persil (Henkel, grande consommation, Benelux) sur les réseaux sociaux, le search, les e-coupons et l\'influence, pour des audiences néerlandophones et francophones."'),
     ('<span class="eyebrow" data-reveal>Case study 03</span>', '<span class="eyebrow" data-reveal>Étude de cas 03</span>'),
-    ('Online Brand <em>Activation</em>', 'Activation de marque <em>en ligne</em>'),
+    ('data-count="31" data-suffix="%">31%', 'data-count="31" data-suffix=" %">31 %'),
     ('<div><dt>Brand</dt><dd>Persil · FMCG · Benelux</dd></div>', '<div><dt>Marque</dt><dd>Persil · Grande consommation · Benelux</dd></div>'),
     ('<div><dt>Channels</dt><dd>Social · Search · eCoupons · Influencers</dd></div>', '<div><dt>Canaux</dt><dd>Social · Search · e-coupons · Influence</dd></div>'),
     ('<div><dt>Audiences</dt><dd>Dutch &amp; French-speaking</dd></div>', '<div><dt>Audiences</dt><dd>Néerlandophones &amp; francophones</dd></div>'),
@@ -225,18 +294,8 @@ INDEX = [
     ('data-count="39" data-suffix="%">39%', 'data-count="39" data-suffix=" %">39 %'),
     ('data-count="6.99" data-decimals="2" data-suffix="%">6.99%', 'data-count="6.99" data-decimals="2" data-suffix=" %">6,99 %'),
     ('data-count="26" data-suffix="%">26%', 'data-count="26" data-suffix=" %">26 %'),
-    # CTA + footer
-    ("<span class=\"eyebrow\">Let's work together</span>", '<span class="eyebrow">Travaillons ensemble</span>'),
-    ('Open to new <em>opportunities</em>', 'Ouverte à de nouvelles <em>opportunités</em>'),
-    ("Looking for someone who can own a campaign from brief to board-ready results? I'd love to hear about it.",
-     "Vous cherchez quelqu'un capable de porter une campagne du brief jusqu'aux résultats présentés en comité de direction ? J'aimerais beaucoup en discuter."),
-    ('>View my resume\n', '>Voir mon CV\n'),
-    ('>Get in touch\n', '>Me contacter\n'),
-    ('<div><small>Address</small><span>Amsterdam, the Netherlands</span></div>', '<div><small>Adresse</small><span>Amsterdam, Pays-Bas</span></div>'),
-    ('<small>Email</small>', '<small>E-mail</small>'),
-    ('Open to work • Marketing Specialist • ', 'Ouverte aux offres • Spécialiste Marketing • '),
-    ("data-transition=\"Contact\">Let's work <em>together</em>", 'data-transition="Contact">Travaillons <em>ensemble</em>'),
 ]
+
 
 # ---------------------------------------------------------------------------
 # Resume page
@@ -390,32 +449,51 @@ def translate(src, pairs, name):
 
 
 def localise_paths(html, page):
-    """Point assets at ../assets, wire the language switch and metadata."""
+    """Point assets one level deeper, wire the language switch and metadata.
+
+    `page` is the English page's path from the site root, e.g. "index.html" or
+    "work/imi-lead-generation.html". The French copy lives at fr/<page>, one
+    folder deeper, so shared files (assets/, star-catcher/) get one more "../".
+    Links between pages stay relative and so point at the French pages.
+    """
     html = html.replace('<html lang="en"', '<html lang="fr"', 1)
-    html = re.sub(r'(href|src|data-preview|data-full)="assets/', r'\1="../assets/', html)
-    # language switch: EN -> ../page, FR current
-    html = html.replace(f'<a href="{page}" lang="en" aria-current="true">EN</a>',
-                        f'<a href="../{page}" lang="en" hreflang="en" data-transition="English">EN</a>')
-    html = html.replace(f'<a href="fr/{page}" lang="fr" hreflang="fr" data-transition="Français">FR</a>',
-                        f'<a href="{page}" lang="fr" aria-current="true">FR</a>')
+    name = page.rsplit("/", 1)[-1]
+    up = "../" * page.count("/")            # "" for root pages, "../" for work/
+    # language switch: EN -> the English page, FR is the current page
+    html = html.replace(f'<a href="{name}" lang="en" aria-current="true">EN</a>',
+                        f'<a href="../{up}{page}" lang="en" hreflang="en" data-transition="English">EN</a>')
+    html = html.replace(f'<a href="{up}fr/{page}" lang="fr" hreflang="fr" data-transition="Français">FR</a>',
+                        f'<a href="{name}" lang="fr" aria-current="true">FR</a>')
+    html = re.sub(r'(href|src|data-preview|data-full)="' + re.escape(up) + r'(assets/|star-catcher/)',
+                  lambda m: f'{m.group(1)}="../{up}{m.group(2)}', html)
     slug = "" if page == "index.html" else page
-    html = html.replace(f'<meta property="og:url" content="{SITE}/{slug}" />',
-                        f'<meta property="og:url" content="{SITE}/fr/{slug}" />')
+    for tag in ('<meta property="og:url" content="{}" />', '<link rel="canonical" href="{}" />'):
+        html = html.replace(tag.format(f"{SITE}/{slug}"), tag.format(f"{SITE}/fr/{slug}"))
     html = html.replace('<meta property="og:type"', '<meta property="og:locale" content="fr_FR" />\n  <meta property="og:type"', 1)
     return html
 
 
+# English page -> the translation lists it needs (COMMON is added to every page)
+PAGES = [
+    ("index.html", [INDEX, [TITLE_IMI, TITLE_MASS, TITLE_HENKEL], CTA]),
+    ("resume.html", [RESUME]),
+    ("work/imi-lead-generation.html", [WORK_IMI, [TITLE_IMI, TITLE_MASS], CASE, CTA]),
+    ("work/mass-analytics-paid-media.html", [WORK_MASS, [TITLE_MASS, TITLE_HENKEL], CASE, CTA]),
+    ("work/henkel-persil-brand-activation.html", [WORK_HENKEL, [TITLE_HENKEL, TITLE_IMI], CASE, CTA]),
+]
+
+
 def main():
-    out_dir = ROOT / "fr"
-    out_dir.mkdir(exist_ok=True)
     problems = 0
-    for page, pairs in (("index.html", INDEX), ("resume.html", RESUME)):
-        src = (ROOT / page).read_text(encoding="utf-8")
-        html, miss1 = translate(src, pairs, page)
-        html, miss2 = translate(html, COMMON, page + " (common)")
+    for page, lists in PAGES:
+        html = (ROOT / page).read_text(encoding="utf-8")
+        for pairs in lists + [COMMON]:
+            html, missing = translate(html, pairs, page)
+            problems += len(missing)
         html = localise_paths(html, page)
-        problems += len(miss1) + len(miss2)
-        (out_dir / page).write_text(html, encoding="utf-8")
+        out = ROOT / "fr" / page
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(html, encoding="utf-8")
         print(f"wrote fr/{page}")
     if problems:
         sys.exit(1)
