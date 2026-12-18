@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://haguichem98-jpg.github.io/Chem.Hagui/sitemap.xml

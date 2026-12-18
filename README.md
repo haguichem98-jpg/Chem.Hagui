@@ -1,22 +1,23 @@
 # Chem Hagui — Portfolio & Resume
 
 Personal website of **Chem Hagui**, Marketing Specialist based in Amsterdam.
-Two pages in English and French, no frameworks, no build step: plain HTML, CSS and JavaScript.
+A portfolio, a resume and three case-study pages, in English and French. No frameworks, no build step: plain HTML, CSS and JavaScript.
 
 | Page | What's on it |
 |------|--------------|
-| `index.html` — **Portfolio** | Hero, about me, key numbers, and three case studies (IMI B2B lead generation, MASS Analytics multi-channel paid + MMM, Henkel/Persil online brand activation) with results |
+| `index.html` — **Portfolio** | Hero, about me, key numbers, the work index and a short teaser per case study |
+| `work/*.html` — **Case studies** | One page each: IMI B2B lead generation, MASS Analytics multi-channel paid + MMM, Henkel/Persil online brand activation |
 | `resume.html` — **Resume & Contact** | Summary, experience timeline, education, skills & toolbox, languages, downloadable CV and a contact form |
-| `fr/index.html`, `fr/resume.html` | The same two pages in French (EN / FR switch in the menu) |
+| `fr/` | The same pages in French (EN / FR switch in the menu) |
 
 ## Features
 
 - Calm, confident palette: warm off-white, deep slate blue accent and a soft clay highlight, with an elegant serif (Cormorant Garamond) and a clean sans (Manrope)
 - English and French versions, with a language switch on every page
-- Minimal motion that plays once: soft fade-and-focus reveals, word-by-word headlines, counting numbers, scroll-lit text and a hand-drawn circle around "Chem". No looping animations
+- Minimal motion that plays once: soft fade-and-focus reveals, word-by-word headlines, counting numbers, scroll-lit text and a hand-drawn circle around "numbers". No looping animations
 - Smooth scrolling ([Lenis](https://github.com/darkroomengineering/lenis), MIT, bundled in `assets/js/vendor/`)
 - Animated page transitions (curtain wipe) between pages
-- High-contrast custom cursor (inverts whatever is under it), magnetic buttons, tilting cards and a floating project preview on desktop
+- Magnetic buttons, tilting cards and a floating project preview on desktop
 - Image lightbox for every case-study visual (click any image)
 - Light / dark mode toggle (remembered per visitor)
 - Fully responsive with a full-screen mobile menu
@@ -38,11 +39,15 @@ To change the receiving address, edit `data-inbox="…"` on the `<form>` in `res
 ```
 index.html                 Portfolio page
 resume.html                Resume + contact page
+work/                      One page per case study
 assets/css/style.css       All styles (design tokens at the top)
 assets/js/main.js          All animations & interactions (+ French UI strings)
 assets/js/vendor/lenis.min.js   Smooth-scroll library
 fr/                        French pages (generated, see below)
 tools/build_fr.py          Builds the French pages from the English ones
+tools/set_domain.py        Changes the site address everywhere (see below)
+sitemap.xml, robots.txt    For search engines (all pages, both languages)
+docs/TODO.md               Steps still to do by hand
 assets/img/                Images (WebP), favicon, social share image
 assets/Chem_Hagui_Resume_2026.pdf   CV offered as download
 star-catcher/              The earlier Star Catcher mini-game (still playable)
@@ -57,9 +62,22 @@ sw.js                      Retires the game's old root service worker
 
 To preview locally, run `python3 -m http.server` in this folder and open <http://localhost:8000>.
 
+## Change the site address
+
+The full address appears in every page's header (canonical, `og:url`, `og:image`, hreflang),
+in `sitemap.xml`, `robots.txt` and `tools/build_fr.py`. Change it everywhere with:
+
+```bash
+python3 tools/set_domain.py https://example.com
+```
+
+It also writes `CNAME` for a custom domain and rebuilds the French pages. Running it twice is
+safe. Then set the same domain under **Settings → Pages → Custom domain** on GitHub. Details
+in `docs/TODO.md`.
+
 ## Editing tips
 
-- **Text**: everything is plain HTML in `index.html` and `resume.html`.
+- **Text**: everything is plain HTML in `index.html`, `resume.html` and `work/*.html`.
 - **French version**: don't edit `fr/` by hand. After changing an English page, run
   `python3 tools/build_fr.py`. If you changed a sentence, the script names it so you can
   update its French translation in `tools/build_fr.py`, then run it again.
