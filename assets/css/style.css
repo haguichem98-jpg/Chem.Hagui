@@ -1349,6 +1349,77 @@ main {
   }
 }
 
+/* Mobile hero: a compact arched portrait (with the two stat cards beside it)
+   sits above the headline, so the face is in the first screen on phones. */
+@media (max-width: 700px) {
+  .hero {
+    padding-top: 102px;
+  }
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .hero__visual {
+    order: -1;
+    display: grid;
+    grid-template-columns: clamp(124px, 38vw, 156px) auto;
+    grid-template-rows: 1fr 1fr;
+    align-items: center;
+    justify-content: start;
+    gap: 10px 14px;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin: 0 0 22px;
+  }
+  .hero__arch {
+    display: none;
+  }
+  .hero__portrait {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 100%;
+    aspect-ratio: 5 / 6;
+    overflow: hidden;
+    border-radius: 999px 999px 22px 22px;
+    border: 1px solid rgba(51, 85, 122, 0.18);
+    background: linear-gradient(180deg, rgba(51, 85, 122, 0.16), rgba(51, 85, 122, 0.04));
+  }
+  .hero__portrait img {
+    width: 118%;
+    max-width: none;
+    margin: 6% 0 0 -12%;
+    filter: none;
+  }
+  .hero__float,
+  .hero__float--1,
+  .hero__float--2 {
+    position: static;
+    grid-column: 2;
+    justify-self: start;
+    box-shadow: var(--shadow-sm);
+  }
+  .hero__float--1 {
+    grid-row: 1;
+    align-self: end;
+  }
+  .hero__float--2 {
+    grid-row: 2;
+    align-self: start;
+  }
+  .hero__badge {
+    margin-bottom: 18px;
+  }
+  .hero__sub {
+    margin-top: 22px;
+  }
+  .hero__actions {
+    margin-top: 26px;
+  }
+}
+
 /* ---------- About ---------- */
 .about__grid {
   display: grid;
