@@ -21,13 +21,15 @@
      cache-first service worker. Remove that old registration so returning
      visitors always get the live portfolio (the game keeps its own worker
      inside /star-catcher/). */
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.getRegistrations().then((regs) =>
-      regs.forEach((reg) => {
-        if (!/\/star-catcher\/$/.test(new URL(reg.scope).pathname)) reg.unregister();
-      })
-    ).catch(() => {});
-  }
+  try {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then((regs) =>
+        regs.forEach((reg) => {
+          if (!/\/star-catcher\/$/.test(new URL(reg.scope).pathname)) reg.unregister();
+        })
+      ).catch(() => {});
+    }
+  } catch (e) {}
 
   /* ---------------------------------------------------------------------
      Theme (light / dark) — initial value is set inline in <head>
