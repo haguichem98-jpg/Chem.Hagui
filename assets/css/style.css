@@ -1574,6 +1574,96 @@ main {
   }
 }
 
+/* ---------- Results at a glance (case pages + teasers) ---------- */
+.glance {
+  margin-top: clamp(20px, 3vw, 32px);
+  padding: clamp(22px, 3vw, 34px) clamp(22px, 3vw, 40px);
+  border-radius: 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.case__meta + .glance {
+  /* sit close under the meta row, then keep the usual gap before the story */
+  margin-top: calc(clamp(14px, 2vw, 22px) - clamp(48px, 6vw, 80px));
+  margin-bottom: clamp(48px, 6vw, 80px);
+}
+.glance__title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+.glance__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px clamp(16px, 3vw, 40px);
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.glance__list li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.glance__list li + li {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(16px, 3vw, 40px);
+}
+.glance__list b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(38px, 4.4vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.glance__list span {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.glance__list small {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+.glance--compact {
+  margin-top: 20px;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+.glance--compact .glance__list {
+  margin-top: 10px;
+  gap: 10px 14px;
+}
+.glance--compact .glance__list li + li {
+  padding-left: 14px;
+}
+.glance--compact .glance__list b {
+  font-size: clamp(26px, 2.6vw, 34px);
+}
+.glance--compact .glance__list span {
+  font-size: 13px;
+}
+@media (max-width: 560px) {
+  .glance:not(.glance--compact) .glance__list {
+    grid-template-columns: 1fr;
+  }
+  .glance:not(.glance--compact) .glance__list li + li {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+}
+
 /* ---------- About ---------- */
 .about__grid {
   display: grid;

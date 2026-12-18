@@ -121,6 +121,29 @@ TITLE_MASS = ('Multi-Channel Paid Campaign <em>with ROI Impact</em>', 'Campagne 
 TITLE_HENKEL = ('Online Brand <em>Activation</em>', 'Activation de marque <em>en ligne</em>')
 
 # ---------------------------------------------------------------------------
+# "Results at a glance" strips: on each case page and its homepage teaser.
+# Figures and labels are the ones in that case's Results block.
+# ---------------------------------------------------------------------------
+GLANCE = [
+    ('<p class="glance__title">Results at a glance</p>', '<p class="glance__title">Résultats en un coup d\'œil</p>'),
+]
+GLANCE_IMI = [
+    ('<li><b>60+</b><span>Qualified leads generated</span>', '<li><b>60+</b><span>Leads qualifiés générés</span>'),
+    ('<li><b>4.2%</b><span>Landing page conversion rate</span>', '<li><b>4,2 %</b><span>Taux de conversion de la landing page</span>'),
+    ('<li><b>85k+</b><span>Campaign impressions</span>', '<li><b>85k+</b><span>Impressions de campagne</span>'),
+]
+GLANCE_MASS = [
+    ('<li><b>+84%</b><span>Demo requests</span>', '<li><b>+84 %</b><span>Demandes de démo</span>'),
+    ('<li><b>+164%</b><span>Website users</span>', '<li><b>+164 %</b><span>Utilisateurs du site</span>'),
+    ('<li><b>31%</b><span>Demo requests from Paid Search</span>', '<li><b>31 %</b><span>Demandes de démo issues du Search payant</span>'),
+]
+GLANCE_HENKEL = [
+    ('<li><b>40.35%</b><span>VTR</span>', '<li><b>40,35 %</b><span>Taux de visionnage (VTR)</span>'),
+    ('<li><b>40.7%</b><span>of NL target audience reached</span>', '<li><b>40,7 %</b><span>de l\'audience cible NL atteinte</span>'),
+    ('<li><b>6.99%</b><span>Estimated ad recall lift rate</span>', '<li><b>6,99 %</b><span>Hausse estimée de la mémorisation publicitaire</span>'),
+]
+
+# ---------------------------------------------------------------------------
 # Contact call-to-action and footer line shared by the homepage and case pages
 # ---------------------------------------------------------------------------
 CTA = [
@@ -475,11 +498,11 @@ def localise_paths(html, page):
 
 # English page -> the translation lists it needs (COMMON is added to every page)
 PAGES = [
-    ("index.html", [INDEX, [TITLE_IMI, TITLE_MASS, TITLE_HENKEL], CTA]),
+    ("index.html", [INDEX, [TITLE_IMI, TITLE_MASS, TITLE_HENKEL], GLANCE, GLANCE_IMI, GLANCE_MASS, GLANCE_HENKEL, CTA]),
     ("resume.html", [RESUME]),
-    ("work/imi-lead-generation.html", [WORK_IMI, [TITLE_IMI, TITLE_MASS], CASE, CTA]),
-    ("work/mass-analytics-paid-media.html", [WORK_MASS, [TITLE_MASS, TITLE_HENKEL], CASE, CTA]),
-    ("work/henkel-persil-brand-activation.html", [WORK_HENKEL, [TITLE_HENKEL, TITLE_IMI], CASE, CTA]),
+    ("work/imi-lead-generation.html", [WORK_IMI, GLANCE, GLANCE_IMI, [TITLE_IMI, TITLE_MASS], CASE, CTA]),
+    ("work/mass-analytics-paid-media.html", [WORK_MASS, GLANCE, GLANCE_MASS, [TITLE_MASS, TITLE_HENKEL], CASE, CTA]),
+    ("work/henkel-persil-brand-activation.html", [WORK_HENKEL, GLANCE, GLANCE_HENKEL, [TITLE_HENKEL, TITLE_IMI], CASE, CTA]),
 ]
 
 
