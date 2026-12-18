@@ -49,8 +49,6 @@ COMMON = [
 INDEX = [
     ('aria-label="Chem Hagui — home"', 'aria-label="Chem Hagui — accueil"'),
     ('<title>Chem Hagui — Marketing Specialist · Portfolio</title>', '<title>Chem Hagui — Spécialiste Marketing · Portfolio</title>'),
-    ('content="Personal portfolio website of a marketing specialist: a calm, light hero, an about section with key figures, and three illustrated case studies with results. Visitors scroll through campaigns, enlarge images and move to the resume page. Also known as a personal site, online portfolio or CV website."',
-     'content="Site portfolio personnel d\'une spécialiste marketing, en français : une introduction claire et apaisée, une section à propos avec chiffres clés et trois études de cas illustrées avec résultats. Also known as a personal site, online portfolio or CV website (French version)."'),
     ('content="Portfolio of Chem Hagui, Marketing Specialist based in Amsterdam. Performance marketing, lead generation and paid media across European markets — case studies for IMI, MASS Analytics and Henkel."',
      'content="Portfolio de Chem Hagui, spécialiste marketing basée à Amsterdam. Marketing de la performance, génération de leads et médias payants sur les marchés européens — études de cas pour IMI, MASS Analytics et Henkel."'),
     ('<meta property="og:title" content="Chem Hagui — Marketing Specialist" />', '<meta property="og:title" content="Chem Hagui — Spécialiste Marketing" />'),
@@ -245,8 +243,6 @@ INDEX = [
 # ---------------------------------------------------------------------------
 RESUME = [
     ('<title>Resume &amp; Contact — Chem Hagui, Marketing Specialist</title>', '<title>CV &amp; Contact — Chem Hagui, Spécialiste Marketing</title>'),
-    ('content="Online resume and contact page of a marketing specialist: an experience timeline, education, skills and toolbox, plus a contact form. Visitors read the career history and send a message. Also known as a CV page, curriculum vitae or contact page."',
-     'content="CV en ligne et page de contact d\'une spécialiste marketing, en français : parcours professionnel, formation, compétences et outils, et formulaire de contact. Also known as a CV page, curriculum vitae or contact page (French version)."'),
     ('content="Resume of Chem Hagui, Marketing Specialist in Amsterdam: experience at IMI, ESC Clermont, Henkel and MASS Analytics, education, skills — and a contact form."',
      'content="CV de Chem Hagui, spécialiste marketing à Amsterdam : expériences chez IMI, ESC Clermont, Henkel et MASS Analytics, formation, compétences — et formulaire de contact."'),
     ('<meta property="og:title" content="Chem Hagui — Resume" />', '<meta property="og:title" content="Chem Hagui — CV" />'),
