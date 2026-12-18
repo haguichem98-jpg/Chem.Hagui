@@ -3948,3 +3948,34 @@ html.lenis {
     display: none;
   }
 }
+
+/* ---------- Named spacing helpers (formerly inline styles) ----------
+   Kept last so they win over the component rules above, as the inline
+   styles they replace did. */
+.flush {
+  margin: 0;
+}
+.footer__blurb {
+  margin-top: 16px;
+  opacity: 0.7;
+  max-width: 340px;
+}
+.section--flush-top {
+  padding-top: 0;
+}
+.cta__lead {
+  margin-top: 24px;
+  max-width: 520px;
+}
+.cta__title--spaced {
+  margin-top: 20px;
+}
+.h3--spaced {
+  margin: 16px 0 14px;
+}
+.after-eyebrow {
+  margin-top: 18px;
+}
+.tools--spaced {
+  margin-top: 26px;
+}
