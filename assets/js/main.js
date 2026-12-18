@@ -17,6 +17,38 @@
   html.classList.remove("no-js");
   html.classList.add("js");
 
+  /* ---------------------------------------------------------------------
+     Language: the page's <html lang> picks the interface strings
+     --------------------------------------------------------------------- */
+  const FR = (html.lang || "en").toLowerCase().startsWith("fr");
+  const T = FR
+    ? {
+        copied: "Copié dans le presse-papiers ✓",
+        name: "Merci d'indiquer votre nom.",
+        email: "Merci d'indiquer une adresse e-mail valide.",
+        message: "Encore quelques mots, s'il vous plaît (10 caractères minimum).",
+        thanks: (n) => `Merci, ${n} !`,
+        failed: (href) =>
+          `Le message n'a pas pu être envoyé pour le moment. <a href="${href}">Envoyez-le plutôt par e-mail</a> — votre texte est déjà rempli.`,
+        subject: (r, n) => `Contact portfolio — ${r} — ${n}`,
+        mailSubject: (r, n) => `[${r}] Message de ${n}`,
+        general: "Général",
+        locale: "fr-FR",
+      }
+    : {
+        copied: "Copied to clipboard ✓",
+        name: "Please tell me your name.",
+        email: "Please enter a valid email address.",
+        message: "A few more words, please (at least 10 characters).",
+        thanks: (n) => `Thank you, ${n}!`,
+        failed: (href) =>
+          `The message couldn't be sent right now. <a href="${href}">Send it by email instead</a> — your text is already filled in.`,
+        subject: (r, n) => `Portfolio contact — ${r} — ${n}`,
+        mailSubject: (r, n) => `[${r}] Message from ${n}`,
+        general: "General",
+        locale: "en-GB",
+      };
+
   /* The Star Catcher game used to be served from the site root with a
      cache-first service worker. Remove that old registration so returning
      visitors always get the live portfolio (the game keeps its own worker
@@ -42,7 +74,7 @@
         localStorage.setItem("theme", next);
       } catch (e) {}
       const meta = $('meta[name="theme-color"]');
-      if (meta) meta.content = next === "dark" ? "#130d10" : "#7a2645";
+      if (meta) meta.content = next === "dark" ? "#11151b" : "#f6f4ef";
     })
   );
 
@@ -239,12 +271,46 @@
   /* ---------------------------------------------------------------------
      Scroll-linked effects (one rAF loop)
      --------------------------------------------------------------------- */
+  /* Smooth, inertial scrolling (Lenis, self-hosted in assets/js/vendor) */
+  let lenis = null;
+  if (!reduceMotion && typeof window.Lenis === "function") {
+    try {
+      lenis = new window.Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true });
+      const loop = (time) => {
+        lenis.raf(time);
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+      // in-page links glide to their section
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest('a[href*="#"]');
+        if (!a || e.defaultPrevented) return;
+        const url = new URL(a.href, location.href);
+        if (url.pathname !== location.pathname || !url.hash) return;
+        const target = url.hash === "#main" ? 0 : document.getElementById(decodeURIComponent(url.hash.slice(1)));
+        if (target === null) return;
+        e.preventDefault();
+        html.classList.remove("menu-open");
+        lenis.scrollTo(target, { offset: target === 0 ? 0 : -90 });
+        history.replaceState(null, "", url.hash);
+      });
+      // arriving from the other page with a #section
+      if (location.hash) {
+        const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (t) setTimeout(() => lenis.scrollTo(t, { offset: -90, immediate: true }), 60);
+      }
+    } catch (e) {
+      lenis = null;
+    }
+  }
+
+  const rings = $$(".oval__ring");
   const progress = $(".progress");
   const nav = $(".nav");
   const parallaxEls = $$("[data-parallax]");
   const timeline = $(".timeline");
-  let lastY = window.scrollY;
-  let ticking = false;
+  var lastY = window.scrollY;
+  var ticking = false;
 
   function onScroll() {
     const y = window.scrollY;
@@ -275,6 +341,8 @@
       const n = Math.round(p * el._words.length);
       el._words.forEach((w, i) => w.classList.toggle("on", i < n));
     });
+
+    rings.forEach((r) => r.style.setProperty("--rot", `${(y * 0.12) % 360}deg`));
 
     if (timeline) {
       const r = timeline.getBoundingClientRect();
@@ -471,6 +539,7 @@
     const close = () => {
       lb.classList.remove("is-open");
       document.body.style.overflow = "";
+      lenis && lenis.start();
     };
     let lastFocus = null;
     zoomables.forEach((el) => {
@@ -485,6 +554,7 @@
         lastFocus = el;
         lb.classList.add("is-open");
         document.body.style.overflow = "hidden";
+        lenis && lenis.stop();
         $(".lightbox__close", lb).focus();
       };
       el.addEventListener("click", open);
@@ -511,7 +581,7 @@
 
   const clocks = $$("[data-clock]");
   if (clocks.length) {
-    const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit" });
+    const fmt = new Intl.DateTimeFormat(T.locale, { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit" });
     const tick = () => clocks.forEach((c) => (c.textContent = fmt.format(new Date())));
     tick();
     setInterval(tick, 15000);
@@ -546,7 +616,7 @@
         ta.remove();
       }
       btn.classList.add("is-copied");
-      toast("Copied to clipboard ✓");
+      toast(T.copied);
       setTimeout(() => btn.classList.remove("is-copied"), 1800);
     })
   );
@@ -562,16 +632,16 @@
     const inbox = form.dataset.inbox;
     const status = $(".form__status", form.parentElement);
     const fields = {
-      name: { el: form.elements.name, test: (v) => v.trim().length >= 2, msg: "Please tell me your name." },
+      name: { el: form.elements.name, test: (v) => v.trim().length >= 2, msg: T.name },
       email: {
         el: form.elements.email,
         test: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
-        msg: "Please enter a valid email address.",
+        msg: T.email,
       },
       message: {
         el: form.elements.message,
         test: (v) => v.trim().length >= 10,
-        msg: "A few more words, please (at least 10 characters).",
+        msg: T.message,
       },
     };
     const validate = (key) => {
@@ -599,7 +669,7 @@
 
     const mailtoFallback = (data) => {
       const body = `${data.message}\n\n— ${data.name}${data.company ? ", " + data.company : ""}\n${data.email}`;
-      return `mailto:${inbox}?subject=${encodeURIComponent(`[${data.reason}] Message from ${data.name}`)}&body=${encodeURIComponent(body)}`;
+      return `mailto:${inbox}?subject=${encodeURIComponent(T.mailSubject(data.reason, data.name))}&body=${encodeURIComponent(body)}`;
     };
 
     form.addEventListener("submit", async (e) => {
@@ -618,7 +688,7 @@
         name: form.elements.name.value.trim(),
         email: form.elements.email.value.trim(),
         company: form.elements.company.value.trim(),
-        reason: (form.querySelector('input[name="reason"]:checked') || {}).value || "General",
+        reason: (form.querySelector('input[name="reason"]:checked') || {}).value || T.general,
         message: form.elements.message.value.trim(),
       };
 
@@ -629,7 +699,7 @@
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
             ...data,
-            _subject: `Portfolio contact — ${data.reason} — ${data.name}`,
+            _subject: T.subject(data.reason, data.name),
             _replyto: data.email,
             _template: "table",
             _captcha: "false",
@@ -639,13 +709,13 @@
         if (!res.ok || json.success === "false" || json.success === false) throw new Error(json.message || "Failed");
         form.classList.remove("is-sending");
         form.closest(".form").classList.add("is-sent");
-        $(".form__success h3", form.closest(".form")).textContent = `Thank you, ${data.name.split(" ")[0]}!`;
+        $(".form__success h3", form.closest(".form")).textContent = T.thanks(data.name.split(" ")[0]);
         form.reset();
         counter && (counter.textContent = `0 / ${msgEl.maxLength > 0 ? msgEl.maxLength : 2000}`);
       } catch (err) {
         form.classList.remove("is-sending");
         status.className = "form__status is-error";
-        status.innerHTML = `The message couldn't be sent right now. <a href="${mailtoFallback(data)}">Send it by email instead</a> — your text is already filled in.`;
+        status.innerHTML = T.failed(mailtoFallback(data));
       }
     });
 

@@ -1,19 +1,22 @@
 # Chem Hagui — Portfolio & Resume
 
 Personal website of **Chem Hagui**, Marketing Specialist based in Amsterdam.
-Two pages, no frameworks, no build step: plain HTML, CSS and JavaScript.
+Two pages in English and French, no frameworks, no build step: plain HTML, CSS and JavaScript.
 
 | Page | What's on it |
 |------|--------------|
 | `index.html` — **Portfolio** | Hero, about me, key numbers, and three case studies (IMI B2B lead generation, MASS Analytics multi-channel paid + MMM, Henkel/Persil online brand activation) with results |
 | `resume.html` — **Resume & Contact** | Summary, experience timeline, education, skills & toolbox, languages, downloadable CV and a contact form |
+| `fr/index.html`, `fr/resume.html` | The same two pages in French (EN / FR switch in the menu) |
 
 ## Features
 
-- Burgundy & blush design taken from the 2026 portfolio PDF, with an elegant serif (Cormorant Garamond) and a clean sans (Manrope)
-- Animated page transitions (curtain wipe) between the two pages
-- Scroll reveals, word-by-word headline animations, counting numbers, scroll-highlighted text, marquees, a hand-drawn circle around "Chem"
-- Custom cursor, magnetic buttons, tilting cards and a floating project preview on desktop
+- Calm, confident palette: warm off-white, deep slate blue accent and a soft clay highlight, with an elegant serif (Cormorant Garamond) and a clean sans (Manrope)
+- English and French versions, with a language switch on every page
+- Minimal motion that plays once: soft fade-and-focus reveals, word-by-word headlines, counting numbers, scroll-lit text and a hand-drawn circle around "Chem". No looping animations
+- Smooth scrolling ([Lenis](https://github.com/darkroomengineering/lenis), MIT, bundled in `assets/js/vendor/`)
+- Animated page transitions (curtain wipe) between pages
+- High-contrast custom cursor (inverts whatever is under it), magnetic buttons, tilting cards and a floating project preview on desktop
 - Image lightbox for every case-study visual (click any image)
 - Light / dark mode toggle (remembered per visitor)
 - Fully responsive with a full-screen mobile menu
@@ -36,7 +39,10 @@ To change the receiving address, edit `data-inbox="…"` on the `<form>` in `res
 index.html                 Portfolio page
 resume.html                Resume + contact page
 assets/css/style.css       All styles (design tokens at the top)
-assets/js/main.js          All animations & interactions
+assets/js/main.js          All animations & interactions (+ French UI strings)
+assets/js/vendor/lenis.min.js   Smooth-scroll library
+fr/                        French pages (generated, see below)
+tools/build_fr.py          Builds the French pages from the English ones
 assets/img/                Images (WebP), favicon, social share image
 assets/Chem_Hagui_Resume_2026.pdf   CV offered as download
 star-catcher/              The earlier Star Catcher mini-game (still playable)
@@ -54,6 +60,9 @@ To preview locally, run `python3 -m http.server` in this folder and open <http:/
 ## Editing tips
 
 - **Text**: everything is plain HTML in `index.html` and `resume.html`.
-- **Colours**: change `--wine`, `--blush`, `--rose`, `--cream` at the top of `assets/css/style.css`.
+- **French version**: don't edit `fr/` by hand. After changing an English page, run
+  `python3 tools/build_fr.py`. If you changed a sentence, the script names it so you can
+  update its French translation in `tools/build_fr.py`, then run it again.
+- **Colours**: change `--wine` (the slate accent), `--blush`, `--rose` (clay), `--cream` at the top of `assets/css/style.css`.
 - **Numbers that count up**: `data-count="200" data-suffix="+"` (also `data-prefix`, `data-decimals`).
 - **New CV**: replace `assets/Chem_Hagui_Resume_2026.pdf` (keep the name, or update the links).
