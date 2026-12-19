@@ -52,3 +52,19 @@ Replacements in the English pages: `index.html` 1, `work/imi-lead-generation.htm
 | EN | FR |
 |---|---|
 | Need someone to own a campaign from brief to board-ready results? Let's talk. | Besoin de quelqu'un pour porter une campagne du brief jusqu'aux résultats présentés en comité de direction ? Parlons-en. |
+
+## 5. Case study 01: IMI
+
+Replacements in the English pages: `work/imi-lead-generation.html` 11.
+
+| EN | FR |
+|---|---|
+| LinkedIn B2B Lead Generation Case Study: IMI \| Chem Hagui | Génération de leads B2B sur LinkedIn : cas IMI \| Chem Hagui |
+| B2B lead generation for IMI Food & Beverage: LinkedIn Ads and a landing page delivered 60+ qualified leads into Salesforce at 4.2% conversion. | Génération de leads B2B pour IMI Food & Beverage : LinkedIn Ads et une landing page ont apporté 60+ leads qualifiés dans Salesforce, à 4,2 % de conversion. |
+| IMI's Food & Beverage team had deep product expertise but no structured digital acquisition in France and Benelux (FBNL). Awareness was low, inbound demand was inconsistent, and sales had no reliable flow of marketing-qualified leads. | L'équipe Food & Beverage d'IMI avait une solide expertise produit, mais aucune acquisition digitale structurée en France et au Benelux (FBNL). La notoriété était faible, la demande entrante irrégulière et les commerciaux ne disposaient d'aucun flux fiable de leads qualifiés par le marketing. |
+| The brief: generate qualified demand and deliver it straight into the CRM. | Le brief : générer une demande qualifiée et l'acheminer directement dans le CRM. |
+| I owned the campaign from strategy to reporting. I defined the audience and ICP, then created every asset: whitepaper, one-pager, brochures and LinkedIn ads (document, image and carousel). | J'ai piloté la campagne de la stratégie au reporting. J'ai défini l'audience et l'ICP, puis créé l'ensemble des supports : livre blanc, one-pager, brochures et publicités LinkedIn (document, image et carrousel). |
+| I wrote the landing page copy and briefed the developers on structure and design. I ran the LinkedIn campaign — targeting, bidding and budget pacing — and optimised creative and audiences on live data. Every lead was structured and delivered to Salesforce for a clean handoff to sales. | J'ai rédigé les textes de la landing page et briefé les développeurs sur la structure et le design. J'ai piloté la campagne LinkedIn — ciblage, enchères et rythme de dépense — et optimisé créations et audiences à partir des données en temps réel. Chaque lead a été structuré et transmis à Salesforce, pour un passage de relais propre vers les commerciaux. |
+| LinkedIn lead gen forms came pre-filled with prospect data and fed Salesforce, so sales could follow up immediately. | Les formulaires de génération de leads LinkedIn arrivaient pré-remplis avec les données du prospect et alimentaient Salesforce : les commerciaux pouvaient relancer immédiatement. |
+| Three ad formats ran in parallel: document ads to distribute the whitepaper, single-image ads for product awareness and carousels for feature storytelling. Each creative was A/B tested by audience segment to find the best combinations and shift budget towards them. | Trois formats publicitaires ont tourné en parallèle : des publicités document pour diffuser le livre blanc, des publicités image pour la notoriété produit et des carrousels pour raconter les fonctionnalités. Chaque création a été testée en A/B par segment d'audience afin de repérer les meilleures combinaisons et d'y réorienter le budget. |
+| The landing page, designed from scratch, was the campaign's conversion hub: whitepaper download, product information and a second lead form for visitors arriving outside LinkedIn. | Conçue de zéro, la landing page était le hub de conversion de la campagne : téléchargement du livre blanc, informations produit et second formulaire pour les visiteurs arrivant hors de LinkedIn. |
