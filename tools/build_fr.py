@@ -95,8 +95,8 @@ INDEX = [
     ('<p class="stat-card__label">Markets tracked &amp; reported</p>', '<p class="stat-card__label">Marchés suivis &amp; analysés</p>'),
     ('Selected work · 2022 — 2026', 'Projets choisis · 2022 — 2026'),
     ('Case studies that <em class="accent">moved the numbers</em>', 'Des études de cas qui <em class="accent">ont fait bouger les chiffres</em>'),
-    ('Three campaigns, three industries — industrial B2B, SaaS and FMCG. Each one owned end-to-end, from strategy to reporting.',
-     'Trois campagnes, trois secteurs — B2B industriel, SaaS et grande consommation. Chacune portée de bout en bout, de la stratégie au reporting.'),
+    ('Three campaigns across industrial B2B, SaaS and FMCG. Each owned end to end, from strategy to reporting.',
+     'Trois campagnes en B2B industriel, SaaS et grande consommation. Chacune pilotée de bout en bout, de la stratégie au reporting.'),
     # case cards in "Selected work"
     ('<span>Case 01</span>', '<span>Cas 01</span>'),
     ('<span>Case 02</span>', '<span>Cas 02</span>'),
@@ -112,9 +112,9 @@ INDEX = [
 
 # Case-study titles: each appears on the homepage case cards, on its own page
 # and as the "Next case study" link of the page before it.
-TITLE_IMI = ('B2B Lead Generation <em>Campaign</em>', 'Campagne de génération <em>de leads B2B</em>')
-TITLE_MASS = ('Multi-Channel Paid Campaign <em>with ROI Impact</em>', 'Campagne payante multicanale <em>à fort ROI</em>')
-TITLE_HENKEL = ('Online Brand <em>Activation</em>', 'Activation de marque <em>en ligne</em>')
+TITLE_IMI = ('B2B Lead Generation <em>with LinkedIn Ads</em>', 'Génération de leads B2B <em>avec LinkedIn Ads</em>')
+TITLE_MASS = ('First Paid Media Strategy: <em>+84% Demo Requests</em>', 'Première stratégie média payante : <em>+84 % de demandes de démo</em>')
+TITLE_HENKEL = ('Persil Social &amp; Search <em>Campaigns across Benelux</em>', 'Campagnes social &amp; search Persil <em>dans tout le Benelux</em>')
 
 # ---------------------------------------------------------------------------
 # "Results at a glance" figures: in the strip on each case page and on that
@@ -134,9 +134,9 @@ GLANCE_MASS = [
     ('<b>31%</b><span>Demo requests from Paid Search</span>', '<b>31 %</b><span>Demandes de démo issues du Search payant</span>'),
 ]
 GLANCE_HENKEL = [
-    ('<b>40.35%</b><span>VTR</span>', '<b>40,35 %</b><span>Taux de visionnage (VTR)</span>'),
+    ('<b>40.35%</b><span>Video view rate (VTR)</span>', '<b>40,35 %</b><span>Taux de visionnage vidéo (VTR)</span>'),
     ('<b>40.7%</b><span>of NL target audience reached</span>', '<b>40,7 %</b><span>de l\'audience cible NL atteinte</span>'),
-    ('<b>6.99%</b><span>Estimated ad recall lift rate</span>', '<b>6,99 %</b><span>Hausse estimée de la mémorisation publicitaire</span>'),
+    ('<b>6.99%</b><span>Estimated ad recall lift</span>', '<b>6,99 %</b><span>Hausse estimée de la mémorisation publicitaire</span>'),
 ]
 
 # ---------------------------------------------------------------------------
@@ -302,10 +302,10 @@ WORK_HENKEL = [
     ('alt="Persil Deep Clean banner: 92% biological ingredients, easy to use, water soluble at 20°"', 'alt="Bannière Persil Deep Clean : 92 % d\'ingrédients biologiques, facile à utiliser, hydrosoluble à 20°"'),
     ('Campaign assets designed in Adobe Illustrator — brand guidelines adapted across formats, platforms and the Dutch- and French-speaking markets.',
      'Visuels de campagne conçus dans Adobe Illustrator — charte de marque déclinée selon les formats, les plateformes et les marchés néerlandophone et francophone.'),
-    ('<p class="result__label">VTR</p>', '<p class="result__label">Taux de visionnage (VTR)</p>'),
+    ('<p class="result__label">Video view rate (VTR)</p>', '<p class="result__label">Taux de visionnage vidéo (VTR)</p>'),
     ('<p class="result__label">of NL target audience reached</p>', '<p class="result__label">de l\'audience cible NL atteinte</p>'),
     ('<p class="result__label">of FR target audience reached</p>', '<p class="result__label">de l\'audience cible FR atteinte</p>'),
-    ('<p class="result__label">Estimated ad recall lift rate</p>', '<p class="result__label">Hausse estimée de la mémorisation publicitaire</p>'),
+    ('<p class="result__label">Estimated ad recall lift</p>', '<p class="result__label">Hausse estimée de la mémorisation publicitaire</p>'),
     ('data-count="1.47" data-decimals="2" data-prefix="€">€1.47', 'data-count="1.47" data-decimals="2" data-suffix=" €">1,47 €'),
     ('data-count="1.75" data-decimals="2" data-prefix="€">€1.75', 'data-count="1.75" data-decimals="2" data-suffix=" €">1,75 €'),
     ('data-count="40.35" data-decimals="2" data-suffix="%">40.35%', 'data-count="40.35" data-decimals="2" data-suffix=" %">40,35 %'),

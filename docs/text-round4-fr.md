@@ -29,3 +29,18 @@ Replacements in the English pages: `index.html` 6.
 | Paid & Social Media | Médias payants & réseaux sociaux |
 | Engagement growth across paid and social campaigns | Croissance de l'engagement sur les campagnes payantes et sociales |
 | Brand CRMs managed | CRM de marques gérés |
+
+## 3. Selected work (homepage cards and case pages)
+
+Replacements in the English pages: `index.html` 6, `work/imi-lead-generation.html` 2, `work/henkel-persil-brand-activation.html` 6, `work/mass-analytics-paid-media.html` 2.
+
+| EN | FR |
+|---|---|
+| Three campaigns across industrial B2B, SaaS and FMCG. Each owned end to end, from strategy to reporting. | Trois campagnes en B2B industriel, SaaS et grande consommation. Chacune pilotée de bout en bout, de la stratégie au reporting. |
+| B2B Lead Generation *with LinkedIn Ads* | Génération de leads B2B *avec LinkedIn Ads* |
+| First Paid Media Strategy: *+84% Demo Requests* | Première stratégie média payante : *+84 % de demandes de démo* |
+| Persil Social & Search *Campaigns across Benelux* | Campagnes social & search Persil *dans tout le Benelux* |
+| 40.35%Video view rate (VTR) | 40,35 %Taux de visionnage vidéo (VTR) |
+| Video view rate (VTR) | Taux de visionnage vidéo (VTR) |
+| 6.99%Estimated ad recall lift | 6,99 %Hausse estimée de la mémorisation publicitaire |
+| Estimated ad recall lift | Hausse estimée de la mémorisation publicitaire |
