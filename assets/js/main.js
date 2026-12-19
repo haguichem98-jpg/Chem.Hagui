@@ -386,9 +386,16 @@
   const pill = $(".nav__pill");
   function movePill(target) {
     if (!pill || !target) return;
+    // when the pill was hidden, place it without sliding in from the side
+    const appearing = pill.style.opacity !== "1";
+    if (appearing) pill.style.transition = "opacity 0.3s";
     pill.style.width = `${target.offsetWidth}px`;
     pill.style.transform = `translateX(${target.offsetLeft}px)`;
     pill.style.opacity = "1";
+    if (appearing) {
+      void pill.offsetWidth; // apply the position before transitions return
+      pill.style.transition = "";
+    }
   }
   if (links && pill) {
     // A link marked active in the markup (e.g. "Work" on a case page) starts highlighted.
@@ -399,28 +406,41 @@
       window.addEventListener("resize", place);
     }
   }
+  // Highlight the link of the section under a line 40% down the screen, and
+  // nothing when no linked section is there (e.g. the hero at the top).
+  // Pages without in-page links (case studies) keep the link marked in the markup.
   const sectionLinks = $$('.nav__link[href^="#"]');
-  if (sectionLinks.length && "IntersectionObserver" in window) {
-    const map = new Map();
-    sectionLinks.forEach((l) => {
-      const s = document.getElementById(l.getAttribute("href").slice(1));
-      if (s) map.set(s, l);
-    });
-    const sio = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((en) => {
-          const l = map.get(en.target);
-          if (!l) return;
-          if (en.isIntersecting) {
-            sectionLinks.forEach((x) => x.classList.remove("is-active"));
-            l.classList.add("is-active");
-            movePill(l);
-          }
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    map.forEach((_, s) => sio.observe(s));
+  const linked = sectionLinks
+    .map((l) => [document.getElementById(decodeURIComponent(l.getAttribute("href").slice(1))), l])
+    .filter(([sec]) => sec);
+  if (linked.length) {
+    let current = null;
+    let queued = 0;
+    const update = (force) => {
+      queued = 0;
+      const line = window.innerHeight * 0.4;
+      let next = null;
+      linked.forEach(([sec, l]) => {
+        const r = sec.getBoundingClientRect();
+        if (r.top <= line && r.bottom > line) next = l;
+      });
+      if (next === current && force !== true) return;
+      current = next;
+      sectionLinks.forEach((l) => {
+        l.classList.toggle("is-active", l === next);
+        if (l === next) l.setAttribute("aria-current", "true");
+        else l.removeAttribute("aria-current");
+      });
+      if (next) movePill(next);
+      else if (pill) pill.style.opacity = "0";
+    };
+    const queue = () => {
+      if (!queued) queued = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", () => update(true));
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => update(true));
+    update(true);
   }
 
   const burger = $(".burger");
