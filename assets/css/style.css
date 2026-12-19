@@ -185,6 +185,8 @@
   --shadow-sm: 0 2px 10px rgba(27, 36, 51, 0.05);
   --shadow: 0 18px 50px -20px rgba(27, 36, 51, 0.22);
   --shadow-lg: 0 40px 90px -34px rgba(27, 36, 51, 0.35);
+  --shadow-hover: 0 10px 24px -14px rgba(27, 36, 51, 0.28);
+  --hover: 0.2s ease; /* timing for every hover state */
   --green: #3a9d6a;
 
   --serif: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
@@ -220,6 +222,7 @@
   --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
   --shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.7);
   --shadow-lg: 0 40px 90px -30px rgba(0, 0, 0, 0.8);
+  --shadow-hover: 0 10px 24px -12px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
 
@@ -427,7 +430,7 @@ em.serif {
   letter-spacing: 0.01em;
   overflow: hidden;
   isolation: isolate;
-  transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out), color 0.4s;
+  transition: transform 0.5s var(--ease-out), translate var(--hover), box-shadow var(--hover), color var(--hover);
   will-change: transform;
 }
 .btn::before {
@@ -438,14 +441,15 @@ em.serif {
   background: var(--wine);
   border-radius: inherit;
   transform: translateY(101%);
-  transition: transform 0.55s var(--ease-out);
+  transition: transform var(--hover);
 }
 .btn:hover::before {
   transform: translateY(0);
 }
 .btn:hover {
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-hover);
   color: #fff;
+  translate: 0 -2px;
 }
 .btn .btn-icon {
   display: grid;
@@ -456,10 +460,10 @@ em.serif {
   border-radius: 50%;
   background: var(--fg);
   color: var(--bg);
-  transition: transform 0.5s var(--ease-out), background 0.4s, color 0.4s;
+  transition: transform var(--hover), background var(--hover), color var(--hover);
 }
 .btn:hover .btn-icon {
-  transform: rotate(-45deg);
+  transform: translateX(3px);
   background: #fff;
   color: var(--wine);
 }
@@ -534,7 +538,7 @@ em.serif {
 .link-arrow svg {
   width: 14px;
   height: 14px;
-  transition: transform 0.5s var(--ease-out);
+  transition: transform var(--hover);
 }
 .link-arrow:hover svg {
   transform: translate(3px, -3px);
@@ -673,10 +677,6 @@ em.serif {
   font-size: 20px;
   line-height: 1;
   padding-bottom: 3px;
-  transition: transform 0.7s var(--ease-spring);
-}
-.brand:hover .brand__mark {
-  transform: rotate(-12deg) scale(1.08);
 }
 .nav__links {
   display: flex;
@@ -721,11 +721,10 @@ em.serif {
   height: 44px;
   border-radius: 50%;
   border: 1px solid var(--line);
-  transition: background 0.3s, transform 0.5s var(--ease-spring);
+  transition: background var(--hover);
 }
 .icon-btn:hover {
   background: var(--line);
-  transform: rotate(20deg);
 }
 .icon-btn svg {
   width: 18px;
@@ -1465,7 +1464,7 @@ main {
   height: clamp(52px, 6vw, 76px);
   border-radius: 50%;
   border: 1px solid var(--line-strong);
-  transition: background 0.4s, color 0.4s, transform 0.5s var(--ease-out);
+  transition: background var(--hover), color var(--hover);
 }
 .case-next__arrow svg {
   width: 40%;
@@ -1475,7 +1474,6 @@ main {
 .case-next__link:focus-visible .case-next__arrow {
   background: var(--ink);
   color: var(--cream);
-  transform: rotate(45deg);
 }
 
 /* ---------- Homepage case teasers ---------- */
@@ -1706,13 +1704,13 @@ main {
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
-  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.4s var(--ease-spring);
+  transition: background var(--hover), color var(--hover), border-color var(--hover), translate var(--hover);
 }
 .chip:hover {
   background: var(--wine);
   border-color: var(--wine);
   color: #fff;
-  transform: translateY(-2px);
+  translate: 0 -2px;
 }
 .chip svg {
   width: 14px;
@@ -1746,25 +1744,13 @@ main {
   border: 1px solid var(--line);
   color: var(--ink);
   overflow: hidden;
-  transform-style: preserve-3d;
-  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out), border-color 0.4s;
+  transition: transform 0.6s var(--ease-out), translate var(--hover), box-shadow var(--hover), border-color var(--hover);
   isolation: isolate;
 }
-.stat-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--blush), transparent 55%);
-  opacity: 0;
-  transition: opacity 0.5s;
-}
-.stat-card:hover::before {
-  opacity: 1;
-}
 .stat-card:hover {
-  box-shadow: var(--shadow-lg);
-  border-color: transparent;
+  box-shadow: var(--shadow-hover);
+  border-color: var(--line-strong);
+  translate: 0 -2px;
 }
 .stat-card__top {
   display: flex;
@@ -1787,10 +1773,9 @@ main {
   border-radius: 50%;
   color: var(--wine);
   border: 1px solid var(--line-strong);
-  transition: transform 0.6s var(--ease-spring), background 0.3s;
+  transition: background var(--hover), color var(--hover), border-color var(--hover);
 }
 .stat-card:hover .stat-card__icon {
-  transform: rotate(-45deg);
   background: var(--wine);
   border-color: var(--wine);
   color: #fff;
@@ -1911,40 +1896,6 @@ main {
   width: 18px;
   height: 18px;
 }
-.work-preview {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 50;
-  width: 320px;
-  aspect-ratio: 4 / 3;
-  border-radius: 18px;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.6);
-  transition: opacity 0.4s var(--ease-out), transform 0.5s var(--ease-out);
-  box-shadow: var(--shadow-lg);
-}
-.work-preview.is-on {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-}
-.work-preview img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transform: scale(1.15);
-  transition: opacity 0.5s, transform 0.8s var(--ease-out);
-  background: #fff;
-}
-.work-preview img.is-on {
-  opacity: 1;
-  transform: none;
-}
 @media (max-width: 760px) {
   .work-row {
     grid-template-columns: 44px 1fr 44px;
@@ -1956,11 +1907,6 @@ main {
   .work-row__arrow {
     width: 42px;
     height: 42px;
-  }
-}
-@media (hover: none) {
-  .work-preview {
-    display: none;
   }
 }
 
@@ -2100,14 +2046,14 @@ main {
 }
 .frame img {
   width: 100%;
-  transition: transform 1.2s var(--ease-out);
+  transition: transform var(--hover);
 }
 .frame:hover img {
-  transform: scale(1.035);
+  transform: scale(1.02);
 }
 .zoomable {
   position: relative;
-  cursor: zoom-in;
+  cursor: pointer;
 }
 .zoomable:focus-visible {
   outline: 2px solid var(--wine);
@@ -2247,11 +2193,11 @@ main {
 .c1-ads .frame {
   border-radius: 12px;
   border: 0;
-  transition: transform 0.7s var(--ease-out), box-shadow 0.7s;
+  transition: transform 0.7s var(--ease-out), translate var(--hover), box-shadow var(--hover);
 }
 .c1-ads .frame:hover {
-  transform: translateY(-10px) rotate(-1deg);
   box-shadow: var(--shadow-lg);
+  translate: 0 -2px;
 }
 .c1-ads__label {
   display: block;
@@ -2315,12 +2261,12 @@ main {
   border: 1px solid var(--line);
   font-size: 14px;
   font-weight: 600;
-  transition: transform 0.4s var(--ease-spring), box-shadow 0.4s, border-color 0.3s;
+  transition: transform 0.4s var(--ease-out), translate var(--hover), box-shadow var(--hover), border-color var(--hover);
 }
 .tool:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-hover);
   border-color: var(--rose);
+  translate: 0 -2px;
 }
 .tool i {
   width: 8px;
@@ -2359,10 +2305,9 @@ main {
   border-radius: 16px;
   background: var(--paper);
   border: 1px solid var(--line);
-  transition: transform 0.5s var(--ease-out), border-color 0.3s;
+  transition: border-color var(--hover);
 }
 .step:hover {
-  transform: translateX(8px);
   border-color: var(--rose);
 }
 .step::before {
@@ -2741,7 +2686,7 @@ main {
   font-size: clamp(56px, 12vw, 190px);
   line-height: 0.9;
   letter-spacing: -0.04em;
-  transition: color 0.5s;
+  transition: color var(--hover);
 }
 .footer__big em {
   color: var(--rose);
@@ -2754,10 +2699,10 @@ main {
   width: 0.55em;
   height: 0.55em;
   vertical-align: middle;
-  transition: transform 0.7s var(--ease-out);
+  transition: transform var(--hover);
 }
 .footer__big:hover .arrow {
-  transform: rotate(-45deg);
+  transform: translate(3px, -3px);
 }
 .footer__grid {
   display: grid;
@@ -2893,10 +2838,10 @@ main {
   color: #18202b;
   display: grid;
   place-items: center;
-  transition: transform 0.5s var(--ease-spring);
+  transition: background var(--hover), color var(--hover);
 }
 .lightbox__close:hover {
-  transform: rotate(90deg);
+  background: var(--cream);
 }
 .lightbox__close svg {
   width: 20px;
@@ -3062,12 +3007,12 @@ main {
   border-radius: var(--radius);
   background: var(--paper);
   border: 1px solid var(--line);
-  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out), border-color 0.4s;
+  transition: transform 0.6s var(--ease-out), translate var(--hover), box-shadow var(--hover), border-color var(--hover);
 }
 .job:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-hover);
   border-color: rgba(201, 138, 114, 0.6);
+  translate: 0 -2px;
 }
 .job::before {
   content: "";
@@ -3208,11 +3153,11 @@ main {
   background: var(--paper);
   overflow: hidden;
   isolation: isolate;
-  transition: transform 0.6s var(--ease-out), box-shadow 0.6s;
+  transition: transform 0.6s var(--ease-out), translate var(--hover), box-shadow var(--hover), border-color var(--hover);
 }
 .edu-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-hover);
+  translate: 0 -2px;
 }
 .edu-card__year {
   position: absolute;
@@ -3293,13 +3238,12 @@ main {
   font-family: var(--serif);
   font-size: clamp(22px, 2.2vw, 30px);
   line-height: 1.2;
-  transition: padding 0.5s var(--ease-out), color 0.3s;
+  transition: color var(--hover);
 }
 .competencies li:first-child {
   border-top: 1px solid var(--line-strong);
 }
 .competencies li:hover {
-  padding-left: 14px;
   color: var(--wine);
 }
 .competencies li span {
@@ -3318,11 +3262,12 @@ main {
   border-radius: var(--radius);
   background: var(--paper);
   border: 1px solid var(--line);
-  transition: border-color 0.4s, transform 0.5s var(--ease-out);
+  transition: transform 0.5s var(--ease-out), translate var(--hover), border-color var(--hover), box-shadow var(--hover);
 }
 .toolbox__group:hover {
   border-color: var(--rose);
-  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  translate: 0 -2px;
 }
 .toolbox__group h4 {
   display: flex;
@@ -3351,7 +3296,7 @@ main {
   border: 1px solid var(--line);
   font-size: 13.5px;
   font-weight: 600;
-  transition: background 0.3s, color 0.3s;
+  transition: background var(--hover), color var(--hover);
 }
 .tag:hover {
   background: var(--wine);
@@ -3459,12 +3404,11 @@ main {
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: background 0.3s, transform 0.5s var(--ease-out);
+  transition: background var(--hover);
 }
 a.contact-item:hover,
 .contact-item:has(button:hover) {
   background: rgba(255, 255, 255, 0.16);
-  transform: translateX(6px);
 }
 .contact-item__ico {
   display: grid;
@@ -3677,7 +3621,7 @@ a.contact-item:hover,
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.4s var(--ease-spring);
+  transition: background var(--hover), color var(--hover), border-color var(--hover);
 }
 .reason span:hover {
   border-color: var(--wine);

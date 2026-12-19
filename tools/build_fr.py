@@ -341,7 +341,7 @@ RESUME = [
     ('Marketing that <em>moves numbers.</em>', 'Un marketing qui <em>fait bouger les chiffres.</em>'),
     ("I'm Chem — a Marketing Specialist with 3+ years of experience in performance marketing, lead generation and paid media across European markets, in both B2B and B2C.",
      "Je suis Chem — spécialiste marketing avec plus de 3 ans d'expérience en marketing de performance, génération de leads et médias payants sur les marchés européens, en B2B comme en B2C."),
-    ('download data-magnetic="0.25">Download CV', 'download data-magnetic="0.25">Télécharger le CV'),
+    ('download>Download CV', 'download>Télécharger le CV'),
     ('>Contact me\n', '>Me contacter\n'),
     ('Open to work • Based in Amsterdam • ', 'Ouverte aux offres • Basée à Amsterdam • '),
     ('<span>Years of experience</span>', "<span>Années d'expérience</span>"),

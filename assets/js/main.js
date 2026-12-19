@@ -10,8 +10,6 @@
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const lerp = (a, b, t) => a + (b - a) * t;
   const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
   html.classList.remove("no-js");
@@ -373,7 +371,7 @@
   onScroll();
 
   /* ---------------------------------------------------------------------
-     Navigation: sliding pill, active section, mobile menu
+     Navigation: active-section pill, mobile menu
      --------------------------------------------------------------------- */
   const links = $(".nav__links");
   const pill = $(".nav__pill");
@@ -391,12 +389,6 @@
       (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(place);
       window.addEventListener("resize", place);
     }
-    $$(".nav__link", links).forEach((l) => l.addEventListener("mouseenter", () => movePill(l)));
-    links.addEventListener("mouseleave", () => {
-      const active = $(".nav__link.is-active", links);
-      if (active) movePill(active);
-      else pill.style.opacity = "0";
-    });
   }
   const sectionLinks = $$('.nav__link[href^="#"]');
   if (sectionLinks.length && "IntersectionObserver" in window) {
@@ -435,68 +427,6 @@
     });
     $$(".mobile-menu a").forEach((a) => a.addEventListener("click", closeMenu));
     document.addEventListener("keydown", (e) => e.key === "Escape" && closeMenu());
-  }
-
-  /* ---------------------------------------------------------------------
-     Magnetic buttons, tilt cards, work preview (mouse only)
-     --------------------------------------------------------------------- */
-  if (finePointer && !reduceMotion) {
-    $$("[data-magnetic]").forEach((el) => {
-      const strength = parseFloat(el.dataset.magnetic) || 0.3;
-      el.addEventListener("mousemove", (e) => {
-        const r = el.getBoundingClientRect();
-        const x = e.clientX - (r.left + r.width / 2);
-        const y = e.clientY - (r.top + r.height / 2);
-        el.style.transform = `translate(${x * strength}px, ${y * strength}px)`;
-      });
-      el.addEventListener("mouseleave", () => (el.style.transform = ""));
-    });
-
-    $$("[data-tilt]").forEach((el) => {
-      el.addEventListener("mousemove", (e) => {
-        const r = el.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width;
-        const py = (e.clientY - r.top) / r.height;
-        el.style.setProperty("--mx", `${px * 100}%`);
-        el.style.setProperty("--my", `${py * 100}%`);
-        el.style.transform = `perspective(900px) rotateX(${(0.5 - py) * 8}deg) rotateY(${(px - 0.5) * 10}deg) translateY(-6px)`;
-      });
-      el.addEventListener("mouseleave", () => (el.style.transform = ""));
-    });
-
-    // Work list: floating image preview that follows the cursor
-    const preview = $(".work-preview");
-    if (preview) {
-      let px = 0, py = 0, tx = 0, ty = 0, raf = null;
-      const imgs = new Map();
-      $$(".work-row[data-preview]").forEach((row) => {
-        const img = document.createElement("img");
-        img.src = row.dataset.preview;
-        img.alt = "";
-        preview.appendChild(img);
-        imgs.set(row, img);
-        row.addEventListener("mouseenter", () => {
-          imgs.forEach((im) => im.classList.remove("is-on"));
-          img.classList.add("is-on");
-          preview.classList.add("is-on");
-        });
-        row.addEventListener("mouseleave", () => preview.classList.remove("is-on"));
-      });
-      window.addEventListener("mousemove", (e) => {
-        tx = e.clientX + 170;
-        ty = e.clientY;
-        if (!raf) {
-          const step = () => {
-            px = lerp(px, tx, 0.14);
-            py = lerp(py, ty, 0.14);
-            preview.style.left = `${px}px`;
-            preview.style.top = `${py}px`;
-            raf = Math.abs(px - tx) + Math.abs(py - ty) > 0.5 ? requestAnimationFrame(step) : null;
-          };
-          raf = requestAnimationFrame(step);
-        }
-      });
-    }
   }
 
   /* ---------------------------------------------------------------------
