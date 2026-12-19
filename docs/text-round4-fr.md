@@ -44,3 +44,11 @@ Replacements in the English pages: `index.html` 6, `work/imi-lead-generation.htm
 | Video view rate (VTR) | Taux de visionnage vidéo (VTR) |
 | 6.99%Estimated ad recall lift | 6,99 %Hausse estimée de la mémorisation publicitaire |
 | Estimated ad recall lift | Hausse estimée de la mémorisation publicitaire |
+
+## 4. Closing call to action (homepage and every case page)
+
+Replacements in the English pages: `index.html` 1, `work/imi-lead-generation.html` 1, `work/mass-analytics-paid-media.html` 1, `work/henkel-persil-brand-activation.html` 1.
+
+| EN | FR |
+|---|---|
+| Need someone to own a campaign from brief to board-ready results? Let's talk. | Besoin de quelqu'un pour porter une campagne du brief jusqu'aux résultats présentés en comité de direction ? Parlons-en. |

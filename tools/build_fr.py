@@ -145,8 +145,8 @@ GLANCE_HENKEL = [
 CTA = [
     ("<span class=\"eyebrow\">Let's work together</span>", '<span class="eyebrow">Travaillons ensemble</span>'),
     ('Open to new <em>opportunities</em>', 'Ouverte à de nouvelles <em>opportunités</em>'),
-    ("Looking for someone who can own a campaign from brief to board-ready results? I'd love to hear about it.",
-     "Vous cherchez quelqu'un capable de porter une campagne du brief jusqu'aux résultats présentés en comité de direction ? J'aimerais beaucoup en discuter."),
+    ("Need someone to own a campaign from brief to board-ready results? Let's talk.",
+     "Besoin de quelqu'un pour porter une campagne du brief jusqu'aux résultats présentés en comité de direction ? Parlons-en."),
     ('>View my resume\n', '>Voir mon CV\n'),
     ('>Get in touch\n', '>Me contacter\n'),
     ('<div><small>Address</small><span>Amsterdam, the Netherlands</span></div>', '<div><small>Adresse</small><span>Amsterdam, Pays-Bas</span></div>'),
