@@ -5,7 +5,7 @@ A portfolio, a resume and three case-study pages, in English and French. No fram
 
 | Page | What's on it |
 |------|--------------|
-| `index.html` — **Portfolio** | Hero, about me, key numbers, the work index and a short teaser per case study |
+| `index.html` — **Portfolio** | Hero, about me, key numbers and "Selected work": one card per case study with its key results |
 | `work/*.html` — **Case studies** | One page each: IMI B2B lead generation, MASS Analytics multi-channel paid + MMM, Henkel/Persil online brand activation |
 | `resume.html` — **Resume & Contact** | Summary, experience timeline, education, skills & toolbox, languages, downloadable CV and a contact form |
 | `fr/` | The same pages in French (EN / FR switch in the menu) |
@@ -17,7 +17,7 @@ A portfolio, a resume and three case-study pages, in English and French. No fram
 - Minimal motion that plays once: soft fade-and-focus reveals, word-by-word headlines, counting numbers, scroll-lit text and a hand-drawn circle around "numbers". No looping animations
 - Smooth scrolling ([Lenis](https://github.com/darkroomengineering/lenis), MIT, bundled in `assets/js/vendor/`)
 - Animated page transitions (curtain wipe) between pages
-- Magnetic buttons, tilting cards and a floating project preview on desktop
+- Calm, CSS-only hover states (no effects that follow the mouse) and an always-visible back-to-top button
 - Image lightbox for every case-study visual (click any image)
 - Light / dark mode toggle (remembered per visitor)
 - Fully responsive with a full-screen mobile menu

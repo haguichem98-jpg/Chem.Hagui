@@ -98,49 +98,46 @@ INDEX = [
     ('Case studies that <em class="accent">moved the numbers</em>', 'Des études de cas qui <em class="accent">ont fait bouger les chiffres</em>'),
     ('Three campaigns, three industries — industrial B2B, SaaS and FMCG. Each one owned end-to-end, from strategy to reporting.',
      'Trois campagnes, trois secteurs — B2B industriel, SaaS et grande consommation. Chacune portée de bout en bout, de la stratégie au reporting.'),
-    ('<span class="work-row__title">B2B Lead Generation Campaign</span>', '<span class="work-row__title">Campagne de génération de leads B2B</span>'),
-    ('<span class="work-row__title">Multi-Channel Paid Campaign with ROI Impact</span>', '<span class="work-row__title">Campagne payante multicanale à fort ROI</span>'),
-    ('<span class="work-row__title">Online Brand Activation</span>', '<span class="work-row__title">Activation de marque en ligne</span>'),
-    ('<span>Social</span><span>Search</span>', '<span>Social</span><span>Search</span>'),
-    # case-study teasers
-    ('aria-label="Case studies"', 'aria-label="Études de cas"'),
-    ('<span class="eyebrow">Case study 01</span>', '<span class="eyebrow">Étude de cas 01</span>'),
-    ('<span class="eyebrow">Case study 02</span>', '<span class="eyebrow">Étude de cas 02</span>'),
-    ('<span class="eyebrow">Case study 03</span>', '<span class="eyebrow">Étude de cas 03</span>'),
-    ('<dt>Client</dt>', '<dt>Client</dt>'),
+    # case cards in "Selected work"
+    ('<span>Case 01</span>', '<span>Cas 01</span>'),
+    ('<span>Case 02</span>', '<span>Cas 02</span>'),
+    ('<span>Case 03</span>', '<span>Cas 03</span>'),
+    ('<span>Food &amp; Beverage · FBNL</span>', '<span>Agroalimentaire &amp; boissons · FBNL</span>'),
+    ('<span>B2B SaaS · Marketing analytics</span>', '<span>SaaS B2B · Marketing analytics</span>'),
+    ('<span>Persil · FMCG · Benelux</span>', '<span>Persil · Grande consommation · Benelux</span>'),
     ('>Read the case study\n', '>Lire l\'étude de cas\n'),
     ('alt="IMI Food and Beverage landing page built from scratch"', 'alt="Landing page Food and Beverage d\'IMI créée de zéro"'),
     ('alt="Paid Ads Strategy framework: campaign elements, channel selection, frequency and scheduling, content revamping"', 'alt="Cadre de la stratégie publicitaire : éléments de campagne, choix des canaux, fréquence et calendrier, refonte des contenus"'),
     ('alt="Persil Deep Clean eCoupon visual: 2 euro discount, mother and child"', 'alt="Visuel e-coupon Persil Deep Clean : 2 euros de réduction, une mère et son enfant"'),
 ]
 
-# Case-study titles: each appears on the homepage teasers, on its own page
+# Case-study titles: each appears on the homepage case cards, on its own page
 # and as the "Next case study" link of the page before it.
 TITLE_IMI = ('B2B Lead Generation <em>Campaign</em>', 'Campagne de génération <em>de leads B2B</em>')
 TITLE_MASS = ('Multi-Channel Paid Campaign <em>with ROI Impact</em>', 'Campagne payante multicanale <em>à fort ROI</em>')
 TITLE_HENKEL = ('Online Brand <em>Activation</em>', 'Activation de marque <em>en ligne</em>')
 
 # ---------------------------------------------------------------------------
-# "Results at a glance" strips: on each case page and its homepage teaser.
-# Figures and labels are the ones in that case's Results block.
+# "Results at a glance" figures: in the strip on each case page and on that
+# case's card on the homepage. Figures and labels come from its Results block.
 # ---------------------------------------------------------------------------
 GLANCE = [
     ('<p class="glance__title">Results at a glance</p>', '<p class="glance__title">Résultats en un coup d\'œil</p>'),
 ]
 GLANCE_IMI = [
-    ('<li><b>60+</b><span>Qualified leads generated</span>', '<li><b>60+</b><span>Leads qualifiés générés</span>'),
-    ('<li><b>4.2%</b><span>Landing page conversion rate</span>', '<li><b>4,2 %</b><span>Taux de conversion de la landing page</span>'),
-    ('<li><b>85k+</b><span>Campaign impressions</span>', '<li><b>85k+</b><span>Impressions de campagne</span>'),
+    ('<b>60+</b><span>Qualified leads generated</span>', '<b>60+</b><span>Leads qualifiés générés</span>'),
+    ('<b>4.2%</b><span>Landing page conversion rate</span>', '<b>4,2 %</b><span>Taux de conversion de la landing page</span>'),
+    ('<b>85k+</b><span>Campaign impressions</span>', '<b>85k+</b><span>Impressions de campagne</span>'),
 ]
 GLANCE_MASS = [
-    ('<li><b>+84%</b><span>Demo requests</span>', '<li><b>+84 %</b><span>Demandes de démo</span>'),
-    ('<li><b>+164%</b><span>Website users</span>', '<li><b>+164 %</b><span>Utilisateurs du site</span>'),
-    ('<li><b>31%</b><span>Demo requests from Paid Search</span>', '<li><b>31 %</b><span>Demandes de démo issues du Search payant</span>'),
+    ('<b>+84%</b><span>Demo requests</span>', '<b>+84 %</b><span>Demandes de démo</span>'),
+    ('<b>+164%</b><span>Website users</span>', '<b>+164 %</b><span>Utilisateurs du site</span>'),
+    ('<b>31%</b><span>Demo requests from Paid Search</span>', '<b>31 %</b><span>Demandes de démo issues du Search payant</span>'),
 ]
 GLANCE_HENKEL = [
-    ('<li><b>40.35%</b><span>VTR</span>', '<li><b>40,35 %</b><span>Taux de visionnage (VTR)</span>'),
-    ('<li><b>40.7%</b><span>of NL target audience reached</span>', '<li><b>40,7 %</b><span>de l\'audience cible NL atteinte</span>'),
-    ('<li><b>6.99%</b><span>Estimated ad recall lift rate</span>', '<li><b>6,99 %</b><span>Hausse estimée de la mémorisation publicitaire</span>'),
+    ('<b>40.35%</b><span>VTR</span>', '<b>40,35 %</b><span>Taux de visionnage (VTR)</span>'),
+    ('<b>40.7%</b><span>of NL target audience reached</span>', '<b>40,7 %</b><span>de l\'audience cible NL atteinte</span>'),
+    ('<b>6.99%</b><span>Estimated ad recall lift rate</span>', '<b>6,99 %</b><span>Hausse estimée de la mémorisation publicitaire</span>'),
 ]
 
 # ---------------------------------------------------------------------------
@@ -341,7 +338,7 @@ RESUME = [
     ('Marketing that <em>moves numbers.</em>', 'Un marketing qui <em>fait bouger les chiffres.</em>'),
     ("I'm Chem — a Marketing Specialist with 3+ years of experience in performance marketing, lead generation and paid media across European markets, in both B2B and B2C.",
      "Je suis Chem — spécialiste marketing avec plus de 3 ans d'expérience en marketing de performance, génération de leads et médias payants sur les marchés européens, en B2B comme en B2C."),
-    ('download>Download CV', 'download>Télécharger le CV'),
+    ('class="btn btn--wine" download>Download CV\n', 'class="btn btn--wine" download>Télécharger le CV\n'),
     ('>Contact me\n', '>Me contacter\n'),
     ('Open to work • Based in Amsterdam • ', 'Ouverte aux offres • Basée à Amsterdam • '),
     ('<span>Years of experience</span>', "<span>Années d'expérience</span>"),
@@ -498,7 +495,7 @@ def localise_paths(html, page):
 
 # English page -> the translation lists it needs (COMMON is added to every page)
 PAGES = [
-    ("index.html", [INDEX, [TITLE_IMI, TITLE_MASS, TITLE_HENKEL], GLANCE, GLANCE_IMI, GLANCE_MASS, GLANCE_HENKEL, CTA]),
+    ("index.html", [INDEX, [TITLE_IMI, TITLE_MASS, TITLE_HENKEL], GLANCE_IMI, GLANCE_MASS, GLANCE_HENKEL, CTA]),
     ("resume.html", [RESUME]),
     ("work/imi-lead-generation.html", [WORK_IMI, GLANCE, GLANCE_IMI, [TITLE_IMI, TITLE_MASS], CASE, CTA]),
     ("work/mass-analytics-paid-media.html", [WORK_MASS, GLANCE, GLANCE_MASS, [TITLE_MASS, TITLE_HENKEL], CASE, CTA]),
