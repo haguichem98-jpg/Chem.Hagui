@@ -237,6 +237,8 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
+  /* keyboard focus scrolls elements clear of the back-to-top button */
+  scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
 }
 body {
   margin: 0;
@@ -2669,7 +2671,8 @@ main {
 .footer {
   position: relative;
   margin-top: clamp(10px, 2vw, 30px);
-  padding: clamp(60px, 8vw, 110px) 0 30px;
+  /* the bottom padding keeps the last footer line clear of the back-to-top button */
+  padding: clamp(60px, 8vw, 110px) 0 calc(84px + env(safe-area-inset-bottom, 0px));
   background: var(--ink);
   color: var(--cream);
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
@@ -2750,18 +2753,49 @@ main {
 .clock {
   font-variant-numeric: tabular-nums;
 }
-.to-top {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+/* Back-to-top button: always visible, above content, below the mobile
+   menu (7900), nav, lightbox and curtain. */
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 7800;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-hover);
+  cursor: pointer;
+  transition: translate var(--hover), border-color var(--hover), color var(--hover);
 }
-.to-top svg {
-  width: 14px;
-  height: 14px;
-  transition: transform 0.5s var(--ease-out);
+.back-to-top svg {
+  width: 20px;
+  height: 20px;
 }
-.to-top:hover svg {
-  transform: translateY(-4px);
+.back-to-top:hover {
+  translate: 0 -2px;
+  border-color: var(--wine);
+  color: var(--wine);
+}
+.back-to-top:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 3px;
+}
+.no-js .back-to-top {
+  display: none;
+}
+@media (max-width: 700px) {
+  .back-to-top {
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+  }
 }
 @media (max-width: 860px) {
   .footer__grid {

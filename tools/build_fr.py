@@ -39,7 +39,7 @@ COMMON = [
     ('<p class="footer__blurb">Marketing Specialist — performance marketing, lead generation and paid media across European markets.</p>',
      '<p class="footer__blurb">Spécialiste marketing — marketing de la performance, génération de leads et médias payants sur les marchés européens.</p>'),
     ('Chem Hagui. All rights reserved.', 'Chem Hagui. Tous droits réservés.'),
-    ('class="to-top">Back to top', 'class="to-top">Retour en haut'),
+    ('data-back-to-top aria-label="Back to top"', 'data-back-to-top aria-label="Retour en haut"'),
     ('class="footer__side" data-transition="Star Catcher">Side project: Star Catcher <span>(built with Claude Code)</span>',
      'class="footer__side" data-transition="Star Catcher">Projet perso : Star Catcher <span>(créé avec Claude Code)</span>'),
     ('alt="Headshot of Chem Hagui"', 'alt="Photo de Chem Hagui"'),

@@ -308,6 +308,15 @@
     }
   }
 
+  // Back-to-top button: use Lenis when it runs, so the two never fight
+  const toTop = $("[data-back-to-top]");
+  if (toTop) {
+    toTop.addEventListener("click", () => {
+      if (lenis) lenis.scrollTo(0);
+      else window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
+    });
+  }
+
   const rings = $$(".oval__ring");
   const progress = $(".progress");
   const nav = $(".nav");
