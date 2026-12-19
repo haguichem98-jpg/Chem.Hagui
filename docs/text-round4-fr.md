@@ -125,3 +125,34 @@ Replacements in the English pages: `resume.html` 22.
 | Salesforce Account Engagement (Pardot) | *(tool name, not translated)* |
 | Skills & tools | Compétences & outils |
 | Marketing, analytics *and CRM* | Marketing, analytics *et CRM* |
+## Notes
+
+**Replacements per English page (all sections):**
+
+| Page | Replacements |
+|---|---|
+| `index.html` | 21 |
+| `resume.html` | 22 |
+| `work/imi-lead-generation.html` | 14 |
+| `work/mass-analytics-paid-media.html` | 13 |
+| `work/henkel-persil-brand-activation.html` | 17 |
+
+A page title or meta description counts twice when it is repeated in `og:title` or `og:description`.
+
+**Unmatched OLD texts:** none. Every OLD text was found in exactly the places listed above.
+
+**Choices to review:**
+
+- The case titles keep their italic second half, as before: "B2B Lead Generation *with LinkedIn Ads*", "First Paid Media Strategy: *+84% Demo Requests*", "Persil Social & Search *Campaigns across Benelux*". Each one appears on the homepage card, as the case page heading and as the "Next case study" link.
+- The new result labels ("Video view rate (VTR)" and "Estimated ad recall lift") also replace the same labels in the Henkel case page's results strip and Results block.
+- The homepage and resume `og:title` / `og:description` used to differ from the page title and description. They now repeat the new title and description, as the case pages already did.
+- ESC Clermont: the OLD description was two bullet points, so the NEW text is split the same way, one sentence per bullet.
+- The bold figures in the resume bullets are kept on the matching words of the new text, for example **+5% conversion**, **3+ launches** and **+13% engagement**.
+- LeChat is written "le Chat" in French, as on the existing French page.
+
+**Length check:** in French every title is 60 characters or fewer and every description 160 or fewer. In English two of the given titles are over 60 characters. They are kept exactly as written:
+
+- "Paid Media Strategy & MMM Case Study: MASS Analytics | Chem Hagui" (65)
+- "Persil Social & Search Campaigns Case Study: Henkel | Chem Hagui" (64)
+
+Dropping " | Chem Hagui" would bring both under 60.

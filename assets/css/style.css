@@ -1923,6 +1923,8 @@ main {
   margin: 0;
   font-weight: 600;
   font-size: 15px;
+  overflow-wrap: break-word; /* long words such as "Néerlandophones" on small screens */
+  hyphens: auto;
 }
 .case__logo {
   height: 30px;
