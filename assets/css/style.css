@@ -1174,52 +1174,6 @@ main {
   background: linear-gradient(180deg, rgba(51, 85, 122, 0.16), rgba(51, 85, 122, 0.05));
   box-shadow: 0 30px 60px -30px rgba(27, 36, 51, 0.35);
 }
-.hero__float {
-  position: absolute;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 18px 12px 12px;
-  border-radius: 18px;
-  background: var(--glass);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  color: var(--ink);
-  box-shadow: var(--shadow);
-  font-size: 13px;
-  line-height: 1.3;
-}
-.hero__float b {
-  display: block;
-  font-family: var(--serif);
-  font-size: 26px;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--wine);
-}
-.hero__float .ico {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--blush);
-  color: var(--wine);
-}
-.hero__float .ico svg {
-  width: 20px;
-  height: 20px;
-}
-.hero__float--1 {
-  left: -6%;
-  top: 34%;
-}
-.hero__float--2 {
-  right: -2%;
-  top: 62%;
-}
 .scroll-hint {
   position: absolute;
   left: 50%;
@@ -1266,26 +1220,10 @@ main {
     width: 100%;
     margin: 0 auto;
   }
-  .hero__float--1 {
-    left: -4%;
-  }
-}
-@media (max-width: 520px) {
-  .hero__float {
-    font-size: 12px;
-    padding: 8px 12px 8px 8px;
-  }
-  .hero__float b {
-    font-size: 20px;
-  }
-  .hero__float .ico {
-    width: 32px;
-    height: 32px;
-  }
 }
 
-/* Mobile hero: a compact arched portrait (with the two stat cards beside it)
-   sits above the headline, so the face is in the first screen on phones. */
+/* Mobile hero: a compact arched portrait sits above the headline, so the face
+   is in the first screen on phones. */
 @media (max-width: 700px) {
   .hero {
     padding-top: 102px;
@@ -1298,20 +1236,13 @@ main {
   }
   .hero__visual {
     order: -1;
-    display: grid;
-    grid-template-columns: clamp(124px, 38vw, 156px) auto;
-    grid-template-rows: 1fr 1fr;
-    align-items: center;
-    justify-content: start;
-    gap: 10px 14px;
-    width: 100%;
+    align-self: flex-start;
+    width: clamp(124px, 38vw, 156px);
     max-width: none;
     height: auto;
     margin: 0 0 22px;
   }
   .hero__portrait {
-    grid-column: 1;
-    grid-row: 1 / span 2;
     width: 100%;
     margin-bottom: 0;
   }
@@ -1321,22 +1252,6 @@ main {
   }
   .hero__frame img {
     border-radius: 999px 999px 18px 18px;
-  }
-  .hero__float,
-  .hero__float--1,
-  .hero__float--2 {
-    position: static;
-    grid-column: 2;
-    justify-self: start;
-    box-shadow: var(--shadow-sm);
-  }
-  .hero__float--1 {
-    grid-row: 1;
-    align-self: end;
-  }
-  .hero__float--2 {
-    grid-row: 2;
-    align-self: start;
   }
   .hero__badge {
     margin-bottom: 18px;
@@ -2062,41 +1977,18 @@ main {
 
 /* tools strip */
 .tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: grid;
+  gap: 6px;
 }
 .tools__title {
-  width: 100%;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 4px;
 }
-.tool {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 15px;
-  border-radius: 12px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  font-size: 14px;
-  font-weight: 600;
-  transition: transform 0.4s var(--ease-out), translate var(--hover), box-shadow var(--hover), border-color var(--hover);
-}
-.tool:hover {
-  box-shadow: var(--shadow-hover);
-  border-color: var(--rose);
-  translate: 0 -2px;
-}
-.tool i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--c, var(--wine));
+.tools__list {
+  color: var(--muted);
 }
 
 /* Case 02 layouts */
@@ -3059,14 +2951,6 @@ main {
   width: 14px;
   height: 14px;
 }
-.badge--soft {
-  background: var(--blush);
-  color: var(--wine-deep);
-}
-[data-theme="dark"] .badge--soft {
-  background: var(--wine-deep);
-  color: #fff;
-}
 @media (max-width: 760px) {
   .edu {
     grid-template-columns: 1fr;
@@ -3140,23 +3024,9 @@ main {
   width: 18px;
   height: 18px;
 }
-.toolbox__group .tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.tag {
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: var(--cream);
-  border: 1px solid var(--line);
-  font-size: 13.5px;
-  font-weight: 600;
-  transition: background var(--hover), color var(--hover);
-}
-.tag:hover {
-  background: var(--wine);
-  color: #fff;
+.toolbox__list {
+  font-size: 15px;
+  color: var(--muted);
 }
 .langs {
   grid-column: 1 / -1;
