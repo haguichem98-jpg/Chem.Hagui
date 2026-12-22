@@ -142,17 +142,6 @@
   });
 
   /* ---------------------------------------------------------------------
-     Marquee: duplicate the track so the loop is seamless
-     --------------------------------------------------------------------- */
-  $$(".marquee").forEach((m) => {
-    const track = $(".marquee__track", m);
-    if (!track) return;
-    const clone = track.cloneNode(true);
-    clone.setAttribute("aria-hidden", "true");
-    m.appendChild(clone);
-  });
-
-  /* ---------------------------------------------------------------------
      Page transitions (curtain)
      --------------------------------------------------------------------- */
   const curtain = $(".curtain");
