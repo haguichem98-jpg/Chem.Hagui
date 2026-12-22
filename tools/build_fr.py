@@ -120,10 +120,9 @@ CASE = [
     ('aria-label="Next case study"', 'aria-label="Étude de cas suivante"'),
     ('<span class="eyebrow">Next case study</span>', '<span class="eyebrow">Étude de cas suivante</span>'),
     ('<dt>Client</dt>', '<dt>Client</dt>'),
-    ('<h3><span>?</span>The challenge</h3>', '<h3><span>?</span>Le défi</h3>'),
-    ('<h3><span>✓</span>What I did</h3>', '<h3><span>✓</span>Mon intervention</h3>'),
     ('<span class="tools__title">Tool stack</span>', '<span class="tools__title">Outils</span>'),
-    ('<span>Results</span>', '<span>Résultats</span>'),
+    ('<h3>The challenge</h3>', '<h3>Le défi</h3>'),
+    ('<h3>What I did</h3>', '<h3>Mon intervention</h3>'),
 ]
 
 # ---------------------------------------------------------------------------
@@ -161,15 +160,8 @@ WORK_IMI = [
     ('alt="Whitepaper download form: Revolutionise Beverage Dispense, overcome the limescale challenge"', 'alt="Formulaire de téléchargement du livre blanc : révolutionner la distribution de boissons face au calcaire"'),
     ("The landing page, designed from scratch, was the campaign's conversion hub: whitepaper download, product information and a second lead form for visitors arriving outside LinkedIn.",
      'Conçue de zéro, la landing page était le hub de conversion de la campagne : téléchargement du livre blanc, informations produit et second formulaire pour les visiteurs arrivant hors de LinkedIn.'),
-    ('<p class="result__label">Qualified leads generated</p>', '<p class="result__label">Leads qualifiés générés</p>'),
-    ('<p class="result__label">Landing page conversion rate</p>', '<p class="result__label">Taux de conversion de la landing page</p>'),
-    ('<p class="result__label">Average CTR</p>', '<p class="result__label">CTR moyen</p>'),
-    ('<p class="result__label">Campaign impressions</p>', '<p class="result__label">Impressions de campagne</p>'),
-    ('<p class="result__label">Budget managed</p>', '<p class="result__label">Budget géré</p>'),
-    ('result__num">4.2%', 'result__num">4,2 %'),
-    ('result__num">0.5%', 'result__num">0,5 %'),
-    ('result__num">85k+', 'result__num">85k+'),
-    ('result__num">€20k', 'result__num">20 k€'),
+    ('<b>0.5%</b><span>Average CTR</span>', '<b>0,5 %</b><span>CTR moyen</span>'),
+    ('<b>€20k</b><span>Budget managed</span>', '<b>20 k€</b><span>Budget géré</span>'),
 ]
 
 # ---------------------------------------------------------------------------
@@ -205,14 +197,7 @@ WORK_MASS = [
     ('alt="Website traffic over time annotated with each marketing activity: LinkedIn ads, webinars, YouTube publications, Google Ads"', 'alt="Trafic du site dans le temps, annoté avec chaque action marketing : publicités LinkedIn, webinaires, vidéos YouTube, Google Ads"'),
     ('Each marketing activity mapped against website traffic over time, showing what paid campaigns added on top of the organic baseline.',
      'Chaque action marketing mise en regard du trafic du site dans le temps, pour montrer ce que les campagnes payantes ont apporté au-delà de la base organique.'),
-    ('<p class="result__label">Demo requests</p>', '<p class="result__label">Demandes de démo</p>'),
-    ('<p class="result__label">Website users</p>', '<p class="result__label">Utilisateurs du site</p>'),
-    ('<p class="result__label">Demo requests from Paid Search</p>', '<p class="result__label">Demandes de démo issues du Search payant</p>'),
-    ('<p class="result__label">Demo requests from LinkedIn Ads</p>', '<p class="result__label">Demandes de démo issues de LinkedIn Ads</p>'),
-    ('result__num">+84%', 'result__num">+84 %'),
-    ('result__num">+164%', 'result__num">+164 %'),
-    ('result__num">31%', 'result__num">31 %'),
-    ('result__num">22%', 'result__num">22 %'),
+    ('<b>22%</b><span>Demo requests from LinkedIn Ads</span>', '<b>22 %</b><span>Demandes de démo issues de LinkedIn Ads</span>'),
 ]
 
 # ---------------------------------------------------------------------------
@@ -222,7 +207,6 @@ WORK_HENKEL = [
     ('Persil Social &amp; Search Campaigns Case Study: Henkel', 'Campagnes social &amp; search Persil : cas Henkel'),
     ('content="Persil (Henkel) online campaigns across social, search, eCoupons and influencers in Benelux: 40% VTR on Pinterest, in Dutch and French."',
      'content="Campagnes en ligne Persil (Henkel) au Benelux : social, search, e-coupons et influence. 40 % de VTR sur Pinterest, en néerlandais et en français."'),
-    ('result__num">31%', 'result__num">31 %'),
     ('<div><dt>Brand</dt><dd>Persil · FMCG · Benelux</dd></div>', '<div><dt>Marque</dt><dd>Persil · Grande consommation · Benelux</dd></div>'),
     ('<div><dt>Channels</dt><dd>Social · Search · eCoupons · Influencers</dd></div>', '<div><dt>Canaux</dt><dd>Social · Search · e-coupons · Influence</dd></div>'),
     ('<div><dt>Audiences</dt><dd>Dutch &amp; French-speaking</dd></div>', '<div><dt>Audiences</dt><dd>Néerlandophones &amp; francophones</dd></div>'),
@@ -247,17 +231,8 @@ WORK_HENKEL = [
     ('alt="Persil Deep Clean banner: 92% biological ingredients, easy to use, water soluble at 20°"', 'alt="Bannière Persil Deep Clean : 92 % d\'ingrédients biologiques, facile à utiliser, hydrosoluble à 20°"'),
     ('Assets designed in Adobe Illustrator, adapting brand guidelines across formats, platforms and the Dutch- and French-speaking markets.',
      'Visuels conçus dans Adobe Illustrator, en déclinant la charte de marque selon les formats, les plateformes et les marchés néerlandophone et francophone.'),
-    ('<p class="result__label">Video view rate (VTR)</p>', '<p class="result__label">Taux de visionnage vidéo (VTR)</p>'),
-    ('<p class="result__label">of NL target audience reached</p>', '<p class="result__label">de l\'audience cible NL atteinte</p>'),
-    ('<p class="result__label">of FR target audience reached</p>', '<p class="result__label">de l\'audience cible FR atteinte</p>'),
-    ('<p class="result__label">Estimated ad recall lift</p>', '<p class="result__label">Hausse estimée de la mémorisation publicitaire</p>'),
-    ('result__num">€1.47', 'result__num">1,47 €'),
-    ('result__num">€1.75', 'result__num">1,75 €'),
-    ('result__num">40.35%', 'result__num">40,35 %'),
-    ('result__num">40.7%', 'result__num">40,7 %'),
-    ('result__num">39%', 'result__num">39 %'),
-    ('result__num">6.99%', 'result__num">6,99 %'),
-    ('result__num">26%', 'result__num">26 %'),
+    ('<b>39%</b><span>of FR target audience reached</span>', "<b>39 %</b><span>de l'audience cible FR atteinte</span>"),
+    ('<b>€1.47</b><span>CPM</span>', '<b>1,47 €</b><span>CPM</span>'),
 ]
 
 
