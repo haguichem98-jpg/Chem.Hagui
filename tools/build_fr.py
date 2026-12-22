@@ -28,16 +28,21 @@ COMMON = [
     ('aria-label="Language"', 'aria-label="Langue"'),
     ('aria-label="Toggle dark mode"', 'aria-label="Activer ou désactiver le mode sombre"'),
     ('aria-label="Open menu"', 'aria-label="Ouvrir le menu"'),
-    ('aria-label="Chem Hagui — home"', 'aria-label="Chem Hagui — accueil"'),
-    ('#work">Work</a>', '#work">Projets</a>'),
-    ('#about">About</a>', '#about">À propos</a>'),
-    ('#work"><span>Work</span></a>', '#work"><span>Projets</span></a>'),
-    ('#about"><span>About</span></a>', '#about"><span>À propos</span></a>'),
+    ("<span class=\"status-dot\"></span> Let's talk", '<span class="status-dot"></span> Discutons'),
+    ('data-transition="Resume"', 'data-transition="CV"'),
     ('<span>Resume</span>', '<span>CV</span>'),
     ('>Resume</a>', '>CV</a>'),
+    ('<h4>Pages</h4>', '<h4>Pages</h4>'),
+    ('<li><a class="f-link" href="mailto:haguichem98@gmail.com">Email</a></li>', '<li><a class="f-link" href="mailto:haguichem98@gmail.com">E-mail</a></li>'),
+    ('<span class="clock" data-clock>--:--</span> local time', '<span class="clock" data-clock>--:--</span> heure locale'),
+    ('Download CV ↓', 'Télécharger le CV ↓'),
+    ('<p class="footer__blurb">B2B performance marketing specialist — lead generation, paid media and CRM across 10+ European markets.</p>',
+     '<p class="footer__blurb">Spécialiste du marketing de performance B2B — génération de leads, médias payants et CRM sur plus de 10 marchés européens.</p>'),
+    ('Chem Hagui. All rights reserved.', 'Chem Hagui. Tous droits réservés.'),
     ('data-back-to-top aria-label="Back to top"', 'data-back-to-top aria-label="Retour en haut"'),
-    ('<a href="mailto:haguichem98@gmail.com">Email</a>', '<a href="mailto:haguichem98@gmail.com">E-mail</a>'),
-    ('star-catcher/">Side project: Star Catcher</a>', 'star-catcher/">Projet perso : Star Catcher</a>'),
+    ('class="footer__side" data-transition="Star Catcher">Side project: Star Catcher <span>(built with Claude Code)</span>',
+     'class="footer__side" data-transition="Star Catcher">Projet perso : Star Catcher <span>(créé avec Claude Code)</span>'),
+    ('alt="Headshot of Chem Hagui"', 'alt="Photo de Chem Hagui"'),
 ]
 
 # ---------------------------------------------------------------------------
@@ -45,9 +50,16 @@ COMMON = [
 # ---------------------------------------------------------------------------
 INDEX = [
     ('Chem Hagui | B2B Performance Marketing Specialist, Amsterdam', 'Chem Hagui | Spécialiste marketing de performance B2B'),
+    ('aria-label="Chem Hagui — home"', 'aria-label="Chem Hagui — accueil"'),
     ('content="B2B performance marketing specialist in Amsterdam. Lead generation, paid media and CRM across 10+ European markets. See the case studies."',
      'content="Spécialiste du marketing de performance B2B à Amsterdam. Génération de leads, médias payants et CRM sur plus de 10 marchés européens. Voir les études de cas."'),
+    ('<a class="nav__link" href="#about">About</a>', '<a class="nav__link" href="#about">À propos</a>'),
+    ('<a class="nav__link" href="#work">Work</a>', '<a class="nav__link" href="#work">Projets</a>'),
+    ('<a class="big" href="#about"><span>About</span></a>', '<a class="big" href="#about"><span>À propos</span></a>'),
+    ('<a class="big" href="#work"><span><em>Work</em></span></a>', '<a class="big" href="#work"><span><em>Projets</em></span></a>'),
     ('<section class="hero" aria-label="Introduction">', '<section class="hero" aria-label="Présentation">'),
+    ('<span class="status-dot"></span> Open to new opportunities · Amsterdam', '<span class="status-dot"></span> Ouverte à de nouvelles opportunités · Amsterdam'),
+    ('<h1 class="hero__title" data-split>Marketing that <em>moves <span class="hero__name">numbers.', '<h1 class="hero__title" data-split>Un marketing qui <em>fait bouger les <span class="hero__name">chiffres.'),
     ('<strong>B2B performance marketing specialist</strong><br />', '<strong>Spécialiste du marketing de performance B2B</strong><br />'),
     ('I build lead generation and paid media campaigns that turn budget into pipeline. 3+ years across B2B and B2C, 10+ European markets, tested and optimised until the numbers move.',
      "Je conçois des campagnes de génération de leads et de médias payants qui transforment le budget en pipeline. Plus de 3 ans en B2B et en B2C, sur plus de 10 marchés européens, à tester et optimiser jusqu'à ce que les chiffres bougent."),
@@ -58,6 +70,16 @@ INDEX = [
     ("Over 3 years, I've run campaigns across 10+ European markets: Europe-wide lead generation at IMI, the first paid media strategy at a B2B SaaS company, and product launches at Henkel. I own campaigns end to end, from strategy to reporting, and I'm looking for the next team where I can do the same.",
      "En 3 ans, j'ai mené des campagnes sur plus de 10 marchés européens : génération de leads à l'échelle européenne chez IMI, première stratégie de médias payants d'une entreprise SaaS B2B et lancements produits chez Henkel. Je pilote mes campagnes de bout en bout, de la stratégie au reporting, et je cherche la prochaine équipe avec qui faire de même."),
     ('>Read the full resume\n', '>Lire le CV complet\n'),
+    ('<h3 class="stat-card__title">Events &amp; Lead Generation</h3>', '<h3 class="stat-card__title">Événements &amp; génération de leads</h3>'),
+    ('<p class="stat-card__label">Qualified leads per event at IMI</p>',
+     '<p class="stat-card__label">Leads qualifiés par événement chez IMI</p>'),
+    ('<h3 class="stat-card__title">Paid &amp; Social Media</h3>', '<h3 class="stat-card__title">Médias payants &amp; réseaux sociaux</h3>'),
+    ('<p class="stat-card__label">Engagement growth across paid and social campaigns</p>',
+     '<p class="stat-card__label">Croissance de l\'engagement sur les campagnes payantes et sociales</p>'),
+    ('<h3 class="stat-card__title">CRM &amp; Marketing Automation</h3>', '<h3 class="stat-card__title">CRM &amp; marketing automation</h3>'),
+    ('<p class="stat-card__label">Brand CRMs managed</p>', '<p class="stat-card__label">CRM de marques gérés</p>'),
+    ('<h3 class="stat-card__title">Analytics &amp; Reporting</h3>', '<h3 class="stat-card__title">Analytics &amp; reporting</h3>'),
+    ('<p class="stat-card__label">Markets tracked &amp; reported</p>', '<p class="stat-card__label">Marchés suivis &amp; analysés</p>'),
     ('Case studies that <em class="accent">moved the numbers</em>', 'Des études de cas qui <em class="accent">ont fait bouger les chiffres</em>'),
     ('Three campaigns across industrial B2B, SaaS and FMCG. Each owned end to end, from strategy to reporting.',
      'Trois campagnes en B2B industriel, SaaS et grande consommation. Chacune pilotée de bout en bout, de la stratégie au reporting.'),
@@ -66,11 +88,6 @@ INDEX = [
     ('alt="IMI Food and Beverage landing page built from scratch"', 'alt="Landing page Food and Beverage d\'IMI créée de zéro"'),
     ('alt="Paid Ads Strategy framework: campaign elements, channel selection, frequency and scheduling, content revamping"', 'alt="Cadre de la stratégie publicitaire : éléments de campagne, choix des canaux, fréquence et calendrier, refonte des contenus"'),
     ('alt="Persil Deep Clean eCoupon visual: 2 euro discount, mother and child"', 'alt="Visuel e-coupon Persil Deep Clean : 2 euros de réduction, une mère et son enfant"'),
-    ('<h1 class="hero__title">Marketing that <em>moves numbers.</em>', '<h1 class="hero__title">Un marketing qui <em>fait bouger les chiffres.</em>'),
-    ('<span>Qualified leads per event at IMI</span>', '<span>Leads qualifiés par événement chez IMI</span>'),
-    ('<span>Engagement growth across paid and social campaigns</span>', "<span>Croissance de l'engagement sur les campagnes payantes et sociales</span>"),
-    ('<span>Brand CRMs managed</span>', '<span>CRM de marques gérés</span>'),
-    ('<span>Markets tracked &amp; reported</span>', '<span>Marchés suivis &amp; analysés</span>'),
 ]
 
 # Case-study titles: each appears on the homepage case cards, on its own page
@@ -103,26 +120,37 @@ GLANCE_HENKEL = [
 ]
 
 # ---------------------------------------------------------------------------
-# Contact section at the end of the homepage
+# Contact call-to-action and footer line shared by the homepage and case pages
 # ---------------------------------------------------------------------------
 CTA = [
+    ('Open to new <em>opportunities</em>', 'Ouverte à de nouvelles <em>opportunités</em>'),
     ("Need someone to own a campaign from brief to board-ready results? Let's talk.",
      "Besoin de quelqu'un pour porter une campagne du brief jusqu'aux résultats présentés en comité de direction ? Parlons-en."),
-    ("Let's work <em>together</em></h2>", 'Travaillons <em>ensemble</em></h2>'),
-    ('>Download CV ↓</a>', '>Télécharger le CV ↓</a>'),
+    ('>View my resume\n', '>Voir mon CV\n'),
+    ('>Get in touch\n', '>Me contacter\n'),
+    ('<div><small>Address</small><span>Amsterdam, the Netherlands</span></div>', '<div><small>Adresse</small><span>Amsterdam, Pays-Bas</span></div>'),
+    ('<small>Email</small>', '<small>E-mail</small>'),
+    ('Open to work • Marketing Specialist • ', 'Ouverte aux offres • Spécialiste Marketing • '),
+    ("data-transition=\"Contact\">Let's work <em>together</em>", 'data-transition="Contact">Travaillons <em>ensemble</em>'),
 ]
 
 # ---------------------------------------------------------------------------
 # Strings shared by every case-study page (work/*.html)
 # ---------------------------------------------------------------------------
 CASE = [
+    ('aria-label="Chem Hagui — home"', 'aria-label="Chem Hagui — accueil"'),
+    ('<a class="nav__link" href="../index.html#about">About</a>', '<a class="nav__link" href="../index.html#about">À propos</a>'),
+    ('<a class="nav__link is-active" href="../index.html#work" aria-current="true">Work</a>', '<a class="nav__link is-active" href="../index.html#work" aria-current="true">Projets</a>'),
+    ('<a class="big" href="../index.html#about"><span>About</span></a>', '<a class="big" href="../index.html#about"><span>À propos</span></a>'),
+    ('<a class="big" href="../index.html#work"><span><em>Work</em></span></a>', '<a class="big" href="../index.html#work"><span><em>Projets</em></span></a>'),
     ('</svg>Back to all work</a>', '</svg>Retour à tous les projets</a>'),
     ('aria-label="Next case study"', 'aria-label="Étude de cas suivante"'),
     ('<span class="eyebrow">Next case study</span>', '<span class="eyebrow">Étude de cas suivante</span>'),
     ('<dt>Client</dt>', '<dt>Client</dt>'),
+    ('<h3><span>?</span>The challenge</h3>', '<h3><span>?</span>Le défi</h3>'),
+    ('<h3><span>✓</span>What I did</h3>', '<h3><span>✓</span>Mon intervention</h3>'),
     ('<span class="tools__title">Tool stack</span>', '<span class="tools__title">Outils</span>'),
-    ('<h3>The challenge</h3>', '<h3>Le défi</h3>'),
-    ('<h3>What I did</h3>', '<h3>Mon intervention</h3>'),
+    ('<span>Results</span>', '<span>Résultats</span>'),
 ]
 
 # ---------------------------------------------------------------------------
@@ -160,8 +188,15 @@ WORK_IMI = [
     ('alt="Whitepaper download form: Revolutionise Beverage Dispense, overcome the limescale challenge"', 'alt="Formulaire de téléchargement du livre blanc : révolutionner la distribution de boissons face au calcaire"'),
     ("The landing page, designed from scratch, was the campaign's conversion hub: whitepaper download, product information and a second lead form for visitors arriving outside LinkedIn.",
      'Conçue de zéro, la landing page était le hub de conversion de la campagne : téléchargement du livre blanc, informations produit et second formulaire pour les visiteurs arrivant hors de LinkedIn.'),
-    ('<b>0.5%</b><span>Average CTR</span>', '<b>0,5 %</b><span>CTR moyen</span>'),
-    ('<b>€20k</b><span>Budget managed</span>', '<b>20 k€</b><span>Budget géré</span>'),
+    ('<p class="result__label">Qualified leads generated</p>', '<p class="result__label">Leads qualifiés générés</p>'),
+    ('<p class="result__label">Landing page conversion rate</p>', '<p class="result__label">Taux de conversion de la landing page</p>'),
+    ('<p class="result__label">Average CTR</p>', '<p class="result__label">CTR moyen</p>'),
+    ('<p class="result__label">Campaign impressions</p>', '<p class="result__label">Impressions de campagne</p>'),
+    ('<p class="result__label">Budget managed</p>', '<p class="result__label">Budget géré</p>'),
+    ('data-count="4.2" data-decimals="1" data-suffix="%">4.2%', 'data-count="4.2" data-decimals="1" data-suffix=" %">4,2 %'),
+    ('data-count="0.5" data-decimals="1" data-suffix="%">0.5%', 'data-count="0.5" data-decimals="1" data-suffix=" %">0,5 %'),
+    ('data-count="85" data-suffix="k+">85k+', 'data-count="85" data-suffix="k+">85k+'),
+    ('data-count="20" data-prefix="€" data-suffix="k">€20k', 'data-count="20" data-suffix=" k€">20 k€'),
 ]
 
 # ---------------------------------------------------------------------------
@@ -197,7 +232,14 @@ WORK_MASS = [
     ('alt="Website traffic over time annotated with each marketing activity: LinkedIn ads, webinars, YouTube publications, Google Ads"', 'alt="Trafic du site dans le temps, annoté avec chaque action marketing : publicités LinkedIn, webinaires, vidéos YouTube, Google Ads"'),
     ('Each marketing activity mapped against website traffic over time, showing what paid campaigns added on top of the organic baseline.',
      'Chaque action marketing mise en regard du trafic du site dans le temps, pour montrer ce que les campagnes payantes ont apporté au-delà de la base organique.'),
-    ('<b>22%</b><span>Demo requests from LinkedIn Ads</span>', '<b>22 %</b><span>Demandes de démo issues de LinkedIn Ads</span>'),
+    ('<p class="result__label">Demo requests</p>', '<p class="result__label">Demandes de démo</p>'),
+    ('<p class="result__label">Website users</p>', '<p class="result__label">Utilisateurs du site</p>'),
+    ('<p class="result__label">Demo requests from Paid Search</p>', '<p class="result__label">Demandes de démo issues du Search payant</p>'),
+    ('<p class="result__label">Demo requests from LinkedIn Ads</p>', '<p class="result__label">Demandes de démo issues de LinkedIn Ads</p>'),
+    ('data-prefix="+" data-suffix="%">+84%', 'data-prefix="+" data-suffix=" %">+84 %'),
+    ('data-prefix="+" data-suffix="%">+164%', 'data-prefix="+" data-suffix=" %">+164 %'),
+    ('data-count="31" data-suffix="%">31%', 'data-count="31" data-suffix=" %">31 %'),
+    ('data-count="22" data-suffix="%">22%', 'data-count="22" data-suffix=" %">22 %'),
 ]
 
 # ---------------------------------------------------------------------------
@@ -207,6 +249,7 @@ WORK_HENKEL = [
     ('Persil Social &amp; Search Campaigns Case Study: Henkel', 'Campagnes social &amp; search Persil : cas Henkel'),
     ('content="Persil (Henkel) online campaigns across social, search, eCoupons and influencers in Benelux: 40% VTR on Pinterest, in Dutch and French."',
      'content="Campagnes en ligne Persil (Henkel) au Benelux : social, search, e-coupons et influence. 40 % de VTR sur Pinterest, en néerlandais et en français."'),
+    ('data-count="31" data-suffix="%">31%', 'data-count="31" data-suffix=" %">31 %'),
     ('<div><dt>Brand</dt><dd>Persil · FMCG · Benelux</dd></div>', '<div><dt>Marque</dt><dd>Persil · Grande consommation · Benelux</dd></div>'),
     ('<div><dt>Channels</dt><dd>Social · Search · eCoupons · Influencers</dd></div>', '<div><dt>Canaux</dt><dd>Social · Search · e-coupons · Influence</dd></div>'),
     ('<div><dt>Audiences</dt><dd>Dutch &amp; French-speaking</dd></div>', '<div><dt>Audiences</dt><dd>Néerlandophones &amp; francophones</dd></div>'),
@@ -231,8 +274,17 @@ WORK_HENKEL = [
     ('alt="Persil Deep Clean banner: 92% biological ingredients, easy to use, water soluble at 20°"', 'alt="Bannière Persil Deep Clean : 92 % d\'ingrédients biologiques, facile à utiliser, hydrosoluble à 20°"'),
     ('Assets designed in Adobe Illustrator, adapting brand guidelines across formats, platforms and the Dutch- and French-speaking markets.',
      'Visuels conçus dans Adobe Illustrator, en déclinant la charte de marque selon les formats, les plateformes et les marchés néerlandophone et francophone.'),
-    ('<b>39%</b><span>of FR target audience reached</span>', "<b>39 %</b><span>de l'audience cible FR atteinte</span>"),
-    ('<b>€1.47</b><span>CPM</span>', '<b>1,47 €</b><span>CPM</span>'),
+    ('<p class="result__label">Video view rate (VTR)</p>', '<p class="result__label">Taux de visionnage vidéo (VTR)</p>'),
+    ('<p class="result__label">of NL target audience reached</p>', '<p class="result__label">de l\'audience cible NL atteinte</p>'),
+    ('<p class="result__label">of FR target audience reached</p>', '<p class="result__label">de l\'audience cible FR atteinte</p>'),
+    ('<p class="result__label">Estimated ad recall lift</p>', '<p class="result__label">Hausse estimée de la mémorisation publicitaire</p>'),
+    ('data-count="1.47" data-decimals="2" data-prefix="€">€1.47', 'data-count="1.47" data-decimals="2" data-suffix=" €">1,47 €'),
+    ('data-count="1.75" data-decimals="2" data-prefix="€">€1.75', 'data-count="1.75" data-decimals="2" data-suffix=" €">1,75 €'),
+    ('data-count="40.35" data-decimals="2" data-suffix="%">40.35%', 'data-count="40.35" data-decimals="2" data-suffix=" %">40,35 %'),
+    ('data-count="40.7" data-decimals="1" data-suffix="%">40.7%', 'data-count="40.7" data-decimals="1" data-suffix=" %">40,7 %'),
+    ('data-count="39" data-suffix="%">39%', 'data-count="39" data-suffix=" %">39 %'),
+    ('data-count="6.99" data-decimals="2" data-suffix="%">6.99%', 'data-count="6.99" data-decimals="2" data-suffix=" %">6,99 %'),
+    ('data-count="26" data-suffix="%">26%', 'data-count="26" data-suffix=" %">26 %'),
 ]
 
 
@@ -244,10 +296,22 @@ RESUME = [
     ('content="Resume of Chem Hagui, B2B performance marketing specialist in Amsterdam: IMI, Henkel, MASS Analytics, MSc Digital Marketing, skills and contact."',
      'content="CV de Chem Hagui, spécialiste du marketing de performance B2B à Amsterdam : IMI, Henkel, MASS Analytics, MSc Marketing Digital, compétences et contact."'),
     ('"jobTitle": "Marketing Specialist"', '"jobTitle": "Spécialiste Marketing"'),
+    ('aria-label="Chem Hagui — portfolio"', 'aria-label="Chem Hagui — portfolio"'),
+    ('<a class="nav__link" href="#experience">Experience</a>', '<a class="nav__link" href="#experience">Expérience</a>'),
+    ('<a class="nav__link" href="#skills">Skills</a>', '<a class="nav__link" href="#skills">Compétences</a>'),
+    ('<a class="big" href="#experience"><span><em>Experience</em></span></a>', '<a class="big" href="#experience"><span><em>Expérience</em></span></a>'),
+    ('<a class="big" href="#skills"><span>Skills</span></a>', '<a class="big" href="#skills"><span>Compétences</span></a>'),
     ('aria-label="Resume introduction"', 'aria-label="Présentation du CV"'),
+    ('Marketing that <em>moves numbers.</em>', 'Un marketing qui <em>fait bouger les chiffres.</em>'),
     ('Marketing specialist with 3+ years in performance marketing, lead generation and paid media across 10+ European markets, in B2B and B2C.',
      "Spécialiste marketing avec plus de 3 ans d'expérience en marketing de performance, génération de leads et médias payants sur plus de 10 marchés européens, en B2B et en B2C."),
     ('class="btn btn--wine" download>Download CV\n', 'class="btn btn--wine" download>Télécharger le CV\n'),
+    ('>Contact me\n', '>Me contacter\n'),
+    ('Open to work • Based in Amsterdam • ', 'Ouverte aux offres • Basée à Amsterdam • '),
+    ('<span>Years of experience</span>', "<span>Années d'expérience</span>"),
+    ('<span>European markets</span>', '<span>Marchés européens</span>'),
+    ('<span>Countries worked in</span>', '<span>Pays d\'exercice</span>'),
+    ('<span>Languages spoken</span>', '<span>Langues parlées</span>'),
     ('aria-label="Summary"', 'aria-label="Profil"'),
     ('I build campaigns from scratch and scale them across markets. I manage multi-market budgets, own execution end to end and work with sales, product and agencies in fast-paced international teams.',
      "Je crée des campagnes de zéro et je les déploie sur plusieurs marchés. Je gère des budgets multi-marchés, pilote l'exécution de bout en bout et travaille avec les équipes ventes et produit comme avec les agences, au sein d'équipes internationales au rythme soutenu."),
@@ -291,6 +355,7 @@ RESUME = [
      "<li>Application du <strong>Marketing Mix Modelling en Python</strong> pour optimiser l'allocation budgétaire, réduire les coûts d'acquisition et améliorer l'efficacité des médias payants.</li>"),
     ('<li>Directed social and content strategy (blogs, webinars, newsletters): <strong>+30% followers</strong>, <strong>+7% engagement</strong>. Led customer events end to end, from activation to post-event reporting.</li>',
      "<li>Pilotage de la stratégie social media et de contenu (blogs, webinaires, newsletters) : <strong>+30 % d'abonnés</strong>, <strong>+7 % d'engagement</strong>. Organisation complète d'événements clients, de l'activation au bilan post-événement.</li>"),
+    ('<span class="kpi"><b>+84%</b> demo requests</span>', '<span class="kpi"><b>+84 %</b> demandes de démo</span>'),
     ('Grounded in <em class="accent">business &amp; data</em>', 'Ancrée dans <em class="accent">le business &amp; la data</em>'),
     ('</svg>Valedictorian</span>', '</svg>Major de promotion</span>'),
     ('<h3 class="edu-card__deg">MSc. Digital Marketing &amp; International Commerce</h3>', '<h3 class="edu-card__deg">MSc Marketing Digital &amp; Commerce International</h3>'),
@@ -298,12 +363,12 @@ RESUME = [
     ('<h3 class="edu-card__deg">BBA Marketing &amp; Business Analytics</h3>', '<h3 class="edu-card__deg">BBA Marketing &amp; Business Analytics</h3>'),
     ('<p class="edu-card__place">Tunis, Tunisia</p>', '<p class="edu-card__place">Tunis, Tunisie</p>'),
     ('Marketing, analytics <em class="accent">and CRM</em>', 'Marketing, analytics <em class="accent">et CRM</em>'),
-    ('<li>Lead &amp; Demand Generation <span>01</span></li>', '<li>Génération de leads &amp; de demande <span>01</span></li>'),
-    ('<li>CRM Management <span>02</span></li>', '<li>Gestion du CRM <span>02</span></li>'),
-    ('<li>Paid Advertising <span>03</span></li>', '<li>Publicité payante <span>03</span></li>'),
-    ('<li>Web &amp; Social Analytics <span>04</span></li>', '<li>Analytics web &amp; social <span>04</span></li>'),
-    ('<li>Data Management &amp; Analytics <span>05</span></li>', '<li>Gestion &amp; analyse de données <span>05</span></li>'),
-    ('<li>Brand &amp; Content Strategy <span>06</span></li>', '<li>Stratégie de marque &amp; de contenu <span>06</span></li>'),
+    ('<li data-reveal>Lead &amp; Demand Generation <span>01</span></li>', '<li data-reveal>Génération de leads &amp; de demande <span>01</span></li>'),
+    ('<li data-reveal>CRM Management <span>02</span></li>', '<li data-reveal>Gestion du CRM <span>02</span></li>'),
+    ('<li data-reveal>Paid Advertising <span>03</span></li>', '<li data-reveal>Publicité payante <span>03</span></li>'),
+    ('<li data-reveal>Web &amp; Social Analytics <span>04</span></li>', '<li data-reveal>Analytics web &amp; social <span>04</span></li>'),
+    ('<li data-reveal>Data Management &amp; Analytics <span>05</span></li>', '<li data-reveal>Gestion &amp; analyse de données <span>05</span></li>'),
+    ('<li data-reveal>Brand &amp; Content Strategy <span>06</span></li>', '<li data-reveal>Stratégie de marque &amp; de contenu <span>06</span></li>'),
     ('</svg>Paid media</h4>', '</svg>Médias payants</h4>'),
     ('</svg>CRM &amp; automation</h4>', '</svg>CRM &amp; automatisation</h4>'),
     ('</svg>Data &amp; code</h4>', '</svg>Data &amp; code</h4>'),
@@ -313,22 +378,29 @@ RESUME = [
     ("Let's build something <em>that performs.</em>", 'Construisons quelque chose <em>qui performe.</em>'),
     ("Hiring, a project, or just a marketing chat — drop me a message and I'll get back to you.",
      'Un recrutement, un projet ou simplement une discussion marketing — écrivez-moi et je vous répondrai.'),
+    ('aria-label="Copy email address"', 'aria-label="Copier l\'adresse e-mail"'),
+    ('data-tip="Copied!"', 'data-tip="Copié !"'),
+    ('<small>Email</small>', '<small>E-mail</small>'),
+    ('<small>Based in</small><span>Amsterdam, the Netherlands</span>', '<small>Basée à</small><span>Amsterdam, Pays-Bas</span>'),
+    ('<span class="status-dot"></span> Currently open to new opportunities', '<span class="status-dot"></span> Actuellement ouverte à de nouvelles opportunités'),
+    ('<h3 class="form__title">Send a message</h3>', '<h3 class="form__title">Envoyer un message</h3>'),
     ('All fields marked with * are required.', 'Les champs marqués d\'un * sont obligatoires.'),
+    ("<legend>What's this about?</legend>", '<legend>Quel est l\'objet de votre message ?</legend>'),
+    ('value="Job opportunity" checked /><span>Job opportunity</span>', 'value="Offre d\'emploi" checked /><span>Offre d\'emploi</span>'),
+    ('value="Freelance project" /><span>Freelance project</span>', 'value="Mission freelance" /><span>Mission freelance</span>'),
+    ('value="Collaboration" /><span>Collaboration</span>', 'value="Collaboration" /><span>Collaboration</span>'),
+    ('value="Just saying hi" /><span>Just saying hi</span>', 'value="Simple bonjour" /><span>Simple bonjour</span>'),
     ('<label for="f-name">Your name *</label>', '<label for="f-name">Votre nom *</label>'),
     ('<label for="f-email">Email address *</label>', '<label for="f-email">Adresse e-mail *</label>'),
     ('<label for="f-company">Company (optional)</label>', '<label for="f-company">Entreprise (facultatif)</label>'),
     ('<label for="f-message">Your message *</label>', '<label for="f-message">Votre message *</label>'),
     ('<label for="f-honey">Leave this field empty</label>', '<label for="f-honey">Laissez ce champ vide</label>'),
     ('Your details are only used to reply to your message.', 'Vos informations servent uniquement à vous répondre.'),
-    ('                Send message\n', '                Envoyer le message\n'),
+    ('                  Send message\n', '                  Envoyer le message\n'),
     ('<h3>Thank you!</h3>', '<h3>Merci !</h3>'),
     ("Your message is on its way. I'll get back to you as soon as I can.", 'Votre message est bien parti. Je vous réponds dès que possible.'),
     ('data-form-again>Send another message</button>', 'data-form-again>Envoyer un autre message</button>'),
-    ('<p class="r-hero__role">B2B performance marketing specialist</p>', '<p class="r-hero__role">Spécialiste du marketing de performance B2B</p>'),
-    ("<label for=\"f-reason\">What's this about?</label>", '<label for="f-reason">Quel est l\'objet de votre message ?</label>'),
-    ('<option value="Job opportunity">Job opportunity</option>', '<option value="Offre d\'emploi">Offre d\'emploi</option>'),
-    ('<option value="Freelance project">Freelance project</option>', '<option value="Mission freelance">Mission freelance</option>'),
-    ('<option value="Just saying hi">Just saying hi</option>', '<option value="Simple bonjour">Simple bonjour</option>'),
+    ('data-transition="Portfolio">See my <em>work</em>', 'data-transition="Portfolio">Voir mes <em>projets</em>'),
 ]
 
 
@@ -359,8 +431,8 @@ def localise_paths(html, page):
     up = "../" * page.count("/")            # "" for root pages, "../" for work/
     # language switch: EN -> the English page, FR is the current page
     html = html.replace(f'<a href="{name}" lang="en" aria-current="true">EN</a>',
-                        f'<a href="../{up}{page}" lang="en" hreflang="en">EN</a>')
-    html = html.replace(f'<a href="{up}fr/{page}" lang="fr" hreflang="fr">FR</a>',
+                        f'<a href="../{up}{page}" lang="en" hreflang="en" data-transition="English">EN</a>')
+    html = html.replace(f'<a href="{up}fr/{page}" lang="fr" hreflang="fr" data-transition="Français">FR</a>',
                         f'<a href="{name}" lang="fr" aria-current="true">FR</a>')
     html = re.sub(r'(href|src|data-preview|data-full)="' + re.escape(up) + r'(assets/|star-catcher/)',
                   lambda m: f'{m.group(1)}="../{up}{m.group(2)}', html)
@@ -375,9 +447,9 @@ def localise_paths(html, page):
 PAGES = [
     ("index.html", [INDEX, [TITLE_IMI, TITLE_MASS, TITLE_HENKEL], GLANCE_IMI, GLANCE_MASS, GLANCE_HENKEL, CTA]),
     ("resume.html", [RESUME]),
-    ("work/imi-lead-generation.html", [WORK_IMI, GLANCE, GLANCE_IMI, [TITLE_IMI, TITLE_MASS], CASE]),
-    ("work/mass-analytics-paid-media.html", [WORK_MASS, GLANCE, GLANCE_MASS, [TITLE_MASS, TITLE_HENKEL], CASE]),
-    ("work/henkel-persil-brand-activation.html", [WORK_HENKEL, GLANCE, GLANCE_HENKEL, [TITLE_HENKEL, TITLE_IMI], CASE]),
+    ("work/imi-lead-generation.html", [WORK_IMI, GLANCE, GLANCE_IMI, [TITLE_IMI, TITLE_MASS], CASE, CTA]),
+    ("work/mass-analytics-paid-media.html", [WORK_MASS, GLANCE, GLANCE_MASS, [TITLE_MASS, TITLE_HENKEL], CASE, CTA]),
+    ("work/henkel-persil-brand-activation.html", [WORK_HENKEL, GLANCE, GLANCE_HENKEL, [TITLE_HENKEL, TITLE_IMI], CASE, CTA]),
 ]
 
 

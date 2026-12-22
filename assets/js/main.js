@@ -21,6 +21,7 @@
   const FR = (html.lang || "en").toLowerCase().startsWith("fr");
   const T = FR
     ? {
+        copied: "Copié dans le presse-papiers ✓",
         name: "Merci d'indiquer votre nom.",
         email: "Merci d'indiquer une adresse e-mail valide.",
         message: "Encore quelques mots, s'il vous plaît (10 caractères minimum).",
@@ -33,8 +34,10 @@
         enlarge: "Cliquer pour agrandir",
         preview: "Aperçu de l'image",
         closePreview: "Fermer l'aperçu",
+        locale: "fr-FR",
       }
     : {
+        copied: "Copied to clipboard ✓",
         name: "Please tell me your name.",
         email: "Please enter a valid email address.",
         message: "A few more words, please (at least 10 characters).",
@@ -47,6 +50,7 @@
         enlarge: "Click to enlarge",
         preview: "Image preview",
         closePreview: "Close preview",
+        locale: "en-GB",
       };
 
   /* The Star Catcher game used to be served from the site root with a
@@ -66,72 +70,199 @@
   /* ---------------------------------------------------------------------
      Theme (light / dark) — initial value is set inline in <head>
      --------------------------------------------------------------------- */
-  // The saved choice lives in localStorage and, as a fallback for browsers or
-  // embeds that block storage, in window.name (kept across same-tab page loads).
-  const savedTheme = () => {
-    let t = null;
-    try { t = localStorage.getItem("theme"); } catch (e) {}
-    if (t !== "dark" && t !== "light") {
-      const m = /(?:^|;)theme=(dark|light)/.exec(window.name || "");
-      t = m && m[1];
-    }
-    return t;
-  };
-  const systemTheme = () =>
-    window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  const applyTheme = (t) => {
-    html.dataset.theme = t;
-    const meta = $('meta[name="theme-color"]');
-    if (meta) meta.content = t === "dark" ? "#11151b" : "#f6f4ef";
-    $$("[data-theme-toggle]").forEach((b) => b.setAttribute("aria-pressed", t === "dark" ? "true" : "false"));
-  };
-  const saveTheme = (t) => {
-    try { localStorage.setItem("theme", t); } catch (e) {}
-    try { window.name = (window.name || "").replace(/(?:^|;)theme=(dark|light)/, "") + ";theme=" + t; } catch (e) {}
-  };
-  applyTheme(savedTheme() || systemTheme());
   $$("[data-theme-toggle]").forEach((btn) =>
     btn.addEventListener("click", () => {
       const next = html.dataset.theme === "dark" ? "light" : "dark";
-      applyTheme(next);
-      saveTheme(next);
+      html.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {}
+      const meta = $('meta[name="theme-color"]');
+      if (meta) meta.content = next === "dark" ? "#11151b" : "#f6f4ef";
     })
   );
-  // Back/forward cache restores the page as it was: re-read the saved choice.
-  window.addEventListener("pageshow", () => applyTheme(savedTheme() || systemTheme()));
-  // Another tab changed the theme.
-  window.addEventListener("storage", (e) => {
-    if (e.key === "theme" && (e.newValue === "dark" || e.newValue === "light")) applyTheme(e.newValue);
-  });
-  // Follow the system setting while the visitor has not chosen.
-  if (window.matchMedia) {
-    const mq = matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => { if (!savedTheme()) applyTheme(systemTheme()); };
-    if (mq.addEventListener) mq.addEventListener("change", onChange);
-  }
 
   /* ---------------------------------------------------------------------
-     One short fade-in on sections as they come into view (none with
-     reduced motion or without IntersectionObserver)
+     Split text into words for staggered reveals
      --------------------------------------------------------------------- */
-  if (!reduceMotion && "IntersectionObserver" in window) {
+  function splitWords(el) {
+    let i = 0;
+    const walk = (node) => {
+      Array.from(node.childNodes).forEach((child) => {
+        if (child.nodeType === 3) {
+          const parts = child.textContent.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          parts.forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(" "));
+              return;
+            }
+            const w = document.createElement("span");
+            w.className = "w";
+            const inner = document.createElement("span");
+            inner.textContent = part;
+            inner.style.setProperty("--i", i++);
+            w.appendChild(inner);
+            frag.appendChild(w);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === 1 && child.tagName !== "svg" && child.tagName !== "BR") {
+          walk(child);
+        }
+      });
+    };
+    walk(el);
+    el.classList.add("split");
+  }
+  $$("[data-split]").forEach(splitWords);
+
+  /* Highlight-on-scroll paragraphs */
+  const highlightEls = $$("[data-highlight]");
+  highlightEls.forEach((el) => {
+    const walk = (node) => {
+      Array.from(node.childNodes).forEach((child) => {
+        if (child.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(" "));
+            const s = document.createElement("span");
+            s.className = "hw";
+            s.textContent = part;
+            frag.appendChild(s);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === 1) walk(child);
+      });
+    };
+    walk(el);
+    el.classList.add("highlight");
+    el._words = $$(".hw", el);
+  });
+
+  /* ---------------------------------------------------------------------
+     Page transitions (curtain)
+     --------------------------------------------------------------------- */
+  const curtain = $(".curtain");
+  const curtainLabel = curtain && $(".curtain__label span", curtain);
+
+  function reveal() {
+    html.classList.add("is-loaded");
+    html.classList.remove("is-leaving");
+    // Start the reveals on the next frame, while the curtain lifts away.
+    requestAnimationFrame(() => {
+      html.classList.add("is-ready");
+      startObservers();
+    });
+  }
+
+  let started = false;
+  function boot() {
+    if (started) return;
+    started = true;
+    const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    // Show the page as soon as the fonts are in (or after 800 ms at most).
+    Promise.race([fontsReady, new Promise((r) => setTimeout(r, 800))]).then(reveal);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  // Returning with the back button (bfcache) — make sure the page is visible
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) {
+      curtain && curtain.classList.remove("curtain--prep");
+      reveal();
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (!a || !curtain) return;
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target === "_blank" || a.hasAttribute("download")) return;
+    const href = a.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin) return;
+    // same page + hash → let the browser scroll
+    if (url.pathname === location.pathname && url.hash) return;
+    e.preventDefault();
+    closeMenu();
+    if (curtainLabel) curtainLabel.textContent = a.dataset.transition || "Chem Hagui";
+    if (reduceMotion) {
+      location.href = url.href;
+      return;
+    }
+    curtain.classList.add("curtain--prep");
+    html.classList.remove("is-loaded");
+    void curtain.offsetWidth; // reflow
+    html.classList.add("is-leaving");
+    curtain.classList.remove("curtain--prep");
+    setTimeout(() => (location.href = url.href), 300);
+  });
+
+  /* ---------------------------------------------------------------------
+     Reveal on scroll + counters
+     --------------------------------------------------------------------- */
+  function animateCount(el) {
+    const target = parseFloat(el.dataset.count);
+    const decimals = parseInt(el.dataset.decimals || "0", 10);
+    const prefix = el.dataset.prefix || "";
+    const suffix = el.dataset.suffix || "";
+    const fmt = (v) => prefix + v.toFixed(decimals) + suffix;
+    if (reduceMotion) {
+      el.textContent = fmt(target);
+      return;
+    }
+    const dur = 1900;
+    const t0 = performance.now();
+    const tick = (now) => {
+      const p = clamp((now - t0) / dur, 0, 1);
+      const eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+      el.textContent = fmt(target * eased);
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  // counters start from zero and count up when they scroll into view
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    $$("[data-count]").forEach((el) => {
+      const d = parseInt(el.dataset.decimals || "0", 10);
+      el.textContent = (el.dataset.prefix || "") + (0).toFixed(d) + (el.dataset.suffix || "");
+    });
+  }
+
+  function startObservers() {
+    if (!("IntersectionObserver" in window)) {
+      $$("[data-reveal], [data-split], .job").forEach((el) => el.classList.add("is-in"));
+      $$("[data-count]").forEach(animateCount);
+      return;
+    }
     const io = new IntersectionObserver(
-      (entries) =>
+      (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-in");
-          io.unobserve(entry.target);
-        }),
-      { threshold: 0.05 }
+          const el = entry.target;
+          el.classList.add("is-in");
+          if (el.dataset.count) animateCount(el);
+          io.unobserve(el);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
     );
-    $$("main > section, main > article, main > nav").forEach((el) => {
-      el.classList.add("fade");
-      io.observe(el);
+    $$("[data-reveal], [data-split], [data-count], .job").forEach((el) => io.observe(el));
+
+    // auto-stagger children of [data-stagger]
+    $$("[data-stagger]").forEach((group) => {
+      const step = parseFloat(group.dataset.stagger) || 0.08;
+      $$(":scope > [data-reveal]", group).forEach((child, i) => child.style.setProperty("--d", `${i * step}s`));
     });
   }
 
   /* ---------------------------------------------------------------------
-     Scrolling: smooth scroll, back to top, nav hides while reading
+     Scroll-linked effects (one rAF loop)
      --------------------------------------------------------------------- */
   /* Smooth, inertial scrolling (Lenis, self-hosted in assets/js/vendor) */
   let lenis = null;
@@ -148,7 +279,7 @@
         const a = e.target.closest('a[href*="#"]');
         if (!a || e.defaultPrevented) return;
         const url = new URL(a.href, location.href);
-        if (url.pathname.replace(/index\.html$/, "") !== location.pathname.replace(/index\.html$/, "") || !url.hash) return;
+        if (url.pathname !== location.pathname || !url.hash) return;
         const target = url.hash === "#main" ? 0 : document.getElementById(decodeURIComponent(url.hash.slice(1)));
         if (target === null) return;
         e.preventDefault();
@@ -165,22 +296,6 @@
       lenis = null;
     }
   }
-  if (!lenis) {
-    // "index.html#work" clicked on the homepage served as "/": scroll, don't reload
-    document.addEventListener("click", (e) => {
-      const a = e.target.closest('a[href*="#"]');
-      if (!a || e.defaultPrevented) return;
-      const url = new URL(a.href, location.href);
-      if (!url.hash || url.pathname === location.pathname) return;
-      if (url.pathname.replace(/index\.html$/, "") !== location.pathname.replace(/index\.html$/, "")) return;
-      const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
-      if (!target) return;
-      e.preventDefault();
-      html.classList.remove("menu-open");
-      target.scrollIntoView();
-      history.replaceState(null, "", url.hash);
-    });
-  }
 
   // Back-to-top button: use Lenis when it runs, so the two never fight
   const toTop = $("[data-back-to-top]");
@@ -191,18 +306,53 @@
     });
   }
 
+  const rings = $$(".oval__ring");
+  const progress = $(".progress");
   const nav = $(".nav");
+  const parallaxEls = $$("[data-parallax]");
+  const timeline = $(".timeline");
   var lastY = window.scrollY;
   var ticking = false;
 
   function onScroll() {
     const y = window.scrollY;
+    const vh = window.innerHeight;
+    const max = document.documentElement.scrollHeight - vh;
+
+    if (progress) progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+
     if (nav && !html.classList.contains("menu-open")) {
       if (y > 220 && y > lastY + 4) nav.classList.add("is-hidden");
       else if (y < lastY - 4 || y < 220) nav.classList.remove("is-hidden");
     }
     lastY = y;
 
+    if (!reduceMotion) {
+      parallaxEls.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const speed = parseFloat(el.dataset.parallax) || 0.1;
+        const center = r.top + r.height / 2 - vh / 2;
+        el.style.transform = `translate3d(0, ${(-center * speed).toFixed(1)}px, 0)`;
+      });
+    }
+
+    highlightEls.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.25), 0, 1);
+      const n = Math.round(p * el._words.length);
+      el._words.forEach((w, i) => w.classList.toggle("on", i < n));
+    });
+
+    rings.forEach((r) => r.style.setProperty("--rot", `${(y * 0.12) % 360}deg`));
+
+    if (timeline) {
+      const r = timeline.getBoundingClientRect();
+      const p = clamp((vh * 0.6 - r.top) / r.height, 0, 1);
+      timeline.style.setProperty("--p", p.toFixed(3));
+      const line = $(".timeline__line i", timeline);
+      if (line) line.style.transform = `scaleY(${p})`;
+    }
     ticking = false;
   }
   window.addEventListener(
@@ -236,21 +386,8 @@
       pill.style.transition = "";
     }
   }
-  // The nav is the same on every page, so the page's own link is found here:
-  // "Resume" on the resume, "Work" on a case study.
-  const pagePath = (p) => p.replace(/index\.html$/, "");
-  const samePage = (url) => url.origin === location.origin && pagePath(url.pathname) === pagePath(location.pathname);
-  const navLinks = $$(".nav__link");
-  const pageLink = navLinks.find((l) => {
-    const u = new URL(l.href, location.href);
-    if (!u.hash && samePage(u)) return true;
-    return u.hash === "#work" && /\/work\/[^/]+$/.test(location.pathname);
-  });
-  if (pageLink) {
-    pageLink.classList.add("is-active");
-    pageLink.setAttribute("aria-current", "page");
-  }
   if (links && pill) {
+    // A link marked active in the markup (e.g. "Work" on a case page) starts highlighted.
     const preset = $(".nav__link.is-active", links);
     if (preset) {
       const place = () => movePill(preset);
@@ -261,12 +398,9 @@
   // Highlight the link of the section under a line 40% down the screen, and
   // nothing when no linked section is there (e.g. the hero at the top).
   // Pages without in-page links (case studies) keep the link marked in the markup.
-  const sectionLinks = navLinks.filter((l) => {
-    const u = new URL(l.href, location.href);
-    return u.hash && samePage(u);
-  });
+  const sectionLinks = $$('.nav__link[href^="#"]');
   const linked = sectionLinks
-    .map((l) => [document.getElementById(decodeURIComponent(new URL(l.href).hash.slice(1))), l])
+    .map((l) => [document.getElementById(decodeURIComponent(l.getAttribute("href").slice(1))), l])
     .filter(([sec]) => sec);
   if (linked.length) {
     let current = null;
@@ -422,9 +556,51 @@
   }
 
   /* ---------------------------------------------------------------------
-     Small utilities: year
+     Small utilities: clock, year, copy, toast
      --------------------------------------------------------------------- */
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+  const clocks = $$("[data-clock]");
+  if (clocks.length) {
+    const fmt = new Intl.DateTimeFormat(T.locale, { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit" });
+    const tick = () => clocks.forEach((c) => (c.textContent = fmt.format(new Date())));
+    tick();
+    setInterval(tick, 15000);
+  }
+
+  let toastEl;
+  function toast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "toast";
+      toastEl.setAttribute("role", "status");
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-on");
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(() => toastEl.classList.remove("is-on"), 2200);
+  }
+
+  $$("[data-copy]").forEach((btn) =>
+    btn.addEventListener("click", async (e) => {
+      e.preventDefault();
+      const text = btn.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      btn.classList.add("is-copied");
+      toast(T.copied);
+      setTimeout(() => btn.classList.remove("is-copied"), 1800);
+    })
+  );
 
   /* ---------------------------------------------------------------------
      Contact form
@@ -493,7 +669,7 @@
         name: form.elements.name.value.trim(),
         email: form.elements.email.value.trim(),
         company: form.elements.company.value.trim(),
-        reason: form.elements.reason.value || T.general,
+        reason: (form.querySelector('input[name="reason"]:checked') || {}).value || T.general,
         message: form.elements.message.value.trim(),
       };
 

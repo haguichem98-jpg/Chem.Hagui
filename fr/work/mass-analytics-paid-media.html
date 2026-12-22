@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" class="no-js">
+<html lang="fr" class="no-js" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -20,47 +20,53 @@
   <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
   <link rel="preload" href="../../assets/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../../assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../assets/css/style.css" />
   <script>
-    /* Theme before first paint: saved choice (localStorage, or window.name where
-       storage is blocked), else the system setting. main.js keeps it in sync. */
     (function () {
-      var t = null;
-      try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (t !== "dark" && t !== "light") { var m = /(?:^|;)theme=(dark|light)/.exec(window.name || ""); t = m && m[1]; }
-      if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.dataset.theme = t;
-      var c = document.querySelector('meta[name="theme-color"]');
-      if (c) c.content = t === "dark" ? "#11151b" : "#f6f4ef";
+      try {
+        var t = localStorage.getItem("theme");
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="../../assets/css/style.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Aller au contenu</a>
 
+  <!-- Page transition curtain -->
+  <div class="curtain" aria-hidden="true">
+    <div class="curtain__panel curtain__panel--2"></div>
+    <div class="curtain__panel curtain__panel--1"></div>
+    <div class="curtain__label"><span>MASS Analytics</span></div>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+
   <!-- Navigation -->
   <header class="nav">
     <div class="nav__inner">
-      <a href="../index.html" class="brand" aria-label="Chem Hagui — accueil">
+      <a href="../index.html" class="brand" data-transition="Portfolio" aria-label="Chem Hagui — accueil">
         <span class="brand__mark">c</span>
         <span>Chem Hagui</span>
       </a>
       <nav class="nav__links" aria-label="Navigation principale">
         <span class="nav__pill" aria-hidden="true"></span>
-        <a class="nav__link" href="../index.html#work">Projets</a>
         <a class="nav__link" href="../index.html#about">À propos</a>
-        <a class="nav__link" href="../resume.html">CV</a>
-        <a class="nav__link" href="../index.html#contact">Contact</a>
+        <a class="nav__link is-active" href="../index.html#work" aria-current="true">Projets</a>
+        <a class="nav__link" href="../resume.html" data-transition="CV">CV</a>
+        <a class="nav__link" href="../resume.html#contact" data-transition="Contact">Contact</a>
       </nav>
       <div class="nav__actions">
         <div class="lang" role="group" aria-label="Langue">
-          <a href="../../work/mass-analytics-paid-media.html" lang="en" hreflang="en">EN</a>
+          <a href="../../work/mass-analytics-paid-media.html" lang="en" hreflang="en" data-transition="English">EN</a>
           <a href="mass-analytics-paid-media.html" lang="fr" aria-current="true">FR</a>
         </div>
         <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Activer ou désactiver le mode sombre">
           <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
+        <a href="../resume.html#contact" class="btn nav__cta" data-transition="Contact">
+          <span class="status-dot"></span> Discutons
+        </a>
         <button class="icon-btn burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
           <span><i></i><i></i></span>
         </button>
@@ -69,13 +75,13 @@
   </header>
 
   <div class="mobile-menu" id="mobile-menu">
-    <a class="big" href="../index.html#work"><span>Projets</span></a>
     <a class="big" href="../index.html#about"><span>À propos</span></a>
-    <a class="big" href="../resume.html"><span>CV</span></a>
-    <a class="big" href="../index.html#contact"><span>Contact</span></a>
+    <a class="big" href="../index.html#work"><span><em>Projets</em></span></a>
+    <a class="big" href="../resume.html" data-transition="CV"><span>CV</span></a>
+    <a class="big" href="../resume.html#contact" data-transition="Contact"><span><em>Contact</em></span></a>
     <div class="mobile-menu__foot">
       <div class="lang" role="group" aria-label="Langue">
-        <a href="../../work/mass-analytics-paid-media.html" lang="en" hreflang="en">EN</a>
+        <a href="../../work/mass-analytics-paid-media.html" lang="en" hreflang="en" data-transition="English">EN</a>
         <a href="mass-analytics-paid-media.html" lang="fr" aria-current="true">FR</a>
       </div>
 
@@ -86,88 +92,97 @@
 
   <main id="main">
     <div class="container case-back">
-      <a href="../index.html#work" class="link-arrow link-arrow--back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Retour à tous les projets</a>
+      <a href="../index.html#work" class="link-arrow link-arrow--back" data-transition="Portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Retour à tous les projets</a>
     </div>
 
     <!-- ================= CASE 02 — MASS ANALYTICS ================= -->
     <article class="section case case--page" id="case-2" aria-labelledby="case-2-title">
       <div class="container">
         <header class="case__head">
+          <span class="case__index" aria-hidden="true" data-reveal>02</span>
           <div class="case__titles">
-            <h1 class="h2" id="case-2-title">Première stratégie média payante : <em>+84 % de demandes de démo</em></h1>
+            <h1 class="h2" id="case-2-title" data-split>Première stratégie média payante : <em>+84 % de demandes de démo</em></h1>
           </div>
         </header>
 
-        <dl class="case__meta">
+        <dl class="case__meta" data-reveal>
           <div><dt>Client</dt><dd><span class="case__logo-chip"><img class="case__logo" src="../../assets/img/logo-mass.webp" alt="MASS Analytics" width="200" height="80" loading="lazy" /></span></dd></div>
           <div><dt>Secteur</dt><dd>SaaS B2B · Marketing analytics</dd></div>
           <div><dt>Canaux</dt><dd>Google · LinkedIn · YouTube</dd></div>
           <div><dt>Méthode</dt><dd>Marketing Mix Modelling (CRISP-DM)</dd></div>
         </dl>
 
-        <div class="glance">
+        <div class="glance" data-reveal>
           <p class="glance__title">Résultats en un coup d'œil</p>
           <ul class="glance__list">
             <li><b>+84 %</b><span>Demandes de démo</span></li>
             <li><b>+164 %</b><span>Utilisateurs du site</span></li>
             <li><b>31 %</b><span>Demandes de démo issues du Search payant</span></li>
-            <li><b>22 %</b><span>Demandes de démo issues de LinkedIn Ads</span></li>
           </ul>
         </div>
 
         <div class="case__story">
-          <div class="story-block">
-            <h3>Le défi</h3>
+          <div class="story-block" data-reveal>
+            <h3><span>?</span>Le défi</h3>
             <p>MASS Analytics s'appuyait sur la portée organique et la prospection sortante sur LinkedIn : une approche irrégulière et difficile à faire passer à l'échelle. Sans stratégie payante, avec peu de données historiques et sans visibilité sur ce qui générait les demandes de démo, l'entreprise n'avait aucun moteur d'acquisition reproductible.</p>
             <p>Trois questions attendaient une réponse : quels canaux fonctionnent, les médias payants génèrent-ils vraiment des leads, et comment le prouver ?</p>
           </div>
-          <div class="story-block">
-            <h3>Mon intervention</h3>
+          <div class="story-block" data-reveal style="--d: 0.15s">
+            <h3><span>✓</span>Mon intervention</h3>
             <p>J'ai conçu et lancé la première stratégie média payante de MASS Analytics. J'ai commencé par une analyse historique et situationnelle (prospection commerciale, trafic du site, présence LinkedIn et YouTube) pour fixer une base de référence avant de dépenser le moindre euro. J'ai ensuite construit une stratégie payante sur Google, LinkedIn et YouTube : ciblage par secteur, segment et zone géographique, calendrier publicitaire hebdomadaire et contenus repensés pour l'ICP.</p>
             <p>Pour mesurer l'impact réel, j'ai construit un Marketing Mix Model selon la méthodologie CRISP-DM dans MassTer, le logiciel maison de MASS Analytics. Le modèle a isolé la contribution de chaque canal aux demandes de démo, en distinguant la performance payante de la base organique.</p>
           </div>
         </div>
 
         <div class="c2-grid">
-          <figure class="frame frame--white zoomable flush">
+          <figure class="frame zoomable" data-reveal="clip" style="margin: 0; background: #fff">
             <img src="../../assets/img/mass-framework.webp" width="713" height="400" loading="lazy" alt="Cadre de la stratégie publicitaire : éléments de campagne, choix des canaux, fréquence et calendrier, refonte des contenus" />
           </figure>
           <div>
-            <p class="muted c2-lead">Chaque décision s'appuyait sur les données — avant comme après l'exécution.</p>
-            <div class="steps">
-              <div class="step"><div><b>Analyse historique &amp; situationnelle</b><span>Audit de la prospection commerciale, du trafic du site et de la présence LinkedIn et YouTube pour fixer la base de référence.</span></div></div>
-              <div class="step"><div><b>Stratégie publicitaire</b><span>Ciblage par secteur, segment et zone ; calendrier publicitaire hebdomadaire ; contenus repensés pour l'ICP.</span></div></div>
-              <div class="step"><div><b>Modèle MMM</b><span>Isoler la contribution réelle de chaque canal aux demandes de démo, payant vs. base organique.</span></div></div>
+            <p class="muted" data-reveal style="margin: 0 0 24px">Chaque décision s'appuyait sur les données — avant comme après l'exécution.</p>
+            <div class="steps" data-stagger="0.1">
+              <div class="step" data-reveal><div><b>Analyse historique &amp; situationnelle</b><span>Audit de la prospection commerciale, du trafic du site et de la présence LinkedIn et YouTube pour fixer la base de référence.</span></div></div>
+              <div class="step" data-reveal><div><b>Stratégie publicitaire</b><span>Ciblage par secteur, segment et zone ; calendrier publicitaire hebdomadaire ; contenus repensés pour l'ICP.</span></div></div>
+              <div class="step" data-reveal><div><b>Modèle MMM</b><span>Isoler la contribution réelle de chaque canal aux demandes de démo, payant vs. base organique.</span></div></div>
             </div>
           </div>
         </div>
 
         <div class="c2-grid c2-grid--flip">
-          <figure class="frame zoomable flush">
+          <figure class="frame zoomable flush" data-reveal="clip">
             <img src="../../assets/img/mass-mmm.webp" width="912" height="575" loading="lazy" alt="Marketing Mix Model construit avec CRISP-DM : données d'entrée, outil MMM et résultats" />
           </figure>
-          <div>
+          <div data-reveal>
             <h3 class="h3 h3--spaced">Des données brutes à <em class="italic accent">une liste hiérarchisée de KPI</em></h3>
             <p class="muted">J'ai construit le modèle avec CRISP-DM, une méthode structurée et itérative couvrant la collecte, la préparation, la modélisation et l'évaluation des données. En entrée : données de performance internes, études de marché et données concurrentielles. En sortie : une liste hiérarchisée de KPI, des prévisions de revenus et un cadre d'attribution par canal directement exploitable par l'entreprise.</p>
+            <div class="tools tools--spaced">
+              <span class="tools__title">Outils</span>
+              <p class="tools__list">Google Ads · LinkedIn Campaign Manager · YouTube Advertising · Google Analytics · MassTer · SEMrush · Python</p>
+            </div>
           </div>
         </div>
 
         <div class="c2-chart">
-          <figure class="frame zoomable flush">
+          <figure class="frame zoomable flush" data-reveal="clip">
             <img src="../../assets/img/mass-traffic.webp" width="1392" height="572" loading="lazy" alt="Trafic du site dans le temps, annoté avec chaque action marketing : publicités LinkedIn, webinaires, vidéos YouTube, Google Ads" />
           </figure>
-          <p class="caption">Chaque action marketing mise en regard du trafic du site dans le temps, pour montrer ce que les campagnes payantes ont apporté au-delà de la base organique.</p>
+          <p class="caption" data-reveal>Chaque action marketing mise en regard du trafic du site dans le temps, pour montrer ce que les campagnes payantes ont apporté au-delà de la base organique.</p>
         </div>
 
-        <div class="tools tools--end">
-          <span class="tools__title">Outils</span>
-          <p class="tools__list">Google Ads · LinkedIn Campaign Manager · YouTube Advertising · Google Analytics · MassTer · SEMrush · Python</p>
+        <div class="results" data-reveal>
+          <div class="results__label"><span>Résultats</span><span>MASS Analytics</span></div>
+          <div class="results__grid" style="--cols: 4">
+            <div class="result"><div class="result__num" data-count="84" data-prefix="+" data-suffix=" %">+84 %</div><p class="result__label">Demandes de démo</p></div>
+            <div class="result"><div class="result__num" data-count="164" data-prefix="+" data-suffix=" %">+164 %</div><p class="result__label">Utilisateurs du site</p></div>
+            <div class="result"><div class="result__num" data-count="31" data-suffix=" %">31 %</div><p class="result__label">Demandes de démo issues du Search payant</p></div>
+            <div class="result"><div class="result__num" data-count="22" data-suffix=" %">22 %</div><p class="result__label">Demandes de démo issues de LinkedIn Ads</p></div>
+          </div>
         </div>
       </div>
     </article>
 
     <nav class="container case-next" aria-label="Étude de cas suivante">
-      <a href="henkel-persil-brand-activation.html" class="case-next__link">
+      <a href="henkel-persil-brand-activation.html" class="case-next__link" data-transition="Henkel · Persil">
         <span class="eyebrow">Étude de cas suivante</span>
         <span class="case-next__title">Campagnes social &amp; search Persil <em>dans tout le Benelux</em></span>
         <span class="case-next__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
@@ -175,14 +190,78 @@
     </nav>
 
     <!-- ================= CTA ================= -->
+    <section class="section cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta__card" data-reveal>
+          <div>
+            <h2 class="cta__title" id="cta-title" data-split>Ouverte à de nouvelles <em>opportunités</em></h2>
+            <p class="lead cta__lead">Besoin de quelqu'un pour porter une campagne du brief jusqu'aux résultats présentés en comité de direction ? Parlons-en.</p>
+            <div class="cta__actions">
+              <a href="../resume.html" class="btn" data-transition="CV">Voir mon CV
+                <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+              </a>
+              <a href="../resume.html#contact" class="btn btn--ghost" data-transition="Contact">Me contacter
+                <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+              </a>
+            </div>
+            <div class="cta__contacts">
+              <div><small>Adresse</small><span>Amsterdam, Pays-Bas</span></div>
+              <a href="mailto:haguichem98@gmail.com"><small>E-mail</small><span>haguichem98@gmail.com</span></a>
+              <a href="https://www.linkedin.com/in/chemhagui" target="_blank" rel="noopener"><small>LinkedIn</small><span>Chem Hagui ↗</span></a>
+            </div>
+          </div>
+          <div class="oval">
+            <svg class="oval__ring" viewBox="0 0 140 140" aria-hidden="true">
+              <defs><path id="ring-path" d="M70 70 m-54 0 a54 54 0 1 1 108 0 a54 54 0 1 1 -108 0"/></defs>
+              <text><textPath href="#ring-path" textLength="334" lengthAdjust="spacing">Ouverte aux offres • Spécialiste Marketing • </textPath></text>
+              <circle class="center" cx="70" cy="70" r="6"/>
+            </svg>
+            <div class="oval__img"><img src="../../assets/img/chem-headshot.webp" width="437" height="500" loading="lazy" alt="Photo de Chem Hagui" /></div>
+            <p class="oval__name">Chem Hagui</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <!-- ================= FOOTER ================= -->
   <footer class="footer">
-    <div class="container footer__line">
-      <span>© <span data-year>2026</span> Chem Hagui</span>
-      <a href="mailto:haguichem98@gmail.com">E-mail</a>
-      <a href="https://www.linkedin.com/in/chemhagui" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="../../star-catcher/">Projet perso : Star Catcher</a>
+    <div class="container">
+      <a href="../resume.html#contact" class="footer__big" data-transition="Contact">Travaillons <em>ensemble</em>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
+      <div class="footer__grid">
+        <div>
+          <a href="../index.html" class="brand" data-transition="Portfolio"><span class="brand__mark">c</span><span>Chem Hagui</span></a>
+          <p class="footer__blurb">Spécialiste du marketing de performance B2B — génération de leads, médias payants et CRM sur plus de 10 marchés européens.</p>
+        </div>
+        <div>
+          <h4>Pages</h4>
+          <ul>
+            <li><a class="f-link" href="../index.html" data-transition="Portfolio">Portfolio</a></li>
+            <li><a class="f-link" href="../resume.html" data-transition="CV">CV</a></li>
+            <li><a class="f-link" href="../resume.html#contact" data-transition="Contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a class="f-link" href="mailto:haguichem98@gmail.com">E-mail</a></li>
+            <li><a class="f-link" href="https://www.linkedin.com/in/chemhagui" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Amsterdam</h4>
+          <ul>
+            <li><span class="clock" data-clock>--:--</span> heure locale</li>
+            <li><a class="f-link" href="../../assets/Chem_Hagui_Resume_2026.pdf" download>Télécharger le CV ↓</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Chem Hagui. Tous droits réservés.</span>
+        <a href="../../star-catcher/" class="footer__side" data-transition="Star Catcher">Projet perso : Star Catcher <span>(créé avec Claude Code)</span></a>
+      </div>
     </div>
   </footer>
 
