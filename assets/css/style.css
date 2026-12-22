@@ -325,20 +325,11 @@ body::after {
   position: relative;
 }
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--wine);
-}
-.eyebrow::before {
-  content: "";
-  width: 28px;
-  height: 1px;
-  background: currentColor;
 }
 .display {
   font-family: var(--serif);
@@ -2639,7 +2630,6 @@ main {
   font-size: clamp(54px, 8.4vw, 132px);
   line-height: 0.92;
   letter-spacing: -0.03em;
-  margin-top: 24px;
 }
 .r-hero__title em {
   color: var(--wine);
@@ -2706,20 +2696,11 @@ main {
   }
 }
 
-.summary {
-  display: grid;
-  grid-template-columns: 0.35fr 0.65fr;
-  gap: clamp(30px, 5vw, 80px);
-}
 .summary p {
   font-family: var(--serif);
   font-size: clamp(24px, 2.5vw, 36px);
   line-height: 1.35;
-}
-@media (max-width: 860px) {
-  .summary {
-    grid-template-columns: 1fr;
-  }
+  max-width: 30em;
 }
 
 /* timeline */
@@ -3634,14 +3615,8 @@ html.lenis {
   margin-top: 24px;
   max-width: 520px;
 }
-.cta__title--spaced {
-  margin-top: 20px;
-}
 .h3--spaced {
-  margin: 16px 0 14px;
-}
-.after-eyebrow {
-  margin-top: 18px;
+  margin: 0 0 14px;
 }
 .tools--spaced {
   margin-top: 26px;
