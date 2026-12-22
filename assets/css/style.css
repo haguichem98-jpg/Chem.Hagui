@@ -1455,23 +1455,6 @@ main {
   gap: 18px;
   padding: clamp(24px, 3.4vw, 44px);
 }
-.case-card__label {
-  display: flex;
-  flex-wrap: wrap;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-/* the dot travels with the item before it, so a wrapped line never starts with one */
-.case-card__label span:not(:last-child)::after {
-  content: "·";
-  margin-inline: 8px;
-}
-.case-card__label span:first-child {
-  color: var(--wine);
-}
 .case-card__title {
   font-family: var(--serif);
   font-weight: 400;
@@ -1541,21 +1524,6 @@ main {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--wine);
-}
-.case-card__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.case-card__tags li {
-  padding: 5px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  font-size: 12px;
-  color: var(--muted);
 }
 .case-card__cta {
   margin-top: 4px;

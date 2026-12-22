@@ -88,12 +88,6 @@ INDEX = [
     ('Three campaigns across industrial B2B, SaaS and FMCG. Each owned end to end, from strategy to reporting.',
      'Trois campagnes en B2B industriel, SaaS et grande consommation. Chacune pilotée de bout en bout, de la stratégie au reporting.'),
     # case cards in "Selected work"
-    ('<span>Case 01</span>', '<span>Cas 01</span>'),
-    ('<span>Case 02</span>', '<span>Cas 02</span>'),
-    ('<span>Case 03</span>', '<span>Cas 03</span>'),
-    ('<span>Food &amp; Beverage · FBNL</span>', '<span>Agroalimentaire &amp; boissons · FBNL</span>'),
-    ('<span>B2B SaaS · Marketing analytics</span>', '<span>SaaS B2B · Marketing analytics</span>'),
-    ('<span>Persil · FMCG · Benelux</span>', '<span>Persil · Grande consommation · Benelux</span>'),
     ('>Read the case study\n', '>Lire l\'étude de cas\n'),
     ('alt="IMI Food and Beverage landing page built from scratch"', 'alt="Landing page Food and Beverage d\'IMI créée de zéro"'),
     ('alt="Paid Ads Strategy framework: campaign elements, channel selection, frequency and scheduling, content revamping"', 'alt="Cadre de la stratégie publicitaire : éléments de campagne, choix des canaux, fréquence et calendrier, refonte des contenus"'),
