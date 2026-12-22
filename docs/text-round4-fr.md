@@ -150,9 +150,4 @@ A page title or meta description counts twice when it is repeated in `og:title` 
 - The bold figures in the resume bullets are kept on the matching words of the new text, for example **+5% conversion**, **3+ launches** and **+13% engagement**.
 - LeChat is written "le Chat" in French, as on the existing French page.
 
-**Length check:** in French every title is 60 characters or fewer and every description 160 or fewer. In English two of the given titles are over 60 characters. They are kept exactly as written:
-
-- "Paid Media Strategy & MMM Case Study: MASS Analytics | Chem Hagui" (65)
-- "Persil Social & Search Campaigns Case Study: Henkel | Chem Hagui" (64)
-
-Dropping " | Chem Hagui" would bring both under 60.
+**Length check:** every title is 60 characters or fewer and every description 160 or fewer, in English and French. In round 5, " | Chem Hagui" was removed from the MASS and Henkel case titles (English and French) to bring the English ones under 60.

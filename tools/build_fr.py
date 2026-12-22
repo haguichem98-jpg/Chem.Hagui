@@ -36,8 +36,8 @@ COMMON = [
     ('<li><a class="f-link" href="mailto:haguichem98@gmail.com">Email</a></li>', '<li><a class="f-link" href="mailto:haguichem98@gmail.com">E-mail</a></li>'),
     ('<span class="clock" data-clock>--:--</span> local time', '<span class="clock" data-clock>--:--</span> heure locale'),
     ('Download CV ↓', 'Télécharger le CV ↓'),
-    ('<p class="footer__blurb">Marketing Specialist — performance marketing, lead generation and paid media across European markets.</p>',
-     '<p class="footer__blurb">Spécialiste marketing — marketing de la performance, génération de leads et médias payants sur les marchés européens.</p>'),
+    ('<p class="footer__blurb">B2B performance marketing specialist — lead generation, paid media and CRM across 10+ European markets.</p>',
+     '<p class="footer__blurb">Spécialiste du marketing de performance B2B — génération de leads, médias payants et CRM sur plus de 10 marchés européens.</p>'),
     ('Chem Hagui. All rights reserved.', 'Chem Hagui. Tous droits réservés.'),
     ('data-back-to-top aria-label="Back to top"', 'data-back-to-top aria-label="Retour en haut"'),
     ('class="footer__side" data-transition="Star Catcher">Side project: Star Catcher <span>(built with Claude Code)</span>',
@@ -203,7 +203,7 @@ WORK_IMI = [
 # Case study page: work/mass-analytics-paid-media.html
 # ---------------------------------------------------------------------------
 WORK_MASS = [
-    ('Paid Media Strategy &amp; MMM Case Study: MASS Analytics | Chem Hagui', 'Médias payants &amp; MMM : cas MASS Analytics | Chem Hagui'),
+    ('Paid Media Strategy &amp; MMM Case Study: MASS Analytics', 'Médias payants &amp; MMM : cas MASS Analytics'),
     ('content="First paid media strategy for B2B SaaS MASS Analytics across Google, LinkedIn and YouTube: +84% demo requests, measured with a Marketing Mix Model."',
      'content="Première stratégie média payante du SaaS B2B MASS Analytics sur Google, LinkedIn et YouTube : +84 % de demandes de démo, mesurées par Marketing Mix Model."'),
     ('<div><dt>Industry</dt><dd>B2B SaaS · Marketing analytics</dd></div>', '<div><dt>Secteur</dt><dd>SaaS B2B · Marketing analytics</dd></div>'),
@@ -246,7 +246,7 @@ WORK_MASS = [
 # Case study page: work/henkel-persil-brand-activation.html
 # ---------------------------------------------------------------------------
 WORK_HENKEL = [
-    ('Persil Social &amp; Search Campaigns Case Study: Henkel | Chem Hagui', 'Campagnes social &amp; search Persil : cas Henkel | Chem Hagui'),
+    ('Persil Social &amp; Search Campaigns Case Study: Henkel', 'Campagnes social &amp; search Persil : cas Henkel'),
     ('content="Persil (Henkel) online campaigns across social, search, eCoupons and influencers in Benelux: 40% VTR on Pinterest, in Dutch and French."',
      'content="Campagnes en ligne Persil (Henkel) au Benelux : social, search, e-coupons et influence. 40 % de VTR sur Pinterest, en néerlandais et en français."'),
     ('data-count="31" data-suffix="%">31%', 'data-count="31" data-suffix=" %">31 %'),
