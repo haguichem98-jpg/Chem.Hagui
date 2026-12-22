@@ -34,7 +34,6 @@
         enlarge: "Cliquer pour agrandir",
         preview: "Aperçu de l'image",
         closePreview: "Fermer l'aperçu",
-        locale: "fr-FR",
       }
     : {
         copied: "Copied to clipboard ✓",
@@ -50,7 +49,6 @@
         enlarge: "Click to enlarge",
         preview: "Image preview",
         closePreview: "Close preview",
-        locale: "en-GB",
       };
 
   /* The Star Catcher game used to be served from the site root with a
@@ -148,30 +146,6 @@
     el.classList.add("split");
   }
   $$("[data-split]").forEach(splitWords);
-
-  /* Highlight-on-scroll paragraphs */
-  const highlightEls = $$("[data-highlight]");
-  highlightEls.forEach((el) => {
-    const walk = (node) => {
-      Array.from(node.childNodes).forEach((child) => {
-        if (child.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          child.textContent.split(/(\s+)/).forEach((part) => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(" "));
-            const s = document.createElement("span");
-            s.className = "hw";
-            s.textContent = part;
-            frag.appendChild(s);
-          });
-          child.replaceWith(frag);
-        } else if (child.nodeType === 1) walk(child);
-      });
-    };
-    walk(el);
-    el.classList.add("highlight");
-    el._words = $$(".hw", el);
-  });
 
   /* ---------------------------------------------------------------------
      Page transitions (curtain)
@@ -384,13 +358,6 @@
         el.style.transform = `translate3d(0, ${(-center * speed).toFixed(1)}px, 0)`;
       });
     }
-
-    highlightEls.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      const p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.25), 0, 1);
-      const n = Math.round(p * el._words.length);
-      el._words.forEach((w, i) => w.classList.toggle("on", i < n));
-    });
 
     rings.forEach((r) => r.style.setProperty("--rot", `${(y * 0.12) % 360}deg`));
 
@@ -620,17 +587,9 @@
   }
 
   /* ---------------------------------------------------------------------
-     Small utilities: clock, year, copy, toast
+     Small utilities: year, copy, toast
      --------------------------------------------------------------------- */
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
-
-  const clocks = $$("[data-clock]");
-  if (clocks.length) {
-    const fmt = new Intl.DateTimeFormat(T.locale, { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit" });
-    const tick = () => clocks.forEach((c) => (c.textContent = fmt.format(new Date())));
-    tick();
-    setInterval(tick, 15000);
-  }
 
   let toastEl;
   function toast(msg) {

@@ -33,32 +33,21 @@ COMMON = [
     ('#about">About</a>', '#about">À propos</a>'),
     ('#work"><span>Work</span></a>', '#work"><span>Projets</span></a>'),
     ('#about"><span>About</span></a>', '#about"><span>À propos</span></a>'),
-    ('data-transition="Resume"', 'data-transition="CV"'),
     ('<span>Resume</span>', '<span>CV</span>'),
     ('>Resume</a>', '>CV</a>'),
-    ('<h4>Pages</h4>', '<h4>Pages</h4>'),
-    ('<li><a class="f-link" href="mailto:haguichem98@gmail.com">Email</a></li>', '<li><a class="f-link" href="mailto:haguichem98@gmail.com">E-mail</a></li>'),
-    ('<span class="clock" data-clock>--:--</span> local time', '<span class="clock" data-clock>--:--</span> heure locale'),
-    ('Download CV ↓', 'Télécharger le CV ↓'),
-    ('<p class="footer__blurb">B2B performance marketing specialist — lead generation, paid media and CRM across 10+ European markets.</p>',
-     '<p class="footer__blurb">Spécialiste du marketing de performance B2B — génération de leads, médias payants et CRM sur plus de 10 marchés européens.</p>'),
-    ('Chem Hagui. All rights reserved.', 'Chem Hagui. Tous droits réservés.'),
     ('data-back-to-top aria-label="Back to top"', 'data-back-to-top aria-label="Retour en haut"'),
-    ('class="footer__side" data-transition="Star Catcher">Side project: Star Catcher <span>(built with Claude Code)</span>',
-     'class="footer__side" data-transition="Star Catcher">Projet perso : Star Catcher <span>(créé avec Claude Code)</span>'),
+    ('<a href="mailto:haguichem98@gmail.com">Email</a>', '<a href="mailto:haguichem98@gmail.com">E-mail</a>'),
+    ('star-catcher/">Side project: Star Catcher</a>', 'star-catcher/">Projet perso : Star Catcher</a>'),
 ]
 
 # ---------------------------------------------------------------------------
 # Portfolio page
 # ---------------------------------------------------------------------------
 INDEX = [
-    ('alt="Headshot of Chem Hagui"', 'alt="Photo de Chem Hagui"'),
     ('Chem Hagui | B2B Performance Marketing Specialist, Amsterdam', 'Chem Hagui | Spécialiste marketing de performance B2B'),
     ('content="B2B performance marketing specialist in Amsterdam. Lead generation, paid media and CRM across 10+ European markets. See the case studies."',
      'content="Spécialiste du marketing de performance B2B à Amsterdam. Génération de leads, médias payants et CRM sur plus de 10 marchés européens. Voir les études de cas."'),
     ('<section class="hero" aria-label="Introduction">', '<section class="hero" aria-label="Présentation">'),
-    ('<span class="status-dot"></span> Open to new opportunities · Amsterdam', '<span class="status-dot"></span> Ouverte à de nouvelles opportunités · Amsterdam'),
-    ('<h1 class="hero__title" data-split>Marketing that <em>moves <span class="hero__name">numbers.', '<h1 class="hero__title" data-split>Un marketing qui <em>fait bouger les <span class="hero__name">chiffres.'),
     ('<strong>B2B performance marketing specialist</strong><br />', '<strong>Spécialiste du marketing de performance B2B</strong><br />'),
     ('I build lead generation and paid media campaigns that turn budget into pipeline. 3+ years across B2B and B2C, 10+ European markets, tested and optimised until the numbers move.',
      "Je conçois des campagnes de génération de leads et de médias payants qui transforment le budget en pipeline. Plus de 3 ans en B2B et en B2C, sur plus de 10 marchés européens, à tester et optimiser jusqu'à ce que les chiffres bougent."),
@@ -69,16 +58,6 @@ INDEX = [
     ("Over 3 years, I've run campaigns across 10+ European markets: Europe-wide lead generation at IMI, the first paid media strategy at a B2B SaaS company, and product launches at Henkel. I own campaigns end to end, from strategy to reporting, and I'm looking for the next team where I can do the same.",
      "En 3 ans, j'ai mené des campagnes sur plus de 10 marchés européens : génération de leads à l'échelle européenne chez IMI, première stratégie de médias payants d'une entreprise SaaS B2B et lancements produits chez Henkel. Je pilote mes campagnes de bout en bout, de la stratégie au reporting, et je cherche la prochaine équipe avec qui faire de même."),
     ('>Read the full resume\n', '>Lire le CV complet\n'),
-    ('<h3 class="stat-card__title">Events &amp; Lead Generation</h3>', '<h3 class="stat-card__title">Événements &amp; génération de leads</h3>'),
-    ('<p class="stat-card__label">Qualified leads per event at IMI</p>',
-     '<p class="stat-card__label">Leads qualifiés par événement chez IMI</p>'),
-    ('<h3 class="stat-card__title">Paid &amp; Social Media</h3>', '<h3 class="stat-card__title">Médias payants &amp; réseaux sociaux</h3>'),
-    ('<p class="stat-card__label">Engagement growth across paid and social campaigns</p>',
-     '<p class="stat-card__label">Croissance de l\'engagement sur les campagnes payantes et sociales</p>'),
-    ('<h3 class="stat-card__title">CRM &amp; Marketing Automation</h3>', '<h3 class="stat-card__title">CRM &amp; marketing automation</h3>'),
-    ('<p class="stat-card__label">Brand CRMs managed</p>', '<p class="stat-card__label">CRM de marques gérés</p>'),
-    ('<h3 class="stat-card__title">Analytics &amp; Reporting</h3>', '<h3 class="stat-card__title">Analytics &amp; reporting</h3>'),
-    ('<p class="stat-card__label">Markets tracked &amp; reported</p>', '<p class="stat-card__label">Marchés suivis &amp; analysés</p>'),
     ('Case studies that <em class="accent">moved the numbers</em>', 'Des études de cas qui <em class="accent">ont fait bouger les chiffres</em>'),
     ('Three campaigns across industrial B2B, SaaS and FMCG. Each owned end to end, from strategy to reporting.',
      'Trois campagnes en B2B industriel, SaaS et grande consommation. Chacune pilotée de bout en bout, de la stratégie au reporting.'),
@@ -87,6 +66,12 @@ INDEX = [
     ('alt="IMI Food and Beverage landing page built from scratch"', 'alt="Landing page Food and Beverage d\'IMI créée de zéro"'),
     ('alt="Paid Ads Strategy framework: campaign elements, channel selection, frequency and scheduling, content revamping"', 'alt="Cadre de la stratégie publicitaire : éléments de campagne, choix des canaux, fréquence et calendrier, refonte des contenus"'),
     ('alt="Persil Deep Clean eCoupon visual: 2 euro discount, mother and child"', 'alt="Visuel e-coupon Persil Deep Clean : 2 euros de réduction, une mère et son enfant"'),
+    ('data-transition="Resume"', 'data-transition="CV"'),
+    ('<h1 class="hero__title" data-split>Marketing that <em>moves numbers.</em>', '<h1 class="hero__title" data-split>Un marketing qui <em>fait bouger les chiffres.</em>'),
+    ('<span>Qualified leads per event at IMI</span>', '<span>Leads qualifiés par événement chez IMI</span>'),
+    ('<span>Engagement growth across paid and social campaigns</span>', "<span>Croissance de l'engagement sur les campagnes payantes et sociales</span>"),
+    ('<span>Brand CRMs managed</span>', '<span>CRM de marques gérés</span>'),
+    ('<span>Markets tracked &amp; reported</span>', '<span>Marchés suivis &amp; analysés</span>'),
 ]
 
 # Case-study titles: each appears on the homepage case cards, on its own page
@@ -119,22 +104,13 @@ GLANCE_HENKEL = [
 ]
 
 # ---------------------------------------------------------------------------
-# Contact call-to-action and footer line shared by the homepage and case pages
+# Contact section at the end of the homepage
 # ---------------------------------------------------------------------------
 CTA = [
-    ('Open to new <em>opportunities</em>', 'Ouverte à de nouvelles <em>opportunités</em>'),
     ("Need someone to own a campaign from brief to board-ready results? Let's talk.",
      "Besoin de quelqu'un pour porter une campagne du brief jusqu'aux résultats présentés en comité de direction ? Parlons-en."),
-    ('>View my resume\n', '>Voir mon CV\n'),
-    ('>Get in touch\n', '>Me contacter\n'),
-    ('<div><small>Address</small><span>Amsterdam, the Netherlands</span></div>', '<div><small>Adresse</small><span>Amsterdam, Pays-Bas</span></div>'),
-    ('<small>Email</small>', '<small>E-mail</small>'),
-    ('Open to work • Marketing Specialist • ', 'Ouverte aux offres • Spécialiste Marketing • '),
-]
-
-# Large "Let's work together" link at the top of the footer (every page but the resume)
-FOOTER_BIG = [
-    ("data-transition=\"Contact\">Let's work <em>together</em>", 'data-transition="Contact">Travaillons <em>ensemble</em>'),
+    ("Let's work <em>together</em></h2>", 'Travaillons <em>ensemble</em></h2>'),
+    ('>Download CV ↓</a>', '>Télécharger le CV ↓</a>'),
 ]
 
 # ---------------------------------------------------------------------------
@@ -394,7 +370,6 @@ RESUME = [
     ('<h3>Thank you!</h3>', '<h3>Merci !</h3>'),
     ("Your message is on its way. I'll get back to you as soon as I can.", 'Votre message est bien parti. Je vous réponds dès que possible.'),
     ('data-form-again>Send another message</button>', 'data-form-again>Envoyer un autre message</button>'),
-    ('data-transition="Portfolio">See my <em>work</em>', 'data-transition="Portfolio">Voir mes <em>projets</em>'),
 ]
 
 
@@ -439,11 +414,11 @@ def localise_paths(html, page):
 
 # English page -> the translation lists it needs (COMMON is added to every page)
 PAGES = [
-    ("index.html", [INDEX, [TITLE_IMI, TITLE_MASS, TITLE_HENKEL], GLANCE_IMI, GLANCE_MASS, GLANCE_HENKEL, CTA, FOOTER_BIG]),
+    ("index.html", [INDEX, [TITLE_IMI, TITLE_MASS, TITLE_HENKEL], GLANCE_IMI, GLANCE_MASS, GLANCE_HENKEL, CTA]),
     ("resume.html", [RESUME]),
-    ("work/imi-lead-generation.html", [WORK_IMI, GLANCE, GLANCE_IMI, [TITLE_IMI, TITLE_MASS], CASE, FOOTER_BIG]),
-    ("work/mass-analytics-paid-media.html", [WORK_MASS, GLANCE, GLANCE_MASS, [TITLE_MASS, TITLE_HENKEL], CASE, FOOTER_BIG]),
-    ("work/henkel-persil-brand-activation.html", [WORK_HENKEL, GLANCE, GLANCE_HENKEL, [TITLE_HENKEL, TITLE_IMI], CASE, FOOTER_BIG]),
+    ("work/imi-lead-generation.html", [WORK_IMI, GLANCE, GLANCE_IMI, [TITLE_IMI, TITLE_MASS], CASE]),
+    ("work/mass-analytics-paid-media.html", [WORK_MASS, GLANCE, GLANCE_MASS, [TITLE_MASS, TITLE_HENKEL], CASE]),
+    ("work/henkel-persil-brand-activation.html", [WORK_HENKEL, GLANCE, GLANCE_HENKEL, [TITLE_HENKEL, TITLE_IMI], CASE]),
 ]
 
 
