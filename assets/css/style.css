@@ -745,11 +745,6 @@ em.serif {
 [data-theme="dark"] .theme-toggle .moon {
   display: none;
 }
-.nav__cta {
-  height: 44px;
-  padding: 0 20px;
-  font-size: var(--fs-small);
-}
 .status-dot {
   position: relative;
   width: 8px;
@@ -823,9 +818,6 @@ em.serif {
 .menu-open .mobile-menu a.big span {
   transform: translateY(0);
 }
-.menu-open .mobile-menu a.big:nth-child(2) span { transition-delay: 0.06s; }
-.menu-open .mobile-menu a.big:nth-child(3) span { transition-delay: 0.12s; }
-.menu-open .mobile-menu a.big:nth-child(4) span { transition-delay: 0.18s; }
 .mobile-menu__foot {
   margin-top: 40px;
   display: flex;
@@ -845,8 +837,7 @@ em.serif {
   opacity: 1;
 }
 @media (max-width: 880px) {
-  .nav__links,
-  .nav__cta {
+  .nav__links {
     display: none;
   }
   .burger {

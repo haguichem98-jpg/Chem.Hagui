@@ -218,7 +218,7 @@
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin) return;
     // same page + hash → let the browser scroll
-    if (url.pathname === location.pathname && url.hash) return;
+    if (url.pathname.replace(/index\.html$/, "") === location.pathname.replace(/index\.html$/, "") && url.hash) return;
     e.preventDefault();
     closeMenu();
     if (curtainLabel) curtainLabel.textContent = a.dataset.transition || "Chem Hagui";
@@ -311,7 +311,7 @@
         const a = e.target.closest('a[href*="#"]');
         if (!a || e.defaultPrevented) return;
         const url = new URL(a.href, location.href);
-        if (url.pathname !== location.pathname || !url.hash) return;
+        if (url.pathname.replace(/index\.html$/, "") !== location.pathname.replace(/index\.html$/, "") || !url.hash) return;
         const target = url.hash === "#main" ? 0 : document.getElementById(decodeURIComponent(url.hash.slice(1)));
         if (target === null) return;
         e.preventDefault();
@@ -327,6 +327,22 @@
     } catch (e) {
       lenis = null;
     }
+  }
+  if (!lenis) {
+    // "index.html#work" clicked on the homepage served as "/": scroll, don't reload
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href*="#"]');
+      if (!a || e.defaultPrevented) return;
+      const url = new URL(a.href, location.href);
+      if (!url.hash || url.pathname === location.pathname) return;
+      if (url.pathname.replace(/index\.html$/, "") !== location.pathname.replace(/index\.html$/, "")) return;
+      const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (!target) return;
+      e.preventDefault();
+      html.classList.remove("menu-open");
+      target.scrollIntoView();
+      history.replaceState(null, "", url.hash);
+    });
   }
 
   // Back-to-top button: use Lenis when it runs, so the two never fight
@@ -418,8 +434,21 @@
       pill.style.transition = "";
     }
   }
+  // The nav is the same on every page, so the page's own link is found here:
+  // "Resume" on the resume, "Work" on a case study.
+  const pagePath = (p) => p.replace(/index\.html$/, "");
+  const samePage = (url) => url.origin === location.origin && pagePath(url.pathname) === pagePath(location.pathname);
+  const navLinks = $$(".nav__link");
+  const pageLink = navLinks.find((l) => {
+    const u = new URL(l.href, location.href);
+    if (!u.hash && samePage(u)) return true;
+    return u.hash === "#work" && /\/work\/[^/]+$/.test(location.pathname);
+  });
+  if (pageLink) {
+    pageLink.classList.add("is-active");
+    pageLink.setAttribute("aria-current", "page");
+  }
   if (links && pill) {
-    // A link marked active in the markup (e.g. "Work" on a case page) starts highlighted.
     const preset = $(".nav__link.is-active", links);
     if (preset) {
       const place = () => movePill(preset);
@@ -430,9 +459,12 @@
   // Highlight the link of the section under a line 40% down the screen, and
   // nothing when no linked section is there (e.g. the hero at the top).
   // Pages without in-page links (case studies) keep the link marked in the markup.
-  const sectionLinks = $$('.nav__link[href^="#"]');
+  const sectionLinks = navLinks.filter((l) => {
+    const u = new URL(l.href, location.href);
+    return u.hash && samePage(u);
+  });
   const linked = sectionLinks
-    .map((l) => [document.getElementById(decodeURIComponent(l.getAttribute("href").slice(1))), l])
+    .map((l) => [document.getElementById(decodeURIComponent(new URL(l.href).hash.slice(1))), l])
     .filter(([sec]) => sec);
   if (linked.length) {
     let current = null;

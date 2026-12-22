@@ -28,7 +28,11 @@ COMMON = [
     ('aria-label="Language"', 'aria-label="Langue"'),
     ('aria-label="Toggle dark mode"', 'aria-label="Activer ou désactiver le mode sombre"'),
     ('aria-label="Open menu"', 'aria-label="Ouvrir le menu"'),
-    ("<span class=\"status-dot\"></span> Let's talk", '<span class="status-dot"></span> Discutons'),
+    ('aria-label="Chem Hagui — home"', 'aria-label="Chem Hagui — accueil"'),
+    ('#work">Work</a>', '#work">Projets</a>'),
+    ('#about">About</a>', '#about">À propos</a>'),
+    ('#work"><span>Work</span></a>', '#work"><span>Projets</span></a>'),
+    ('#about"><span>About</span></a>', '#about"><span>À propos</span></a>'),
     ('data-transition="Resume"', 'data-transition="CV"'),
     ('<span>Resume</span>', '<span>CV</span>'),
     ('>Resume</a>', '>CV</a>'),
@@ -42,21 +46,16 @@ COMMON = [
     ('data-back-to-top aria-label="Back to top"', 'data-back-to-top aria-label="Retour en haut"'),
     ('class="footer__side" data-transition="Star Catcher">Side project: Star Catcher <span>(built with Claude Code)</span>',
      'class="footer__side" data-transition="Star Catcher">Projet perso : Star Catcher <span>(créé avec Claude Code)</span>'),
-    ('alt="Headshot of Chem Hagui"', 'alt="Photo de Chem Hagui"'),
 ]
 
 # ---------------------------------------------------------------------------
 # Portfolio page
 # ---------------------------------------------------------------------------
 INDEX = [
+    ('alt="Headshot of Chem Hagui"', 'alt="Photo de Chem Hagui"'),
     ('Chem Hagui | B2B Performance Marketing Specialist, Amsterdam', 'Chem Hagui | Spécialiste marketing de performance B2B'),
-    ('aria-label="Chem Hagui — home"', 'aria-label="Chem Hagui — accueil"'),
     ('content="B2B performance marketing specialist in Amsterdam. Lead generation, paid media and CRM across 10+ European markets. See the case studies."',
      'content="Spécialiste du marketing de performance B2B à Amsterdam. Génération de leads, médias payants et CRM sur plus de 10 marchés européens. Voir les études de cas."'),
-    ('<a class="nav__link" href="#about">About</a>', '<a class="nav__link" href="#about">À propos</a>'),
-    ('<a class="nav__link" href="#work">Work</a>', '<a class="nav__link" href="#work">Projets</a>'),
-    ('<a class="big" href="#about"><span>About</span></a>', '<a class="big" href="#about"><span>À propos</span></a>'),
-    ('<a class="big" href="#work"><span><em>Work</em></span></a>', '<a class="big" href="#work"><span><em>Projets</em></span></a>'),
     ('<section class="hero" aria-label="Introduction">', '<section class="hero" aria-label="Présentation">'),
     ('<span class="status-dot"></span> Open to new opportunities · Amsterdam', '<span class="status-dot"></span> Ouverte à de nouvelles opportunités · Amsterdam'),
     ('<h1 class="hero__title" data-split>Marketing that <em>moves <span class="hero__name">numbers.', '<h1 class="hero__title" data-split>Un marketing qui <em>fait bouger les <span class="hero__name">chiffres.'),
@@ -131,6 +130,10 @@ CTA = [
     ('<div><small>Address</small><span>Amsterdam, the Netherlands</span></div>', '<div><small>Adresse</small><span>Amsterdam, Pays-Bas</span></div>'),
     ('<small>Email</small>', '<small>E-mail</small>'),
     ('Open to work • Marketing Specialist • ', 'Ouverte aux offres • Spécialiste Marketing • '),
+]
+
+# Large "Let's work together" link at the top of the footer (every page but the resume)
+FOOTER_BIG = [
     ("data-transition=\"Contact\">Let's work <em>together</em>", 'data-transition="Contact">Travaillons <em>ensemble</em>'),
 ]
 
@@ -138,11 +141,6 @@ CTA = [
 # Strings shared by every case-study page (work/*.html)
 # ---------------------------------------------------------------------------
 CASE = [
-    ('aria-label="Chem Hagui — home"', 'aria-label="Chem Hagui — accueil"'),
-    ('<a class="nav__link" href="../index.html#about">About</a>', '<a class="nav__link" href="../index.html#about">À propos</a>'),
-    ('<a class="nav__link is-active" href="../index.html#work" aria-current="true">Work</a>', '<a class="nav__link is-active" href="../index.html#work" aria-current="true">Projets</a>'),
-    ('<a class="big" href="../index.html#about"><span>About</span></a>', '<a class="big" href="../index.html#about"><span>À propos</span></a>'),
-    ('<a class="big" href="../index.html#work"><span><em>Work</em></span></a>', '<a class="big" href="../index.html#work"><span><em>Projets</em></span></a>'),
     ('</svg>Back to all work</a>', '</svg>Retour à tous les projets</a>'),
     ('aria-label="Next case study"', 'aria-label="Étude de cas suivante"'),
     ('<span class="eyebrow">Next case study</span>', '<span class="eyebrow">Étude de cas suivante</span>'),
@@ -292,15 +290,11 @@ WORK_HENKEL = [
 # Resume page
 # ---------------------------------------------------------------------------
 RESUME = [
+    ('alt="Headshot of Chem Hagui"', 'alt="Photo de Chem Hagui"'),
     ('Resume — Chem Hagui, B2B Performance Marketing Specialist', 'CV — Chem Hagui, spécialiste marketing de performance B2B'),
     ('content="Resume of Chem Hagui, B2B performance marketing specialist in Amsterdam: IMI, Henkel, MASS Analytics, MSc Digital Marketing, skills and contact."',
      'content="CV de Chem Hagui, spécialiste du marketing de performance B2B à Amsterdam : IMI, Henkel, MASS Analytics, MSc Marketing Digital, compétences et contact."'),
     ('"jobTitle": "Marketing Specialist"', '"jobTitle": "Spécialiste Marketing"'),
-    ('aria-label="Chem Hagui — portfolio"', 'aria-label="Chem Hagui — portfolio"'),
-    ('<a class="nav__link" href="#experience">Experience</a>', '<a class="nav__link" href="#experience">Expérience</a>'),
-    ('<a class="nav__link" href="#skills">Skills</a>', '<a class="nav__link" href="#skills">Compétences</a>'),
-    ('<a class="big" href="#experience"><span><em>Experience</em></span></a>', '<a class="big" href="#experience"><span><em>Expérience</em></span></a>'),
-    ('<a class="big" href="#skills"><span>Skills</span></a>', '<a class="big" href="#skills"><span>Compétences</span></a>'),
     ('aria-label="Resume introduction"', 'aria-label="Présentation du CV"'),
     ('Marketing that <em>moves numbers.</em>', 'Un marketing qui <em>fait bouger les chiffres.</em>'),
     ('Marketing specialist with 3+ years in performance marketing, lead generation and paid media across 10+ European markets, in B2B and B2C.',
@@ -445,11 +439,11 @@ def localise_paths(html, page):
 
 # English page -> the translation lists it needs (COMMON is added to every page)
 PAGES = [
-    ("index.html", [INDEX, [TITLE_IMI, TITLE_MASS, TITLE_HENKEL], GLANCE_IMI, GLANCE_MASS, GLANCE_HENKEL, CTA]),
+    ("index.html", [INDEX, [TITLE_IMI, TITLE_MASS, TITLE_HENKEL], GLANCE_IMI, GLANCE_MASS, GLANCE_HENKEL, CTA, FOOTER_BIG]),
     ("resume.html", [RESUME]),
-    ("work/imi-lead-generation.html", [WORK_IMI, GLANCE, GLANCE_IMI, [TITLE_IMI, TITLE_MASS], CASE, CTA]),
-    ("work/mass-analytics-paid-media.html", [WORK_MASS, GLANCE, GLANCE_MASS, [TITLE_MASS, TITLE_HENKEL], CASE, CTA]),
-    ("work/henkel-persil-brand-activation.html", [WORK_HENKEL, GLANCE, GLANCE_HENKEL, [TITLE_HENKEL, TITLE_IMI], CASE, CTA]),
+    ("work/imi-lead-generation.html", [WORK_IMI, GLANCE, GLANCE_IMI, [TITLE_IMI, TITLE_MASS], CASE, FOOTER_BIG]),
+    ("work/mass-analytics-paid-media.html", [WORK_MASS, GLANCE, GLANCE_MASS, [TITLE_MASS, TITLE_HENKEL], CASE, FOOTER_BIG]),
+    ("work/henkel-persil-brand-activation.html", [WORK_HENKEL, GLANCE, GLANCE_HENKEL, [TITLE_HENKEL, TITLE_IMI], CASE, FOOTER_BIG]),
 ]
 
 
