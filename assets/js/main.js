@@ -70,17 +70,49 @@
   /* ---------------------------------------------------------------------
      Theme (light / dark) — initial value is set inline in <head>
      --------------------------------------------------------------------- */
+  // The saved choice lives in localStorage and, as a fallback for browsers or
+  // embeds that block storage, in window.name (kept across same-tab page loads).
+  const savedTheme = () => {
+    let t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t !== "dark" && t !== "light") {
+      const m = /(?:^|;)theme=(dark|light)/.exec(window.name || "");
+      t = m && m[1];
+    }
+    return t;
+  };
+  const systemTheme = () =>
+    window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const applyTheme = (t) => {
+    html.dataset.theme = t;
+    const meta = $('meta[name="theme-color"]');
+    if (meta) meta.content = t === "dark" ? "#11151b" : "#f6f4ef";
+    $$("[data-theme-toggle]").forEach((b) => b.setAttribute("aria-pressed", t === "dark" ? "true" : "false"));
+  };
+  const saveTheme = (t) => {
+    try { localStorage.setItem("theme", t); } catch (e) {}
+    try { window.name = (window.name || "").replace(/(?:^|;)theme=(dark|light)/, "") + ";theme=" + t; } catch (e) {}
+  };
+  applyTheme(savedTheme() || systemTheme());
   $$("[data-theme-toggle]").forEach((btn) =>
     btn.addEventListener("click", () => {
       const next = html.dataset.theme === "dark" ? "light" : "dark";
-      html.dataset.theme = next;
-      try {
-        localStorage.setItem("theme", next);
-      } catch (e) {}
-      const meta = $('meta[name="theme-color"]');
-      if (meta) meta.content = next === "dark" ? "#11151b" : "#f6f4ef";
+      applyTheme(next);
+      saveTheme(next);
     })
   );
+  // Back/forward cache restores the page as it was: re-read the saved choice.
+  window.addEventListener("pageshow", () => applyTheme(savedTheme() || systemTheme()));
+  // Another tab changed the theme.
+  window.addEventListener("storage", (e) => {
+    if (e.key === "theme" && (e.newValue === "dark" || e.newValue === "light")) applyTheme(e.newValue);
+  });
+  // Follow the system setting while the visitor has not chosen.
+  if (window.matchMedia) {
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => { if (!savedTheme()) applyTheme(systemTheme()); };
+    if (mq.addEventListener) mq.addEventListener("change", onChange);
+  }
 
   /* ---------------------------------------------------------------------
      Split text into words for staggered reveals
