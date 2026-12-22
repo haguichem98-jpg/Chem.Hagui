@@ -38,13 +38,6 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Page transition curtain -->
-  <div class="curtain" aria-hidden="true">
-    <div class="curtain__panel curtain__panel--2"></div>
-    <div class="curtain__panel curtain__panel--1"></div>
-    <div class="curtain__label"><span>Portfolio</span></div>
-  </div>
-  <div class="progress" aria-hidden="true"></div>
 
   <!-- Navigation -->
   <header class="nav">
@@ -63,7 +56,7 @@
       <div class="nav__actions">
         <div class="lang" role="group" aria-label="Language">
           <a href="index.html" lang="en" aria-current="true">EN</a>
-          <a href="fr/index.html" lang="fr" hreflang="fr" data-transition="Français">FR</a>
+          <a href="fr/index.html" lang="fr" hreflang="fr">FR</a>
         </div>
         <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
           <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -84,7 +77,7 @@
     <div class="mobile-menu__foot">
       <div class="lang" role="group" aria-label="Language">
         <a href="index.html" lang="en" aria-current="true">EN</a>
-        <a href="fr/index.html" lang="fr" hreflang="fr" data-transition="Français">FR</a>
+        <a href="fr/index.html" lang="fr" hreflang="fr">FR</a>
       </div>
 
       <a href="mailto:haguichem98@gmail.com">haguichem98@gmail.com</a>
@@ -97,24 +90,24 @@
     <section class="hero" aria-label="Introduction">
       <div class="container hero__content">
         <div class="hero__text">
-          <h1 class="hero__title" data-split>Marketing that <em>moves numbers.</em></h1>
-          <p class="hero__sub" data-reveal style="--d: 0.15s">
+          <h1 class="hero__title">Marketing that <em>moves numbers.</em></h1>
+          <p class="hero__sub">
             <strong>B2B performance marketing specialist</strong><br />
             I build lead generation and paid media campaigns that turn budget into pipeline. 3+ years across B2B and B2C, 10+ European markets, tested and optimised until the numbers move.
           </p>
-          <div class="hero__actions" data-reveal style="--d: 0.25s">
+          <div class="hero__actions">
             <a href="#work" class="btn">
               See my work
               <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
             </a>
-            <a href="resume.html" class="btn btn--ghost" data-transition="Resume">
+            <a href="resume.html" class="btn btn--ghost">
               View resume
               <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
             </a>
           </div>
         </div>
 
-        <div class="hero__visual" data-reveal="scale" style="--d: 0.1s">
+        <div class="hero__visual">
           <div class="hero__portrait">
             <div class="hero__frame"><img src="assets/img/chem-headshot.webp" width="437" height="500" alt="Chem Hagui, B2B performance marketing specialist in Amsterdam" fetchpriority="high" /></div>
           </div>
@@ -122,23 +115,23 @@
       </div>
     </section>
 
-    <!-- ================= ABOUT ================= -->
+    <!-- ================= WORK ================= -->
     <section class="section" id="work" style="padding-bottom: clamp(30px, 4vw, 60px)">
       <div class="container">
         <div class="section-head section-head--split">
           <div>
-            <h2 class="h2" data-split>Case studies that <em class="accent">moved the numbers</em></h2>
+            <h2 class="h2">Case studies that <em class="accent">moved the numbers</em></h2>
           </div>
-          <p class="lead" data-reveal style="max-width: 380px">Three campaigns across industrial B2B, SaaS and FMCG. Each owned end to end, from strategy to reporting.</p>
+          <p class="lead" style="max-width: 380px">Three campaigns across industrial B2B, SaaS and FMCG. Each owned end to end, from strategy to reporting.</p>
         </div>
 
-        <div class="case-cards" data-stagger="0.08">
-          <article class="case-card" data-reveal>
+        <div class="case-cards">
+          <article class="case-card">
             <div class="case-card__media">
               <img src="assets/img/imi-landing.webp" width="702" height="448" loading="lazy" alt="IMI Food and Beverage landing page built from scratch" />
             </div>
             <div class="case-card__body">
-              <h3 class="case-card__title"><a class="case-card__link" href="work/imi-lead-generation.html" data-transition="IMI">B2B Lead Generation <em>with LinkedIn Ads</em></a></h3>
+              <h3 class="case-card__title"><a class="case-card__link" href="work/imi-lead-generation.html">B2B Lead Generation <em>with LinkedIn Ads</em></a></h3>
               <div class="case-card__results">
                 <p class="case-card__hero"><b>60+</b><span>Qualified leads generated</span></p>
                 <ul class="case-card__more">
@@ -151,12 +144,12 @@
               </span>
             </div>
           </article>
-          <article class="case-card" data-reveal>
+          <article class="case-card">
             <div class="case-card__media">
               <img src="assets/img/mass-framework.webp" width="713" height="400" loading="lazy" alt="Paid Ads Strategy framework: campaign elements, channel selection, frequency and scheduling, content revamping" />
             </div>
             <div class="case-card__body">
-              <h3 class="case-card__title"><a class="case-card__link" href="work/mass-analytics-paid-media.html" data-transition="MASS Analytics">First Paid Media Strategy: <em>+84% Demo Requests</em></a></h3>
+              <h3 class="case-card__title"><a class="case-card__link" href="work/mass-analytics-paid-media.html">First Paid Media Strategy: <em>+84% Demo Requests</em></a></h3>
               <div class="case-card__results">
                 <p class="case-card__hero"><b>+84%</b><span>Demo requests</span></p>
                 <ul class="case-card__more">
@@ -169,12 +162,12 @@
               </span>
             </div>
           </article>
-          <article class="case-card" data-reveal>
+          <article class="case-card">
             <div class="case-card__media">
               <img src="assets/img/persil-hero.webp" width="451" height="455" loading="lazy" alt="Persil Deep Clean eCoupon visual: 2 euro discount, mother and child" />
             </div>
             <div class="case-card__body">
-              <h3 class="case-card__title"><a class="case-card__link" href="work/henkel-persil-brand-activation.html" data-transition="Henkel · Persil">Persil Social &amp; Search <em>Campaigns across Benelux</em></a></h3>
+              <h3 class="case-card__title"><a class="case-card__link" href="work/henkel-persil-brand-activation.html">Persil Social &amp; Search <em>Campaigns across Benelux</em></a></h3>
               <div class="case-card__results">
                 <p class="case-card__hero"><b>40.35%</b><span>Video view rate (VTR)</span><small>Pinterest</small></p>
                 <ul class="case-card__more">
@@ -192,19 +185,19 @@
     </section>
 
 
-    <!-- ================= WORK INDEX ================= -->
+    <!-- ================= ABOUT ================= -->
     <section class="section about" id="about">
       <div class="container">
         <div class="about__grid">
           <div class="about__aside">
-            <h2 class="about__quote" data-split>I don't wait to be handed a playbook. <em>I build one.</em></h2>
+            <h2 class="about__quote">I don't wait to be handed a playbook. <em>I build one.</em></h2>
           </div>
           <div>
             <p class="about__text">
               Over 3 years, I've run campaigns across 10+ European markets: Europe-wide lead generation at IMI, the first paid media strategy at a B2B SaaS company, and product launches at Henkel. I own campaigns end to end, from strategy to reporting, and I'm looking for the next team where I can do the same.
             </p>
-            <div style="margin-top: 36px" data-reveal>
-              <a href="resume.html" class="link-arrow" data-transition="Resume">Read the full resume
+            <div style="margin-top: 36px">
+              <a href="resume.html" class="link-arrow">Read the full resume
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
               </a>
             </div>

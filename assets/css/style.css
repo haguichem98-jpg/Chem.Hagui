@@ -320,13 +320,6 @@ body::after {
   opacity: 0.025;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-@keyframes grain {
-  0%, 100% { transform: translate(0, 0); }
-  20% { transform: translate(-5%, 3%); }
-  40% { transform: translate(3%, -6%); }
-  60% { transform: translate(-7%, 2%); }
-  80% { transform: translate(5%, 5%); }
-}
 
 /* ---------- Layout helpers ---------- */
 .container {
@@ -550,91 +543,6 @@ em.serif {
   transform: translate(3px, -3px);
 }
 
-/* ---------- Page transition curtain ---------- */
-.curtain {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  pointer-events: none;
-  display: grid;
-  place-items: center;
-}
-.curtain__panel {
-  position: absolute;
-  inset: 0;
-  background: var(--wine);
-  transform: translateY(0);
-  border-radius: 0;
-}
-.curtain__panel--2 {
-  background: var(--wine-deep);
-}
-.curtain__label {
-  position: relative;
-  z-index: 2;
-  font-family: var(--serif);
-  font-size: var(--fs-h2);
-  color: #fff;
-  overflow: hidden;
-  line-height: var(--lh-heading);
-}
-.curtain__label span {
-  display: block;
-  font-style: italic;
-}
-/* intro: panels leave upward */
-.is-loaded .curtain__panel {
-  transform: translateY(-101%);
-  border-radius: 0 0 50% 50% / 0 0 12vh 12vh;
-  transition: transform 0.55s var(--ease-out), border-radius 0.55s var(--ease-out);
-}
-.is-loaded .curtain__panel--1 {
-  transition-delay: 0.05s;
-}
-.is-loaded .curtain__label span {
-  transform: translateY(-110%);
-  transition: transform 0.35s var(--ease-out);
-}
-/* exit: panels come in from bottom */
-.is-leaving .curtain {
-  pointer-events: all;
-}
-/* The page navigates after 300 ms, so both panels must be in place by then. */
-.is-leaving .curtain__panel {
-  transform: translateY(0);
-  border-radius: 0;
-  transition: transform 0.26s var(--ease-out), border-radius 0.26s var(--ease-out);
-}
-.is-leaving .curtain__panel--1 {
-  transition-delay: 0.03s;
-}
-.is-leaving .curtain__label span {
-  transform: translateY(0);
-  transition: transform 0.22s var(--ease-out) 0.06s;
-}
-.curtain--prep .curtain__panel {
-  transform: translateY(101%) !important;
-  border-radius: 50% 50% 0 0 / 12vh 12vh 0 0 !important;
-  transition: none !important;
-}
-.curtain--prep .curtain__label span {
-  transform: translateY(110%) !important;
-  transition: none !important;
-}
-
-/* ---------- Scroll progress ---------- */
-.progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  z-index: 9000;
-  transform-origin: left;
-  transform: scaleX(0);
-  background: linear-gradient(90deg, var(--rose), var(--wine));
-}
-
 /* ---------- Navigation ---------- */
 .nav {
   position: fixed;
@@ -795,12 +703,12 @@ em.serif {
   padding: 110px var(--gutter) 40px;
   background: var(--wine);
   color: #fff;
-  clip-path: circle(0% at calc(100% - 50px) 50px);
-  transition: clip-path 0.8s var(--ease-in-out);
+  opacity: 0;
+  transition: opacity 0.3s ease-out, visibility 0.3s;
   visibility: hidden;
 }
 .menu-open .mobile-menu {
-  clip-path: circle(150% at calc(100% - 50px) 50px);
+  opacity: 1;
   visibility: visible;
 }
 .mobile-menu a.big {
@@ -809,14 +717,6 @@ em.serif {
   font-size: var(--fs-h2);
   line-height: var(--lh-heading);
   overflow: hidden;
-}
-.mobile-menu a.big span {
-  display: inline-block;
-  transform: translateY(110%);
-  transition: transform 0.7s var(--ease-out);
-}
-.menu-open .mobile-menu a.big span {
-  transform: translateY(0);
 }
 .mobile-menu__foot {
   margin-top: 40px;
@@ -875,100 +775,17 @@ em.serif {
   }
 }
 
-/* ---------- Reveal animations ---------- */
-[data-reveal] {
+/* ---------- One short fade-in on sections (added by main.js) ---------- */
+.fade {
   opacity: 0;
-  transform: translateY(28px);
-  filter: blur(8px);
-  transition: opacity 1.2s var(--ease-out), transform 1.2s var(--ease-out), filter 1.2s var(--ease-out);
-  transition-delay: var(--d, 0s);
+  transition: opacity 0.3s ease-out;
 }
-[data-reveal="left"] {
-  transform: translateX(-50px);
-}
-[data-reveal="right"] {
-  transform: translateX(50px);
-}
-[data-reveal="scale"] {
-  transform: scale(0.92);
-}
-@media (max-width: 860px) {
-  [data-reveal="left"],
-  [data-reveal="right"] {
-    transform: translateY(40px);
-  }
+.fade.is-in {
+  opacity: 1;
 }
 main {
   overflow-x: clip;
 }
-/* "clip" reveal: a cover panel wipes away (kept off the element itself, because
-   a clip-path on the observed element would stop IntersectionObserver firing) */
-[data-reveal="clip"] {
-  opacity: 1;
-  transform: none;
-  filter: none;
-  position: relative;
-}
-[data-reveal="clip"]::before {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  z-index: 5;
-  background: var(--cream);
-  transform-origin: top;
-  transition: transform 1.25s var(--ease-in-out);
-  transition-delay: var(--d, 0s);
-  pointer-events: none;
-}
-[data-reveal="clip"] > * {
-  transform: scale(1.06);
-  transition: transform 1.6s var(--ease-out);
-  transition-delay: var(--d, 0s);
-}
-[data-reveal="clip"].is-in::before {
-  transform: scaleY(0);
-}
-[data-reveal="clip"].is-in > * {
-  transform: none;
-}
-[data-reveal].is-in {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-/* The first screen settles a little faster than content further down. */
-.hero [data-reveal],
-.r-hero [data-reveal],
-.hero .split .w > span,
-.r-hero .split .w > span {
-  transition-duration: 0.9s;
-}
-.hero .split .w > span,
-.r-hero .split .w > span {
-  transition-delay: calc(var(--i) * 0.035s + var(--d, 0s));
-}
-
-
-/* split words */
-.split .w {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-.split .w > span {
-  display: inline-block;
-  transform: translateY(100%);
-  opacity: 0;
-  transition: transform 1.2s var(--ease-out), opacity 1.2s var(--ease-out);
-  transition-delay: calc(var(--i) * 0.06s + var(--d, 0s));
-}
-.split.is-in .w > span {
-  transform: none;
-  opacity: 1;
-}
-
 
 /* ==========================================================================
    PORTFOLIO PAGE
@@ -1037,40 +854,6 @@ main {
   object-fit: cover;
   object-position: center 12%;
   border-radius: var(--radius);
-}
-.scroll-hint {
-  position: absolute;
-  left: 50%;
-  bottom: 96px;
-  z-index: 5;
-  transform: translateX(-50%);
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  font-size: var(--fs-small);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
-}
-.scroll-hint i {
-  display: block;
-  width: 1px;
-  height: 48px;
-  background: rgba(255, 255, 255, 0.25);
-  position: relative;
-  overflow: hidden;
-}
-.scroll-hint i::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #fff;
-  animation: scrollLine 2s var(--ease-in-out) infinite;
-}
-@keyframes scrollLine {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100%); }
 }
 /* Mobile hero: a small portrait sits above the headline, so the face is in
    the first screen on phones. */
@@ -2099,7 +1882,7 @@ main {
   color: var(--wine);
 }
 /* Back-to-top button: always visible, above content, below the mobile
-   menu (7900), nav, lightbox and curtain. */
+   menu (7900), nav and lightbox. */
 .back-to-top {
   position: fixed;
   right: 20px;
@@ -2352,13 +2135,6 @@ main {
   border-radius: 2px;
   overflow: hidden;
 }
-.timeline__line i {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, var(--rose), var(--wine));
-  transform-origin: top;
-  transform: scaleY(var(--p, 0));
-}
 .job {
   position: relative;
   display: grid;
@@ -2383,13 +2159,8 @@ main {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--cream);
-  border: 2px solid var(--line-strong);
-  transition: background 0.5s, border-color 0.5s, transform 0.5s var(--ease-spring);
-}
-.job.is-in::before {
   background: var(--wine);
-  border-color: var(--wine);
+  border: 2px solid var(--wine);
   box-shadow: 0 0 0 6px rgba(51, 85, 122, 0.15);
 }
 .job__period {
@@ -3118,31 +2889,6 @@ a.contact-item:hover,
     transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
-  [data-reveal],
-  .split .w > span {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    clip-path: none !important;
-  }
-  [data-reveal="clip"]::before {
-    display: none;
-  }
-}
-
-/* No-JS fallback: show everything */
-.no-js [data-reveal],
-.no-js .split .w > span {
-  opacity: 1;
-  transform: none;
-  filter: none;
-  clip-path: none;
-}
-.no-js [data-reveal="clip"]::before {
-  display: none;
-}
-.no-js .curtain {
-  display: none;
 }
 
 /* ---------- Smooth scrolling (Lenis) ---------- */

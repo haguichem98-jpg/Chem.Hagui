@@ -66,8 +66,7 @@ INDEX = [
     ('alt="IMI Food and Beverage landing page built from scratch"', 'alt="Landing page Food and Beverage d\'IMI créée de zéro"'),
     ('alt="Paid Ads Strategy framework: campaign elements, channel selection, frequency and scheduling, content revamping"', 'alt="Cadre de la stratégie publicitaire : éléments de campagne, choix des canaux, fréquence et calendrier, refonte des contenus"'),
     ('alt="Persil Deep Clean eCoupon visual: 2 euro discount, mother and child"', 'alt="Visuel e-coupon Persil Deep Clean : 2 euros de réduction, une mère et son enfant"'),
-    ('data-transition="Resume"', 'data-transition="CV"'),
-    ('<h1 class="hero__title" data-split>Marketing that <em>moves numbers.</em>', '<h1 class="hero__title" data-split>Un marketing qui <em>fait bouger les chiffres.</em>'),
+    ('<h1 class="hero__title">Marketing that <em>moves numbers.</em>', '<h1 class="hero__title">Un marketing qui <em>fait bouger les chiffres.</em>'),
     ('<span>Qualified leads per event at IMI</span>', '<span>Leads qualifiés par événement chez IMI</span>'),
     ('<span>Engagement growth across paid and social campaigns</span>', "<span>Croissance de l'engagement sur les campagnes payantes et sociales</span>"),
     ('<span>Brand CRMs managed</span>', '<span>CRM de marques gérés</span>'),
@@ -167,10 +166,10 @@ WORK_IMI = [
     ('<p class="result__label">Average CTR</p>', '<p class="result__label">CTR moyen</p>'),
     ('<p class="result__label">Campaign impressions</p>', '<p class="result__label">Impressions de campagne</p>'),
     ('<p class="result__label">Budget managed</p>', '<p class="result__label">Budget géré</p>'),
-    ('data-count="4.2" data-decimals="1" data-suffix="%">4.2%', 'data-count="4.2" data-decimals="1" data-suffix=" %">4,2 %'),
-    ('data-count="0.5" data-decimals="1" data-suffix="%">0.5%', 'data-count="0.5" data-decimals="1" data-suffix=" %">0,5 %'),
-    ('data-count="85" data-suffix="k+">85k+', 'data-count="85" data-suffix="k+">85k+'),
-    ('data-count="20" data-prefix="€" data-suffix="k">€20k', 'data-count="20" data-suffix=" k€">20 k€'),
+    ('result__num">4.2%', 'result__num">4,2 %'),
+    ('result__num">0.5%', 'result__num">0,5 %'),
+    ('result__num">85k+', 'result__num">85k+'),
+    ('result__num">€20k', 'result__num">20 k€'),
 ]
 
 # ---------------------------------------------------------------------------
@@ -210,10 +209,10 @@ WORK_MASS = [
     ('<p class="result__label">Website users</p>', '<p class="result__label">Utilisateurs du site</p>'),
     ('<p class="result__label">Demo requests from Paid Search</p>', '<p class="result__label">Demandes de démo issues du Search payant</p>'),
     ('<p class="result__label">Demo requests from LinkedIn Ads</p>', '<p class="result__label">Demandes de démo issues de LinkedIn Ads</p>'),
-    ('data-prefix="+" data-suffix="%">+84%', 'data-prefix="+" data-suffix=" %">+84 %'),
-    ('data-prefix="+" data-suffix="%">+164%', 'data-prefix="+" data-suffix=" %">+164 %'),
-    ('data-count="31" data-suffix="%">31%', 'data-count="31" data-suffix=" %">31 %'),
-    ('data-count="22" data-suffix="%">22%', 'data-count="22" data-suffix=" %">22 %'),
+    ('result__num">+84%', 'result__num">+84 %'),
+    ('result__num">+164%', 'result__num">+164 %'),
+    ('result__num">31%', 'result__num">31 %'),
+    ('result__num">22%', 'result__num">22 %'),
 ]
 
 # ---------------------------------------------------------------------------
@@ -223,7 +222,7 @@ WORK_HENKEL = [
     ('Persil Social &amp; Search Campaigns Case Study: Henkel', 'Campagnes social &amp; search Persil : cas Henkel'),
     ('content="Persil (Henkel) online campaigns across social, search, eCoupons and influencers in Benelux: 40% VTR on Pinterest, in Dutch and French."',
      'content="Campagnes en ligne Persil (Henkel) au Benelux : social, search, e-coupons et influence. 40 % de VTR sur Pinterest, en néerlandais et en français."'),
-    ('data-count="31" data-suffix="%">31%', 'data-count="31" data-suffix=" %">31 %'),
+    ('result__num">31%', 'result__num">31 %'),
     ('<div><dt>Brand</dt><dd>Persil · FMCG · Benelux</dd></div>', '<div><dt>Marque</dt><dd>Persil · Grande consommation · Benelux</dd></div>'),
     ('<div><dt>Channels</dt><dd>Social · Search · eCoupons · Influencers</dd></div>', '<div><dt>Canaux</dt><dd>Social · Search · e-coupons · Influence</dd></div>'),
     ('<div><dt>Audiences</dt><dd>Dutch &amp; French-speaking</dd></div>', '<div><dt>Audiences</dt><dd>Néerlandophones &amp; francophones</dd></div>'),
@@ -252,13 +251,13 @@ WORK_HENKEL = [
     ('<p class="result__label">of NL target audience reached</p>', '<p class="result__label">de l\'audience cible NL atteinte</p>'),
     ('<p class="result__label">of FR target audience reached</p>', '<p class="result__label">de l\'audience cible FR atteinte</p>'),
     ('<p class="result__label">Estimated ad recall lift</p>', '<p class="result__label">Hausse estimée de la mémorisation publicitaire</p>'),
-    ('data-count="1.47" data-decimals="2" data-prefix="€">€1.47', 'data-count="1.47" data-decimals="2" data-suffix=" €">1,47 €'),
-    ('data-count="1.75" data-decimals="2" data-prefix="€">€1.75', 'data-count="1.75" data-decimals="2" data-suffix=" €">1,75 €'),
-    ('data-count="40.35" data-decimals="2" data-suffix="%">40.35%', 'data-count="40.35" data-decimals="2" data-suffix=" %">40,35 %'),
-    ('data-count="40.7" data-decimals="1" data-suffix="%">40.7%', 'data-count="40.7" data-decimals="1" data-suffix=" %">40,7 %'),
-    ('data-count="39" data-suffix="%">39%', 'data-count="39" data-suffix=" %">39 %'),
-    ('data-count="6.99" data-decimals="2" data-suffix="%">6.99%', 'data-count="6.99" data-decimals="2" data-suffix=" %">6,99 %'),
-    ('data-count="26" data-suffix="%">26%', 'data-count="26" data-suffix=" %">26 %'),
+    ('result__num">€1.47', 'result__num">1,47 €'),
+    ('result__num">€1.75', 'result__num">1,75 €'),
+    ('result__num">40.35%', 'result__num">40,35 %'),
+    ('result__num">40.7%', 'result__num">40,7 %'),
+    ('result__num">39%', 'result__num">39 %'),
+    ('result__num">6.99%', 'result__num">6,99 %'),
+    ('result__num">26%', 'result__num">26 %'),
 ]
 
 
@@ -333,12 +332,12 @@ RESUME = [
     ('<h3 class="edu-card__deg">BBA Marketing &amp; Business Analytics</h3>', '<h3 class="edu-card__deg">BBA Marketing &amp; Business Analytics</h3>'),
     ('<p class="edu-card__place">Tunis, Tunisia</p>', '<p class="edu-card__place">Tunis, Tunisie</p>'),
     ('Marketing, analytics <em class="accent">and CRM</em>', 'Marketing, analytics <em class="accent">et CRM</em>'),
-    ('<li data-reveal>Lead &amp; Demand Generation <span>01</span></li>', '<li data-reveal>Génération de leads &amp; de demande <span>01</span></li>'),
-    ('<li data-reveal>CRM Management <span>02</span></li>', '<li data-reveal>Gestion du CRM <span>02</span></li>'),
-    ('<li data-reveal>Paid Advertising <span>03</span></li>', '<li data-reveal>Publicité payante <span>03</span></li>'),
-    ('<li data-reveal>Web &amp; Social Analytics <span>04</span></li>', '<li data-reveal>Analytics web &amp; social <span>04</span></li>'),
-    ('<li data-reveal>Data Management &amp; Analytics <span>05</span></li>', '<li data-reveal>Gestion &amp; analyse de données <span>05</span></li>'),
-    ('<li data-reveal>Brand &amp; Content Strategy <span>06</span></li>', '<li data-reveal>Stratégie de marque &amp; de contenu <span>06</span></li>'),
+    ('<li>Lead &amp; Demand Generation <span>01</span></li>', '<li>Génération de leads &amp; de demande <span>01</span></li>'),
+    ('<li>CRM Management <span>02</span></li>', '<li>Gestion du CRM <span>02</span></li>'),
+    ('<li>Paid Advertising <span>03</span></li>', '<li>Publicité payante <span>03</span></li>'),
+    ('<li>Web &amp; Social Analytics <span>04</span></li>', '<li>Analytics web &amp; social <span>04</span></li>'),
+    ('<li>Data Management &amp; Analytics <span>05</span></li>', '<li>Gestion &amp; analyse de données <span>05</span></li>'),
+    ('<li>Brand &amp; Content Strategy <span>06</span></li>', '<li>Stratégie de marque &amp; de contenu <span>06</span></li>'),
     ('</svg>Paid media</h4>', '</svg>Médias payants</h4>'),
     ('</svg>CRM &amp; automation</h4>', '</svg>CRM &amp; automatisation</h4>'),
     ('</svg>Data &amp; code</h4>', '</svg>Data &amp; code</h4>'),
@@ -400,8 +399,8 @@ def localise_paths(html, page):
     up = "../" * page.count("/")            # "" for root pages, "../" for work/
     # language switch: EN -> the English page, FR is the current page
     html = html.replace(f'<a href="{name}" lang="en" aria-current="true">EN</a>',
-                        f'<a href="../{up}{page}" lang="en" hreflang="en" data-transition="English">EN</a>')
-    html = html.replace(f'<a href="{up}fr/{page}" lang="fr" hreflang="fr" data-transition="Français">FR</a>',
+                        f'<a href="../{up}{page}" lang="en" hreflang="en">EN</a>')
+    html = html.replace(f'<a href="{up}fr/{page}" lang="fr" hreflang="fr">FR</a>',
                         f'<a href="{name}" lang="fr" aria-current="true">FR</a>')
     html = re.sub(r'(href|src|data-preview|data-full)="' + re.escape(up) + r'(assets/|star-catcher/)',
                   lambda m: f'{m.group(1)}="../{up}{m.group(2)}', html)

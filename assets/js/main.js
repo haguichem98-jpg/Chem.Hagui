@@ -113,162 +113,27 @@
   }
 
   /* ---------------------------------------------------------------------
-     Split text into words for staggered reveals
+     One short fade-in on sections as they come into view (none with
+     reduced motion or without IntersectionObserver)
      --------------------------------------------------------------------- */
-  function splitWords(el) {
-    let i = 0;
-    const walk = (node) => {
-      Array.from(node.childNodes).forEach((child) => {
-        if (child.nodeType === 3) {
-          const parts = child.textContent.split(/(\s+)/);
-          const frag = document.createDocumentFragment();
-          parts.forEach((part) => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) {
-              frag.appendChild(document.createTextNode(" "));
-              return;
-            }
-            const w = document.createElement("span");
-            w.className = "w";
-            const inner = document.createElement("span");
-            inner.textContent = part;
-            inner.style.setProperty("--i", i++);
-            w.appendChild(inner);
-            frag.appendChild(w);
-          });
-          child.replaceWith(frag);
-        } else if (child.nodeType === 1 && child.tagName !== "svg" && child.tagName !== "BR") {
-          walk(child);
-        }
-      });
-    };
-    walk(el);
-    el.classList.add("split");
-  }
-  $$("[data-split]").forEach(splitWords);
-
-  /* ---------------------------------------------------------------------
-     Page transitions (curtain)
-     --------------------------------------------------------------------- */
-  const curtain = $(".curtain");
-  const curtainLabel = curtain && $(".curtain__label span", curtain);
-
-  function reveal() {
-    html.classList.add("is-loaded");
-    html.classList.remove("is-leaving");
-    // Start the reveals on the next frame, while the curtain lifts away.
-    requestAnimationFrame(() => {
-      html.classList.add("is-ready");
-      startObservers();
-    });
-  }
-
-  let started = false;
-  function boot() {
-    if (started) return;
-    started = true;
-    const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    // Show the page as soon as the fonts are in (or after 800 ms at most).
-    Promise.race([fontsReady, new Promise((r) => setTimeout(r, 800))]).then(reveal);
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-  else boot();
-
-  // Returning with the back button (bfcache) — make sure the page is visible
-  window.addEventListener("pageshow", (e) => {
-    if (e.persisted) {
-      curtain && curtain.classList.remove("curtain--prep");
-      reveal();
-    }
-  });
-
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest("a");
-    if (!a || !curtain) return;
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (a.target === "_blank" || a.hasAttribute("download")) return;
-    const href = a.getAttribute("href");
-    if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
-    const url = new URL(a.href, location.href);
-    if (url.origin !== location.origin) return;
-    // same page + hash → let the browser scroll
-    if (url.pathname.replace(/index\.html$/, "") === location.pathname.replace(/index\.html$/, "") && url.hash) return;
-    e.preventDefault();
-    closeMenu();
-    if (curtainLabel) curtainLabel.textContent = a.dataset.transition || "Chem Hagui";
-    if (reduceMotion) {
-      location.href = url.href;
-      return;
-    }
-    curtain.classList.add("curtain--prep");
-    html.classList.remove("is-loaded");
-    void curtain.offsetWidth; // reflow
-    html.classList.add("is-leaving");
-    curtain.classList.remove("curtain--prep");
-    setTimeout(() => (location.href = url.href), 300);
-  });
-
-  /* ---------------------------------------------------------------------
-     Reveal on scroll + counters
-     --------------------------------------------------------------------- */
-  function animateCount(el) {
-    const target = parseFloat(el.dataset.count);
-    const decimals = parseInt(el.dataset.decimals || "0", 10);
-    const prefix = el.dataset.prefix || "";
-    const suffix = el.dataset.suffix || "";
-    const fmt = (v) => prefix + v.toFixed(decimals) + suffix;
-    if (reduceMotion) {
-      el.textContent = fmt(target);
-      return;
-    }
-    const dur = 1900;
-    const t0 = performance.now();
-    const tick = (now) => {
-      const p = clamp((now - t0) / dur, 0, 1);
-      const eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
-      el.textContent = fmt(target * eased);
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
-
-  // counters start from zero and count up when they scroll into view
-  if ("IntersectionObserver" in window && !reduceMotion) {
-    $$("[data-count]").forEach((el) => {
-      const d = parseInt(el.dataset.decimals || "0", 10);
-      el.textContent = (el.dataset.prefix || "") + (0).toFixed(d) + (el.dataset.suffix || "");
-    });
-  }
-
-  function startObservers() {
-    if (!("IntersectionObserver" in window)) {
-      $$("[data-reveal], [data-split], .job").forEach((el) => el.classList.add("is-in"));
-      $$("[data-count]").forEach(animateCount);
-      return;
-    }
+  if (!reduceMotion && "IntersectionObserver" in window) {
     const io = new IntersectionObserver(
-      (entries) => {
+      (entries) =>
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          const el = entry.target;
-          el.classList.add("is-in");
-          if (el.dataset.count) animateCount(el);
-          io.unobserve(el);
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }),
+      { threshold: 0.05 }
     );
-    $$("[data-reveal], [data-split], [data-count], .job").forEach((el) => io.observe(el));
-
-    // auto-stagger children of [data-stagger]
-    $$("[data-stagger]").forEach((group) => {
-      const step = parseFloat(group.dataset.stagger) || 0.08;
-      $$(":scope > [data-reveal]", group).forEach((child, i) => child.style.setProperty("--d", `${i * step}s`));
+    $$("main > section, main > article, main > nav").forEach((el) => {
+      el.classList.add("fade");
+      io.observe(el);
     });
   }
 
   /* ---------------------------------------------------------------------
-     Scroll-linked effects (one rAF loop)
+     Scrolling: smooth scroll, back to top, nav hides while reading
      --------------------------------------------------------------------- */
   /* Smooth, inertial scrolling (Lenis, self-hosted in assets/js/vendor) */
   let lenis = null;
@@ -328,46 +193,18 @@
     });
   }
 
-  const rings = $$(".oval__ring");
-  const progress = $(".progress");
   const nav = $(".nav");
-  const parallaxEls = $$("[data-parallax]");
-  const timeline = $(".timeline");
   var lastY = window.scrollY;
   var ticking = false;
 
   function onScroll() {
     const y = window.scrollY;
-    const vh = window.innerHeight;
-    const max = document.documentElement.scrollHeight - vh;
-
-    if (progress) progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-
     if (nav && !html.classList.contains("menu-open")) {
       if (y > 220 && y > lastY + 4) nav.classList.add("is-hidden");
       else if (y < lastY - 4 || y < 220) nav.classList.remove("is-hidden");
     }
     lastY = y;
 
-    if (!reduceMotion) {
-      parallaxEls.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > vh + 200) return;
-        const speed = parseFloat(el.dataset.parallax) || 0.1;
-        const center = r.top + r.height / 2 - vh / 2;
-        el.style.transform = `translate3d(0, ${(-center * speed).toFixed(1)}px, 0)`;
-      });
-    }
-
-    rings.forEach((r) => r.style.setProperty("--rot", `${(y * 0.12) % 360}deg`));
-
-    if (timeline) {
-      const r = timeline.getBoundingClientRect();
-      const p = clamp((vh * 0.6 - r.top) / r.height, 0, 1);
-      timeline.style.setProperty("--p", p.toFixed(3));
-      const line = $(".timeline__line i", timeline);
-      if (line) line.style.transform = `scaleY(${p})`;
-    }
     ticking = false;
   }
   window.addEventListener(
