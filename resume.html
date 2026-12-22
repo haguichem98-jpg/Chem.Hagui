@@ -99,35 +99,13 @@
     <!-- ================= HERO ================= -->
     <section class="r-hero" aria-label="Resume introduction">
       <div class="container">
-        <div class="r-hero__grid">
-          <div>
-            <h1 class="r-hero__title">Marketing that <em>moves numbers.</em></h1>
-            <p class="lead r-hero__sub">Marketing specialist with 3+ years in performance marketing, lead generation and paid media across 10+ European markets, in B2B and B2C.</p>
-            <div class="r-hero__actions">
-              <a href="assets/Chem_Hagui_Resume_2026.pdf" class="btn btn--wine" download>Download CV
-                <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></span>
-              </a>
-              <a href="#contact" class="btn btn--ghost">Contact me
-                <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
-              </a>
-            </div>
-          </div>
-          <div class="oval">
-            <svg class="oval__ring" viewBox="0 0 140 140" aria-hidden="true">
-              <defs><path id="ring-path" d="M70 70 m-54 0 a54 54 0 1 1 108 0 a54 54 0 1 1 -108 0"/></defs>
-              <text><textPath href="#ring-path" textLength="334" lengthAdjust="spacing">Open to work • Based in Amsterdam • </textPath></text>
-              <circle class="center" cx="70" cy="70" r="6"/>
-            </svg>
-            <div class="oval__img"><img src="assets/img/chem-headshot.webp" width="437" height="500" alt="Headshot of Chem Hagui" fetchpriority="high" /></div>
-            <p class="oval__name">Chem Hagui</p>
-          </div>
-        </div>
-
-        <div class="facts" style="margin-top: clamp(60px, 8vw, 100px)">
-          <div class="fact"><b>3+</b><span>Years of experience</span></div>
-          <div class="fact"><b>10+</b><span>European markets</span></div>
-          <div class="fact"><b>4</b><span>Countries worked in</span></div>
-          <div class="fact"><b>3</b><span>Languages spoken</span></div>
+        <h1 class="r-hero__title">Chem Hagui</h1>
+        <p class="r-hero__role">B2B performance marketing specialist</p>
+        <p class="lead r-hero__sub">Marketing specialist with 3+ years in performance marketing, lead generation and paid media across 10+ European markets, in B2B and B2C.</p>
+        <div class="r-hero__actions">
+          <a href="assets/Chem_Hagui_Resume_2026.pdf" class="btn btn--wine" download>Download CV
+            <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></span>
+          </a>
         </div>
       </div>
     </section>
@@ -219,9 +197,6 @@
                 <li>Applied <strong>Marketing Mix Modelling in Python</strong> to optimise budget allocation, cutting acquisition costs and improving paid media efficiency.</li>
                 <li>Directed social and content strategy (blogs, webinars, newsletters): <strong>+30% followers</strong>, <strong>+7% engagement</strong>. Led customer events end to end, from activation to post-event reporting.</li>
               </ul>
-              <div class="job__kpis">
-                <span class="kpi"><b>+84%</b> demo requests</span>
-              </div>
             </div>
           </article>
         </div>
@@ -302,91 +277,64 @@
     <!-- ================= CONTACT ================= -->
     <section class="section contact section--flush-top" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="contact__card">
-          <aside class="contact__info">
-            <h2 class="contact__title" id="contact-title">Let's build something <em>that performs.</em></h2>
-            <p class="contact__lead">Hiring, a project, or just a marketing chat — drop me a message and I'll get back to you.</p>
-            <div class="contact__list">
-              <div class="contact-item">
-                <span class="contact-item__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-                <a href="mailto:haguichem98@gmail.com"><small>Email</small><span>haguichem98@gmail.com</span></a>
-                <button class="copy-btn" data-copy="haguichem98@gmail.com" data-tip="Copied!" aria-label="Copy email address">
-                  <svg class="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
-                  <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
-                </button>
+        <h2 class="h2" id="contact-title">Let's build something <em>that performs.</em></h2>
+        <p class="lead contact__lead">Hiring, a project, or just a marketing chat — drop me a message and I'll get back to you.</p>
+        <div class="form">
+          <p class="muted">All fields marked with * are required.</p>
+          <form id="contact-form" data-inbox="haguichem98@gmail.com" novalidate>
+            <div class="form__grid">
+              <div class="field field--select">
+                <label for="f-reason">What's this about?</label>
+                <select id="f-reason" name="reason">
+                  <option value="Job opportunity">Job opportunity</option>
+                  <option value="Freelance project">Freelance project</option>
+                  <option value="Collaboration">Collaboration</option>
+                  <option value="Just saying hi">Just saying hi</option>
+                </select>
               </div>
-              <a class="contact-item" href="https://www.linkedin.com/in/chemhagui" target="_blank" rel="noopener">
-                <span class="contact-item__ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.91h-4z"/></svg></span>
-                <span><small>LinkedIn</small><span>in/chemhagui</span></span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <div class="contact-item">
-                <span class="contact-item__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-                <span><small>Based in</small><span>Amsterdam, the Netherlands</span></span>
-                <span class="clock" data-clock style="font-size: 13px; opacity: .8">--:--</span>
+              <div class="field">
+                <input type="text" id="f-name" name="name" placeholder=" " autocomplete="name" required />
+                <label for="f-name">Your name *</label>
+                <span class="field__err" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <input type="email" id="f-email" name="email" placeholder=" " autocomplete="email" required />
+                <label for="f-email">Email address *</label>
+                <span class="field__err" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <input type="text" id="f-company" name="company" placeholder=" " autocomplete="organization" />
+                <label for="f-company">Company (optional)</label>
+              </div>
+              <div class="field">
+                <textarea id="f-message" name="message" placeholder=" " maxlength="2000" required></textarea>
+                <label for="f-message">Your message *</label>
+                <span class="field__count" aria-hidden="true">0 / 2000</span>
+                <span class="field__err" aria-live="polite"></span>
+              </div>
+              <div class="hp" aria-hidden="true">
+                <label for="f-honey">Leave this field empty</label>
+                <input type="text" id="f-honey" name="_honey" tabindex="-1" autocomplete="off" />
               </div>
             </div>
-            <div class="contact__socials"><span class="status-dot"></span> Currently open to new opportunities</div>
-          </aside>
-
-          <div class="form">
-            <h3 class="form__title">Send a message</h3>
-            <p class="muted">All fields marked with * are required.</p>
-            <form id="contact-form" data-inbox="haguichem98@gmail.com" novalidate>
-              <div class="form__grid">
-                <fieldset class="reasons form__full">
-                  <legend>What's this about?</legend>
-                  <div class="reasons__opts">
-                    <label class="reason"><input type="radio" name="reason" value="Job opportunity" checked /><span>Job opportunity</span></label>
-                    <label class="reason"><input type="radio" name="reason" value="Freelance project" /><span>Freelance project</span></label>
-                    <label class="reason"><input type="radio" name="reason" value="Collaboration" /><span>Collaboration</span></label>
-                    <label class="reason"><input type="radio" name="reason" value="Just saying hi" /><span>Just saying hi</span></label>
-                  </div>
-                </fieldset>
-                <div class="field">
-                  <input type="text" id="f-name" name="name" placeholder=" " autocomplete="name" required />
-                  <label for="f-name">Your name *</label>
-                  <span class="field__err" aria-live="polite"></span>
-                </div>
-                <div class="field">
-                  <input type="email" id="f-email" name="email" placeholder=" " autocomplete="email" required />
-                  <label for="f-email">Email address *</label>
-                  <span class="field__err" aria-live="polite"></span>
-                </div>
-                <div class="field form__full">
-                  <input type="text" id="f-company" name="company" placeholder=" " autocomplete="organization" />
-                  <label for="f-company">Company (optional)</label>
-                </div>
-                <div class="field form__full">
-                  <textarea id="f-message" name="message" placeholder=" " maxlength="2000" required></textarea>
-                  <label for="f-message">Your message *</label>
-                  <span class="field__count" aria-hidden="true">0 / 2000</span>
-                  <span class="field__err" aria-live="polite"></span>
-                </div>
-                <div class="hp" aria-hidden="true">
-                  <label for="f-honey">Leave this field empty</label>
-                  <input type="text" id="f-honey" name="_honey" tabindex="-1" autocomplete="off" />
-                </div>
-              </div>
-              <div class="form__foot">
-                <p class="form__note">Your details are only used to reply to your message.</p>
-                <button type="submit" class="btn btn--wine submit">
-                  Send message
-                  <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
-                  <span class="spinner" aria-hidden="true"></span>
-                </button>
-              </div>
-            </form>
-            <div class="form__status" role="alert"></div>
-            <div class="form__success" aria-live="polite">
-              <svg class="success-check" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="M30 52l13 13 27-29"/></svg>
-              <h3>Thank you!</h3>
-              <p class="muted" style="max-width: 340px">Your message is on its way. I'll get back to you as soon as I can.</p>
-              <button type="button" class="link-arrow" data-form-again>Send another message</button>
+            <div class="form__foot">
+              <p class="form__note">Your details are only used to reply to your message.</p>
+              <button type="submit" class="btn btn--wine submit">
+                Send message
+                <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+                <span class="spinner" aria-hidden="true"></span>
+              </button>
             </div>
+          </form>
+          <div class="form__status" role="alert"></div>
+          <div class="form__success" aria-live="polite">
+            <svg class="success-check" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="M30 52l13 13 27-29"/></svg>
+            <h3>Thank you!</h3>
+            <p class="muted" style="max-width: 340px">Your message is on its way. I'll get back to you as soon as I can.</p>
+            <button type="button" class="link-arrow" data-form-again>Send another message</button>
           </div>
         </div>
-      </div>
+    </div>
     </section>
   </main>
 

@@ -21,7 +21,6 @@
   const FR = (html.lang || "en").toLowerCase().startsWith("fr");
   const T = FR
     ? {
-        copied: "Copié dans le presse-papiers ✓",
         name: "Merci d'indiquer votre nom.",
         email: "Merci d'indiquer une adresse e-mail valide.",
         message: "Encore quelques mots, s'il vous plaît (10 caractères minimum).",
@@ -36,7 +35,6 @@
         closePreview: "Fermer l'aperçu",
       }
     : {
-        copied: "Copied to clipboard ✓",
         name: "Please tell me your name.",
         email: "Please enter a valid email address.",
         message: "A few more words, please (at least 10 characters).",
@@ -424,43 +422,9 @@
   }
 
   /* ---------------------------------------------------------------------
-     Small utilities: year, copy, toast
+     Small utilities: year
      --------------------------------------------------------------------- */
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
-
-  let toastEl;
-  function toast(msg) {
-    if (!toastEl) {
-      toastEl = document.createElement("div");
-      toastEl.className = "toast";
-      toastEl.setAttribute("role", "status");
-      document.body.appendChild(toastEl);
-    }
-    toastEl.textContent = msg;
-    toastEl.classList.add("is-on");
-    clearTimeout(toastEl._t);
-    toastEl._t = setTimeout(() => toastEl.classList.remove("is-on"), 2200);
-  }
-
-  $$("[data-copy]").forEach((btn) =>
-    btn.addEventListener("click", async (e) => {
-      e.preventDefault();
-      const text = btn.dataset.copy;
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch (err) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-      }
-      btn.classList.add("is-copied");
-      toast(T.copied);
-      setTimeout(() => btn.classList.remove("is-copied"), 1800);
-    })
-  );
 
   /* ---------------------------------------------------------------------
      Contact form
@@ -529,7 +493,7 @@
         name: form.elements.name.value.trim(),
         email: form.elements.email.value.trim(),
         company: form.elements.company.value.trim(),
-        reason: (form.querySelector('input[name="reason"]:checked') || {}).value || T.general,
+        reason: form.elements.reason.value || T.general,
         message: form.elements.message.value.trim(),
       };
 
