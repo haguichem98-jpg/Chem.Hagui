@@ -70,8 +70,6 @@ INDEX = [
     ('<span><b>10+</b>European markets</span>', '<span><b>10+</b>marchés européens</span>'),
     ('<span class="eyebrow" data-reveal>About me</span>', '<span class="eyebrow" data-reveal>À propos</span>'),
     ("I don't wait to be handed a playbook. <em>I build one.</em>", "Je n'attends pas qu'on me donne un mode d'emploi. <em>Je le construis.</em>"),
-    ('<span class="chip">3+ years experience</span>', '<span class="chip">3+ ans d\'expérience</span>'),
-    ('<span class="chip">MSc Valedictorian</span>', '<span class="chip">Major de promotion (MSc)</span>'),
     ("Over 3 years, I've run campaigns across 10+ European markets: Europe-wide lead generation at IMI, the first paid media strategy at a B2B SaaS company, and product launches at Henkel. I own campaigns end to end, from strategy to reporting, and I'm looking for the next team where I can do the same.",
      "En 3 ans, j'ai mené des campagnes sur plus de 10 marchés européens : génération de leads à l'échelle européenne chez IMI, première stratégie de médias payants d'une entreprise SaaS B2B et lancements produits chez Henkel. Je pilote mes campagnes de bout en bout, de la stratégie au reporting, et je cherche la prochaine équipe avec qui faire de même."),
     ('>Read the full resume\n', '>Lire le CV complet\n'),

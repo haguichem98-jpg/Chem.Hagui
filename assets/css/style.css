@@ -1666,33 +1666,6 @@ main {
   font-size: clamp(24px, 2.4vw, 34px);
   line-height: 1.38;
 }
-.about__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: background var(--hover), color var(--hover), border-color var(--hover), translate var(--hover);
-}
-.chip:hover {
-  background: var(--wine);
-  border-color: var(--wine);
-  color: #fff;
-  translate: 0 -2px;
-}
-.chip svg {
-  width: 14px;
-  height: 14px;
-}
 @media (max-width: 900px) {
   .about__grid {
     grid-template-columns: 1fr;
