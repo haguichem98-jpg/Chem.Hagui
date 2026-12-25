@@ -3111,8 +3111,7 @@ main {
   border: 1px solid rgba(255, 255, 255, 0.12);
   transition: background var(--hover);
 }
-a.contact-item:hover,
-.contact-item:has(button:hover) {
+a.contact-item:hover {
   background: rgba(255, 255, 255, 0.16);
 }
 .contact-item__ico {
@@ -3143,53 +3142,6 @@ a.contact-item:hover,
   font-weight: 600;
   overflow-wrap: anywhere;
   font-size: 15px;
-}
-.copy-btn {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.14);
-  transition: background 0.3s;
-  position: relative;
-}
-.copy-btn:hover {
-  background: rgba(255, 255, 255, 0.26);
-}
-.copy-btn svg {
-  width: 16px;
-  height: 16px;
-}
-.copy-btn .check {
-  display: none;
-}
-.copy-btn.is-copied .check {
-  display: block;
-}
-.copy-btn.is-copied .copy {
-  display: none;
-}
-.copy-btn::after {
-  content: attr(data-tip);
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  transform: translate(-50%, 6px);
-  padding: 4px 10px;
-  border-radius: 8px;
-  background: #fff;
-  color: var(--wine);
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s, transform 0.4s var(--ease-out);
-}
-.copy-btn.is-copied::after {
-  opacity: 1;
-  transform: translate(-50%, 0);
 }
 .contact__socials {
   margin-top: auto;
@@ -3474,25 +3426,6 @@ a.contact-item:hover,
   }
 }
 
-/* ---------- Toast ---------- */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 28px;
-  z-index: 9700;
-  transform: translate(-50%, 140%);
-  padding: 14px 22px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--cream);
-  font-size: 14px;
-  font-weight: 600;
-  box-shadow: var(--shadow-lg);
-  transition: transform 0.6s var(--ease-spring);
-}
-.toast.is-on {
-  transform: translate(-50%, 0);
-}
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {

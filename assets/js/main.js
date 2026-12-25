@@ -21,15 +21,13 @@
   const FR = (html.lang || "en").toLowerCase().startsWith("fr");
   const T = FR
     ? {
-        copied: "Copié dans le presse-papiers ✓",
         name: "Merci d'indiquer votre nom.",
         email: "Merci d'indiquer une adresse e-mail valide.",
         message: "Encore quelques mots, s'il vous plaît (10 caractères minimum).",
         thanks: (n) => `Merci, ${n} !`,
-        failed: (href) =>
-          `Le message n'a pas pu être envoyé pour le moment. <a href="${href}">Envoyez-le plutôt par e-mail</a> — votre texte est déjà rempli.`,
+        failed: (li) =>
+          `Une erreur s'est produite. Réessayez ou <a href="${li}" target="_blank" rel="noopener">écrivez-moi sur LinkedIn</a>.`,
         subject: (r, n) => `Contact portfolio — ${r} — ${n}`,
-        mailSubject: (r, n) => `[${r}] Message de ${n}`,
         general: "Général",
         msgRequired: "Votre message *",
         msgOptional: "Votre message (facultatif)",
@@ -42,15 +40,13 @@
         locale: "fr-FR",
       }
     : {
-        copied: "Copied to clipboard ✓",
         name: "Please tell me your name.",
         email: "Please enter a valid email address.",
         message: "A few more words, please (at least 10 characters).",
         thanks: (n) => `Thank you, ${n}!`,
-        failed: (href) =>
-          `The message couldn't be sent right now. <a href="${href}">Send it by email instead</a> — your text is already filled in.`,
+        failed: (li) =>
+          `Something went wrong. Please try again, or <a href="${li}" target="_blank" rel="noopener">message me on LinkedIn</a>.`,
         subject: (r, n) => `Portfolio contact — ${r} — ${n}`,
-        mailSubject: (r, n) => `[${r}] Message from ${n}`,
         general: "General",
         msgRequired: "Your message *",
         msgOptional: "Your message (optional)",
@@ -232,7 +228,7 @@
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (a.target === "_blank" || a.hasAttribute("download")) return;
     const href = a.getAttribute("href");
-    if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+    if (!href || href.startsWith("#")) return;
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin) return;
     // same page + hash → let the browser scroll
@@ -606,7 +602,7 @@
   }
 
   /* ---------------------------------------------------------------------
-     Small utilities: clock, year, copy, toast
+     Small utilities: clock, year
      --------------------------------------------------------------------- */
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
@@ -618,49 +614,19 @@
     setInterval(tick, 15000);
   }
 
-  let toastEl;
-  function toast(msg) {
-    if (!toastEl) {
-      toastEl = document.createElement("div");
-      toastEl.className = "toast";
-      toastEl.setAttribute("role", "status");
-      document.body.appendChild(toastEl);
-    }
-    toastEl.textContent = msg;
-    toastEl.classList.add("is-on");
-    clearTimeout(toastEl._t);
-    toastEl._t = setTimeout(() => toastEl.classList.remove("is-on"), 2200);
-  }
-
-  $$("[data-copy]").forEach((btn) =>
-    btn.addEventListener("click", async (e) => {
-      e.preventDefault();
-      const text = btn.dataset.copy;
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch (err) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-      }
-      btn.classList.add("is-copied");
-      toast(T.copied);
-      setTimeout(() => btn.classList.remove("is-copied"), 1800);
-    })
-  );
 
   /* ---------------------------------------------------------------------
      Contact form
-     Sends through FormSubmit (https://formsubmit.co), which forwards the
-     message to the inbox below. If that service is unreachable, the visitor
-     is offered a pre-filled email instead, so no message is lost.
+     Sends through FormSubmit (https://formsubmit.co), which forwards each
+     message to Chem's inbox. FORMSUBMIT_ID is the FormSubmit alias (the
+     random string FormSubmit gives after activation) or, until there is
+     one, the receiving address. If sending fails, the visitor is pointed
+     to LinkedIn instead.
      --------------------------------------------------------------------- */
+  const FORMSUBMIT_ID = "haguichem98@gmail.com";
+  const LINKEDIN = "https://www.linkedin.com/in/chemhagui";
   const form = $("#contact-form");
   if (form) {
-    const inbox = form.dataset.inbox;
     /* "Download my CV": the CV links on every page open this form with that
        reason picked; after the form is sent, the CV downloads. */
     const cvUrl = form.dataset.cv;
@@ -735,10 +701,6 @@
       upd();
     }
 
-    const mailtoFallback = (data) => {
-      const body = `${data.message}\n\n— ${data.name}${data.company ? ", " + data.company : ""}\n${data.email}`;
-      return `mailto:${inbox}?subject=${encodeURIComponent(T.mailSubject(data.reason, data.name))}&body=${encodeURIComponent(body)}`;
-    };
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -764,7 +726,7 @@
 
       form.classList.add("is-sending");
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(inbox)}`, {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(FORMSUBMIT_ID)}`, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
@@ -789,7 +751,7 @@
         form.classList.remove("is-sending");
         status.className = "form__status is-error";
         // never leave someone who asked for the CV without it
-        status.innerHTML = wantsCv ? T.cvFailed(cvUrl) : T.failed(mailtoFallback(data));
+        status.innerHTML = wantsCv ? T.cvFailed(cvUrl) : T.failed(LINKEDIN);
       }
     });
 

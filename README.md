@@ -25,14 +25,14 @@ A portfolio, a resume and three case-study pages, in English and French. No fram
 
 ## The contact form
 
-The form sends messages through [FormSubmit](https://formsubmit.co) to `haguichem98@gmail.com` — no account or server needed.
+The form sends messages through [FormSubmit](https://formsubmit.co) to Chem's inbox — no account or server needed. The address is not shown on the pages.
 
 > **One-time step:** the very first time someone submits the form, FormSubmit sends a
 > confirmation email to that inbox. Click **Activate** in that email, and from then on every
 > message arrives directly. (Tip: send yourself a test message right after publishing.)
 
-If the service can't be reached, the visitor is offered a pre-filled email instead, so no message is lost.
-To change the receiving address, edit `data-inbox="…"` on the `<form>` in `resume.html`.
+If sending fails, the visitor sees a short message asking them to try again or write on LinkedIn.
+The receiving inbox is set once, in `FORMSUBMIT_ID` at the top of the contact form code in `assets/js/main.js`. Once FormSubmit gives you an alias (a random string), put it there instead of the address.
 
 ## Files
 
