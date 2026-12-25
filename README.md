@@ -7,7 +7,7 @@ A portfolio, a resume and three case-study pages, in English and French. No fram
 |------|--------------|
 | `index.html` — **Portfolio** | Hero, about me, key numbers and "Selected work": one card per case study with its key results |
 | `work/*.html` — **Case studies** | One page each: IMI B2B lead generation, MASS Analytics multi-channel paid + MMM, Henkel/Persil online brand activation |
-| `resume.html` — **Resume & Contact** | Summary, experience timeline, education, skills & toolbox, languages, downloadable CV and a contact form |
+| `resume.html` — **Resume & Contact** | Summary, experience timeline, education, skills & toolbox, languages and a contact form (the CV is downloaded through it) |
 | `fr/` | The same pages in French (EN / FR switch in the menu) |
 
 ## Features
@@ -19,7 +19,8 @@ A portfolio, a resume and three case-study pages, in English and French. No fram
 - Animated page transitions (curtain wipe) between pages
 - Calm, CSS-only hover states (no effects that follow the mouse) and an always-visible back-to-top button
 - Image lightbox for every case-study visual (click any image)
-- Light / dark mode toggle (remembered per visitor)
+- Light / dark mode toggle (remembered per visitor, also across pages)
+- Contact form (FormSubmit) with a "Download my CV" option: every "Download CV" link opens the form, and the CV downloads once the visitor has sent their name and email
 - Fully responsive with a full-screen mobile menu
 - Respects "reduce motion" settings and works without JavaScript
 
@@ -50,14 +51,13 @@ sitemap.xml, robots.txt    For search engines (all pages, both languages)
 docs/TODO.md               Steps still to do by hand
 assets/img/                Images (WebP), favicon, social share image
 assets/Chem_Hagui_Resume_2026.pdf   CV offered as download
-sw.js                      Removes an old game's offline helper from returning phones
 ```
 
 ## Publish it (GitHub Pages)
 
-1. On GitHub, open the repo → **Settings** → **Pages**
-2. Under "Branch", choose the branch with the site and the `/ (root)` folder, then **Save**
-3. After a minute, your site is live at the link GitHub shows
+The site is served by GitHub Pages from the `main` branch (`/ (root)` folder), at
+<https://haguichem98-jpg.github.io/Chem.Hagui/>. Anything merged into `main` is live within a
+minute or two. (Settings → Pages on GitHub holds this setting.)
 
 To preview locally, run `python3 -m http.server` in this folder and open <http://localhost:8000>.
 

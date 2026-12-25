@@ -59,28 +59,6 @@
         locale: "en-GB",
       };
 
-  /* An old game on this site installed offline helpers (service workers)
-     and saved copies of itself, at the site root and in /star-catcher/.
-     The site needs neither: remove any helper whose scope is inside this
-     site, and its saved copies, so returning visitors get the live pages. */
-  try {
-    if ("serviceWorker" in navigator) {
-      // the stylesheet sits at <site root>/assets/css/style.css on every page
-      const css = document.querySelector('link[rel="stylesheet"][href$="assets/css/style.css"]');
-      const siteRoot = new URL("../../", css ? css.href : location.href).href;
-      navigator.serviceWorker.getRegistrations().then((regs) =>
-        regs.forEach((reg) => {
-          if (reg.scope.startsWith(siteRoot)) reg.unregister();
-        })
-      ).catch(() => {});
-    }
-    if ("caches" in window) {
-      caches.keys().then((keys) =>
-        keys.filter((k) => /^star-catcher-v\d+$/.test(k)).forEach((k) => caches.delete(k))
-      ).catch(() => {});
-    }
-  } catch (e) {}
-
   /* ---------------------------------------------------------------------
      Theme (light / dark) — initial value is set inline in <head>
      --------------------------------------------------------------------- */
