@@ -612,7 +612,7 @@
 
   const clocks = $$("[data-clock]");
   if (clocks.length) {
-    const fmt = new Intl.DateTimeFormat(T.locale, { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit" });
+    const fmt = new Intl.DateTimeFormat(T.locale, { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit" });
     const tick = () => clocks.forEach((c) => (c.textContent = fmt.format(new Date())));
     tick();
     setInterval(tick, 15000);

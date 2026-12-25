@@ -1,6 +1,6 @@
 # Chem Hagui — Portfolio & Resume
 
-Personal website of **Chem Hagui**, Marketing Specialist based in Amsterdam.
+Personal website of **Chem Hagui**, Marketing Specialist based in Paris.
 A portfolio, a resume and three case-study pages, in English and French. No frameworks, no build step: plain HTML, CSS and JavaScript.
 
 | Page | What's on it |

@@ -2785,6 +2785,11 @@ main {
   width: 14px;
   height: 14px;
 }
+.job__place--note {
+  margin-top: 2px;
+  padding-left: 20px;
+  font-size: 13px;
+}
 .job__now {
   display: inline-flex;
   align-items: center;
