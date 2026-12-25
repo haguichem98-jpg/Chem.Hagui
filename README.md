@@ -50,8 +50,7 @@ sitemap.xml, robots.txt    For search engines (all pages, both languages)
 docs/TODO.md               Steps still to do by hand
 assets/img/                Images (WebP), favicon, social share image
 assets/Chem_Hagui_Resume_2026.pdf   CV offered as download
-star-catcher/              The earlier Star Catcher mini-game (still playable)
-sw.js                      Retires the game's old root service worker
+sw.js                      Removes an old game's offline helper from returning phones
 ```
 
 ## Publish it (GitHub Pages)

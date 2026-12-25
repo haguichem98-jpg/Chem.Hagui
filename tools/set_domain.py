@@ -30,7 +30,6 @@ FILES = [
     "work/imi-lead-generation.html",
     "work/mass-analytics-paid-media.html",
     "work/henkel-persil-brand-activation.html",
-    "star-catcher/index.html",
     "sitemap.xml",
     "robots.txt",
     "tools/build_fr.py",

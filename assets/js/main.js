@@ -53,16 +53,24 @@
         locale: "en-GB",
       };
 
-  /* The Star Catcher game used to be served from the site root with a
-     cache-first service worker. Remove that old registration so returning
-     visitors always get the live portfolio (the game keeps its own worker
-     inside /star-catcher/). */
+  /* An old game on this site installed offline helpers (service workers)
+     and saved copies of itself, at the site root and in /star-catcher/.
+     The site needs neither: remove any helper whose scope is inside this
+     site, and its saved copies, so returning visitors get the live pages. */
   try {
     if ("serviceWorker" in navigator) {
+      // the stylesheet sits at <site root>/assets/css/style.css on every page
+      const css = document.querySelector('link[rel="stylesheet"][href$="assets/css/style.css"]');
+      const siteRoot = new URL("../../", css ? css.href : location.href).href;
       navigator.serviceWorker.getRegistrations().then((regs) =>
         regs.forEach((reg) => {
-          if (!/\/star-catcher\/$/.test(new URL(reg.scope).pathname)) reg.unregister();
+          if (reg.scope.startsWith(siteRoot)) reg.unregister();
         })
+      ).catch(() => {});
+    }
+    if ("caches" in window) {
+      caches.keys().then((keys) =>
+        keys.filter((k) => /^star-catcher-v\d+$/.test(k)).forEach((k) => caches.delete(k))
       ).catch(() => {});
     }
   } catch (e) {}

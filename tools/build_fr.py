@@ -40,8 +40,6 @@ COMMON = [
      '<p class="footer__blurb">Spécialiste du marketing de performance B2B — génération de leads, médias payants et CRM sur plus de 10 marchés européens.</p>'),
     ('Chem Hagui. All rights reserved.', 'Chem Hagui. Tous droits réservés.'),
     ('data-back-to-top aria-label="Back to top"', 'data-back-to-top aria-label="Retour en haut"'),
-    ('class="footer__side" data-transition="Star Catcher">Side project: Star Catcher <span>(built with Claude Code)</span>',
-     'class="footer__side" data-transition="Star Catcher">Projet perso : Star Catcher <span>(créé avec Claude Code)</span>'),
     ('alt="Headshot of Chem Hagui"', 'alt="Photo de Chem Hagui"'),
 ]
 
@@ -423,7 +421,7 @@ def localise_paths(html, page):
 
     `page` is the English page's path from the site root, e.g. "index.html" or
     "work/imi-lead-generation.html". The French copy lives at fr/<page>, one
-    folder deeper, so shared files (assets/, star-catcher/) get one more "../".
+    folder deeper, so shared files (assets/) get one more "../".
     Links between pages stay relative and so point at the French pages.
     """
     html = html.replace('<html lang="en"', '<html lang="fr"', 1)
@@ -434,7 +432,7 @@ def localise_paths(html, page):
                         f'<a href="../{up}{page}" lang="en" hreflang="en" data-transition="English">EN</a>')
     html = html.replace(f'<a href="{up}fr/{page}" lang="fr" hreflang="fr" data-transition="Français">FR</a>',
                         f'<a href="{name}" lang="fr" aria-current="true">FR</a>')
-    html = re.sub(r'(href|src|data-preview|data-full)="' + re.escape(up) + r'(assets/|star-catcher/)',
+    html = re.sub(r'(href|src|data-preview|data-full)="' + re.escape(up) + r'(assets/)',
                   lambda m: f'{m.group(1)}="../{up}{m.group(2)}', html)
     slug = "" if page == "index.html" else page
     for tag in ('<meta property="og:url" content="{}" />', '<link rel="canonical" href="{}" />'):

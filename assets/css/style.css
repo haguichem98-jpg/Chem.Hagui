@@ -2448,13 +2448,6 @@ main {
   font-size: 13px;
   opacity: 0.6;
 }
-.footer__side {
-  transition: opacity 0.3s;
-}
-.footer__side:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 .clock {
   font-variant-numeric: tabular-nums;
 }
