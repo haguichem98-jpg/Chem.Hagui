@@ -111,7 +111,7 @@
             <h1 class="r-hero__title" data-split>Marketing that <em>moves numbers.</em></h1>
             <p class="lead r-hero__sub" data-reveal style="--d: 0.15s">Marketing specialist with 3+ years in performance marketing, lead generation and paid media across 10+ European markets, in B2B and B2C.</p>
             <div class="r-hero__actions" data-reveal style="--d: 0.25s">
-              <a href="assets/Chem_Hagui_Resume_2026.pdf" class="btn btn--wine" download>Download CV
+              <a href="#contact" class="btn btn--wine" data-cv-request>Download CV
                 <span class="btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></span>
               </a>
               <a href="#contact" class="btn btn--ghost">Contact me
@@ -341,7 +341,7 @@
           <div class="form">
             <h3 class="form__title">Send a message</h3>
             <p class="muted">All fields marked with * are required.</p>
-            <form id="contact-form" data-inbox="haguichem98@gmail.com" novalidate>
+            <form id="contact-form" data-inbox="haguichem98@gmail.com" data-cv="assets/Chem_Hagui_Resume_2026.pdf" novalidate>
               <div class="form__grid">
                 <fieldset class="reasons form__full">
                   <legend>What's this about?</legend>
@@ -350,7 +350,9 @@
                     <label class="reason"><input type="radio" name="reason" value="Freelance project" /><span>Freelance project</span></label>
                     <label class="reason"><input type="radio" name="reason" value="Collaboration" /><span>Collaboration</span></label>
                     <label class="reason"><input type="radio" name="reason" value="Just saying hi" /><span>Just saying hi</span></label>
+                    <label class="reason"><input type="radio" name="reason" value="CV download" /><span>Download my CV</span></label>
                   </div>
+                  <p class="form__cvnote" hidden>Add your name and email, then send: the CV downloads straight away. A message is optional.</p>
                 </fieldset>
                 <div class="field">
                   <input type="text" id="f-name" name="name" placeholder=" " autocomplete="name" required />
@@ -428,7 +430,7 @@
           <h4>Amsterdam</h4>
           <ul>
             <li><span class="clock" data-clock>--:--</span> local time</li>
-            <li><a class="f-link" href="assets/Chem_Hagui_Resume_2026.pdf" download>Download CV ↓</a></li>
+            <li><a class="f-link" href="#contact" data-cv-request>Download CV ↓</a></li>
           </ul>
         </div>
       </div>

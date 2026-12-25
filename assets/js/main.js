@@ -31,6 +31,11 @@
         subject: (r, n) => `Contact portfolio — ${r} — ${n}`,
         mailSubject: (r, n) => `[${r}] Message de ${n}`,
         general: "Général",
+        msgRequired: "Votre message *",
+        msgOptional: "Votre message (facultatif)",
+        cvMessage: "A téléchargé votre CV depuis le site.",
+        cvSent: (href) => `Le téléchargement de votre CV a commencé. S'il ne démarre pas, <a href="${href}" download>cliquez ici</a>.`,
+        cvFailed: (href) => `La demande n'a pas pu être envoyée pour le moment, mais voici le CV : <a href="${href}" download>télécharger le CV</a>.`,
         enlarge: "Cliquer pour agrandir",
         preview: "Aperçu de l'image",
         closePreview: "Fermer l'aperçu",
@@ -47,6 +52,11 @@
         subject: (r, n) => `Portfolio contact — ${r} — ${n}`,
         mailSubject: (r, n) => `[${r}] Message from ${n}`,
         general: "General",
+        msgRequired: "Your message *",
+        msgOptional: "Your message (optional)",
+        cvMessage: "Downloaded your CV from the website.",
+        cvSent: (href) => `Your CV download has started. If it doesn't, <a href="${href}" download>click here</a>.`,
+        cvFailed: (href) => `The request couldn't be sent right now, but here is the CV: <a href="${href}" download>download the CV</a>.`,
         enlarge: "Click to enlarge",
         preview: "Image preview",
         closePreview: "Close preview",
@@ -651,6 +661,42 @@
   const form = $("#contact-form");
   if (form) {
     const inbox = form.dataset.inbox;
+    /* "Download my CV": the CV links on every page open this form with that
+       reason picked; after the form is sent, the CV downloads. */
+    const cvUrl = form.dataset.cv;
+    const cvRadio = form.querySelector('input[name="reason"][value="CV download"]');
+    const cvNote = $(".form__cvnote", form);
+    const msgLabel = $('label[for="f-message"]', form);
+    const successText = $(".form__success p", form.parentElement);
+    const successDefault = successText ? successText.innerHTML : "";
+    const isCv = () => !!(cvRadio && cvRadio.checked);
+    const syncCv = () => {
+      const cv = isCv();
+      if (cvNote) cvNote.hidden = !cv;
+      if (msgLabel) msgLabel.textContent = cv ? T.msgOptional : T.msgRequired;
+      form.elements.message.required = !cv;
+      const wrap = form.elements.message.closest(".field");
+      if (cv && !form.elements.message.value.trim()) {
+        wrap.classList.remove("is-invalid");
+        $(".field__err", wrap).textContent = "";
+      }
+    };
+    const pickCv = () => {
+      if (!cvRadio) return;
+      cvRadio.checked = true;
+      syncCv();
+    };
+    form.addEventListener("change", (e) => e.target.name === "reason" && syncCv());
+    $$("[data-cv-request]").forEach((a) => a.addEventListener("click", pickCv));
+    if (new URLSearchParams(location.search).get("request") === "cv") pickCv();
+    const startCvDownload = () => {
+      const a = document.createElement("a");
+      a.href = cvUrl;
+      a.download = "";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
     const status = $(".form__status", form.parentElement);
     const fields = {
       name: { el: form.elements.name, test: (v) => v.trim().length >= 2, msg: T.name },
@@ -661,7 +707,8 @@
       },
       message: {
         el: form.elements.message,
-        test: (v) => v.trim().length >= 10,
+        // optional when the visitor only wants the CV
+        test: (v) => (isCv() && !v.trim()) || v.trim().length >= 10,
         msg: T.message,
       },
     };
@@ -712,6 +759,8 @@
         reason: (form.querySelector('input[name="reason"]:checked') || {}).value || T.general,
         message: form.elements.message.value.trim(),
       };
+      const wantsCv = isCv();
+      if (wantsCv && !data.message) data.message = T.cvMessage;
 
       form.classList.add("is-sending");
       try {
@@ -731,12 +780,16 @@
         form.classList.remove("is-sending");
         form.closest(".form").classList.add("is-sent");
         $(".form__success h3", form.closest(".form")).textContent = T.thanks(data.name.split(" ")[0]);
+        if (successText) successText.innerHTML = wantsCv ? T.cvSent(cvUrl) : successDefault;
+        if (wantsCv) startCvDownload();
         form.reset();
+        syncCv();
         counter && (counter.textContent = `0 / ${msgEl.maxLength > 0 ? msgEl.maxLength : 2000}`);
       } catch (err) {
         form.classList.remove("is-sending");
         status.className = "form__status is-error";
-        status.innerHTML = T.failed(mailtoFallback(data));
+        // never leave someone who asked for the CV without it
+        status.innerHTML = wantsCv ? T.cvFailed(cvUrl) : T.failed(mailtoFallback(data));
       }
     });
 

@@ -303,7 +303,7 @@ RESUME = [
     ('Marketing that <em>moves numbers.</em>', 'Un marketing qui <em>fait bouger les chiffres.</em>'),
     ('Marketing specialist with 3+ years in performance marketing, lead generation and paid media across 10+ European markets, in B2B and B2C.',
      "Spécialiste marketing avec plus de 3 ans d'expérience en marketing de performance, génération de leads et médias payants sur plus de 10 marchés européens, en B2B et en B2C."),
-    ('class="btn btn--wine" download>Download CV\n', 'class="btn btn--wine" download>Télécharger le CV\n'),
+    ('class="btn btn--wine" data-cv-request>Download CV\n', 'class="btn btn--wine" data-cv-request>Télécharger le CV\n'),
     ('>Contact me\n', '>Me contacter\n'),
     ('Open to work • Based in Amsterdam • ', 'Ouverte aux offres • Basée à Amsterdam • '),
     ('<span>Years of experience</span>', "<span>Années d'expérience</span>"),
@@ -388,6 +388,9 @@ RESUME = [
     ('value="Freelance project" /><span>Freelance project</span>', 'value="Mission freelance" /><span>Mission freelance</span>'),
     ('value="Collaboration" /><span>Collaboration</span>', 'value="Collaboration" /><span>Collaboration</span>'),
     ('value="Just saying hi" /><span>Just saying hi</span>', 'value="Simple bonjour" /><span>Simple bonjour</span>'),
+    ('value="CV download" /><span>Download my CV</span>', 'value="CV download" /><span>Télécharger mon CV</span>'),
+    ('Add your name and email, then send: the CV downloads straight away. A message is optional.',
+     "Indiquez votre nom et votre e-mail, puis envoyez : le CV se télécharge aussitôt. Le message est facultatif."),
     ('<label for="f-name">Your name *</label>', '<label for="f-name">Votre nom *</label>'),
     ('<label for="f-email">Email address *</label>', '<label for="f-email">Adresse e-mail *</label>'),
     ('<label for="f-company">Company (optional)</label>', '<label for="f-company">Entreprise (facultatif)</label>'),
@@ -432,7 +435,7 @@ def localise_paths(html, page):
                         f'<a href="../{up}{page}" lang="en" hreflang="en" data-transition="English">EN</a>')
     html = html.replace(f'<a href="{up}fr/{page}" lang="fr" hreflang="fr" data-transition="Français">FR</a>',
                         f'<a href="{name}" lang="fr" aria-current="true">FR</a>')
-    html = re.sub(r'(href|src|data-preview|data-full)="' + re.escape(up) + r'(assets/)',
+    html = re.sub(r'(href|src|data-preview|data-full|data-cv)="' + re.escape(up) + r'(assets/)',
                   lambda m: f'{m.group(1)}="../{up}{m.group(2)}', html)
     slug = "" if page == "index.html" else page
     for tag in ('<meta property="og:url" content="{}" />', '<link rel="canonical" href="{}" />'):
